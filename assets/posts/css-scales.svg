@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="CSS at Scale cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080b10"/>
+      <stop offset="1" stop-color="#0a0f0c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.32" r="0.62">
+      <stop offset="0" stop-color="#e3b341" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#e3b341" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#e3b341" stroke-opacity="0.055"/>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <g opacity="0.9"><g>
+<rect x="560" y="140" width="260" height="180" rx="8" fill="#e3b341" fill-opacity="0.05" stroke="#e3b341" stroke-opacity="0.4"/>
+<rect x="576" y="156" width="109.2" height="8" rx="4" fill="#e3b341" fill-opacity="0.55"/>
+<rect x="840" y="140" width="290" height="90" rx="8" fill="#e3b341" fill-opacity="0.10" stroke="#e3b341" stroke-opacity="0.4"/>
+<rect x="856" y="156" width="121.8" height="8" rx="4" fill="#e3b341" fill-opacity="0.55"/>
+<rect x="840" y="250" width="140" height="70" rx="8" fill="#e3b341" fill-opacity="0.14" stroke="#e3b341" stroke-opacity="0.4"/>
+<rect x="856" y="266" width="58.8" height="8" rx="4" fill="#e3b341" fill-opacity="0.55"/>
+<rect x="1000" y="250" width="130" height="70" rx="8" fill="#e3b341" fill-opacity="0.05" stroke="#e3b341" stroke-opacity="0.4"/>
+<rect x="1016" y="266" width="54.6" height="8" rx="4" fill="#e3b341" fill-opacity="0.55"/>
+<rect x="560" y="340" width="180" height="220" rx="8" fill="#e3b341" fill-opacity="0.10" stroke="#e3b341" stroke-opacity="0.4"/>
+<rect x="576" y="356" width="75.6" height="8" rx="4" fill="#e3b341" fill-opacity="0.55"/>
+<rect x="760" y="340" width="370" height="100" rx="8" fill="#e3b341" fill-opacity="0.14" stroke="#e3b341" stroke-opacity="0.4"/>
+<rect x="776" y="356" width="155.4" height="8" rx="4" fill="#e3b341" fill-opacity="0.55"/>
+<rect x="760" y="460" width="170" height="100" rx="8" fill="#e3b341" fill-opacity="0.05" stroke="#e3b341" stroke-opacity="0.4"/>
+<rect x="776" y="476" width="71.39999999999999" height="8" rx="4" fill="#e3b341" fill-opacity="0.55"/>
+<rect x="950" y="460" width="180" height="100" rx="8" fill="#e3b341" fill-opacity="0.10" stroke="#e3b341" stroke-opacity="0.4"/>
+<rect x="966" y="476" width="75.6" height="8" rx="4" fill="#e3b341" fill-opacity="0.55"/>
+</g></g>
+  <rect width="1200" height="750" filter="url(#grain)" opacity="0.5"/>
+  <g font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace">
+    <text x="64" y="622" fill="#e3b341" font-size="15" letter-spacing="4" opacity="0.85">N° 01</text>
+    <text x="64" y="668" fill="#eef1f5" font-size="36" letter-spacing="-0.5">CSS at Scale</text>
+    <text x="64" y="702" fill="#8b95a5" font-size="17" letter-spacing="1">no framework</text>
+    <text x="1136" y="70" fill="#e3b341" font-size="13" text-anchor="end" letter-spacing="3" opacity="0.7">LUNCITY AINEA / 2026</text>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="749" fill="none" stroke="#e3b341" stroke-opacity="0.15"/>
+</svg>

@@ -1,0 +1,16 @@
+/** Public site entry point. */
+import { initChrome } from "./ui.js";
+import { initProjects } from "./projects.js";
+import { initBlog } from "./blog.js";
+import { initBooks } from "./books.js";
+
+initChrome();
+
+Promise.allSettled([initProjects(), initBlog(), initBooks()]).then((results) => {
+  results.forEach((result) => {
+    if (result.status === "rejected") {
+      console.error("[main] A page section failed to initialise:", result.reason);
+    }
+  });
+  document.documentElement.classList.add("is-ready");
+});

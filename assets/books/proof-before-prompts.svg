@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200" role="img" aria-label="Proof Before Prompts book cover">
+  <defs>
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.07"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="1200" fill="#191126"/>
+  
+  <g fill="none" stroke="#c297ff" stroke-width="2" stroke-opacity="0.55">
+    <path d="M120 220 h-44 v150 h44"/>
+    <path d="M680 220 h44 v150 h-44"/>
+    <path d="M122 650 h-46 v150 h46"/>
+    <path d="M678 650 h46 v150 h-46"/>
+  </g>
+  <g font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif" fill="#c297ff">
+    <text x="400" y="360" font-size="210" text-anchor="middle" opacity="0.16">⊢</text>
+  </g>
+  <g fill="#f2ecfa" fill-opacity="0.4">
+    <circle cx="400" cy="320" r="4"/>
+    <circle cx="310" cy="400" r="4"/>
+    <circle cx="490" cy="400" r="4"/>
+    <circle cx="250" cy="500" r="4"/>
+    <circle cx="550" cy="500" r="4"/>
+  </g>
+  <g stroke="#f2ecfa" stroke-opacity="0.25">
+    <line x1="400" y1="320" x2="310" y2="400"/>
+    <line x1="400" y1="320" x2="490" y2="400"/>
+    <line x1="310" y1="400" x2="250" y2="500"/>
+    <line x1="490" y1="400" x2="550" y2="500"/>
+  </g>
+
+  <rect width="800" height="1200" filter="url(#grain)" opacity="0.6"/>
+  <rect width="34" height="1200" fill="url(#spine)"/>
+  <rect x="34" y="0" width="1" height="1200" fill="#f2ecfa" opacity="0.18"/>
+
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="88" y="112" fill="#c297ff" font-size="15" letter-spacing="5">REASONING UNDER CHECK</text>
+    <text x="88" y="146" fill="#f2ecfa" fill-opacity="0.55" font-size="13" letter-spacing="2">AI / FORMAL METHODS</text>
+    <g font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif" font-weight="700">
+      <text x="86" y="470" fill="#f2ecfa" font-size="104" letter-spacing="-3">Proof</text>
+      <text x="86" y="580" fill="#f2ecfa" font-size="104" letter-spacing="-3">Before</text>
+      <text x="86" y="690" fill="#f2ecfa" font-size="104" letter-spacing="-3">Prompts</text>
+    </g>
+    <text x="88" y="1010" fill="#f2ecfa" font-size="18" letter-spacing="1">Checking machine reasoning instead of being persuaded.</text>
+    <line x1="88" y1="1052" x2="300" y2="1052" stroke="#c297ff" stroke-width="2"/>
+    <text x="88" y="1092" fill="#f2ecfa" font-size="20" letter-spacing="2">LUNCITY AINEA</text>
+    <text x="712" y="1092" fill="#f2ecfa" fill-opacity="0.55" font-size="12" letter-spacing="3" text-anchor="end">LUNCITY / PRESS</text>
+    <text x="712" y="112" fill="#f2ecfa" fill-opacity="0.6" font-size="12" letter-spacing="3" text-anchor="end">FIRST EDITION</text>
+  </g>
+</svg>

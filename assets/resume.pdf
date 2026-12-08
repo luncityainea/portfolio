@@ -1,0 +1,104 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 5644 >>
+stream
+0.95 0.97 0.94 rg 0 792 595 50 re f
+BT 0.050 0.420 0.220 rg /F3 9 Tf 54 806 Td (> whoami) Tj ET
+BT 0.070 0.090 0.130 rg /F2 24 Tf 54 786 Td (LUNCITY AINEA) Tj ET
+BT 0.360 0.400 0.460 rg /F1 10 Tf 54 768 Td (Computer Scientist - distributed systems, applied ML, security) Tj ET
+BT 0.360 0.400 0.460 rg /F1 8.5 Tf 54 752 Td (Berlin, Germany  |  luncityainea@gmail.com  |  luncity.web.app  |  github.com/luncityaninea) Tj ET
+1.4 w 0.050 0.420 0.220 RG 54 738 m 541 738 l S
+BT 0.050 0.420 0.220 rg /F3 8 Tf 54 714 Td (SUMMARY) Tj ET
+BT 0.070 0.090 0.130 rg /F1 9.4 Tf 54 697 Td (Computer scientist focused on systems that stay correct under load: distributed scheduling,) Tj ET
+BT 0.070 0.090 0.130 rg /F1 9.4 Tf 54 684 Td (interpretability tooling, and security engineering. Comfortable from kernel-adjacent Rust to) Tj ET
+BT 0.070 0.090 0.130 rg /F1 9.4 Tf 54 671 Td (the last 10 KB of a web page. I like small interfaces, honest benchmarks and boring deployments.) Tj ET
+BT 0.050 0.420 0.220 rg /F3 8 Tf 54 648 Td (EXPERIENCE) Tj ET
+0.7 w 0.840 0.850 0.830 RG 54 641 m 541 641 l S
+BT 0.070 0.090 0.130 rg /F2 10.5 Tf 54 624 Td (Independent Researcher & Engineer) Tj ET
+BT 0.360 0.400 0.460 rg /F3 8 Tf 541 624 Td (2023 - Present) Tj ET
+BT 0.360 0.400 0.460 rg /F1 9 Tf 62 609 Td (-) Tj ET
+BT 0.070 0.090 0.130 rg /F1 9.2 Tf 72 609 Td (Designed Helios, a fault-tolerant scheduler sustaining 40k concurrent jobs with sub-2s failover.) Tj ET
+BT 0.360 0.400 0.460 rg /F1 9 Tf 62 596 Td (-) Tj ET
+BT 0.070 0.090 0.130 rg /F1 9.2 Tf 72 596 Td (Built AttnScope, a PyTorch hooking workbench for layer- and head-level causal interventions.) Tj ET
+BT 0.360 0.400 0.460 rg /F1 9 Tf 62 583 Td (-) Tj ET
+BT 0.070 0.090 0.130 rg /F1 9.2 Tf 72 583 Td (Published reproducible benchmarks for lock-free queues; maintainer of two small Rust crates.) Tj ET
+BT 0.070 0.090 0.130 rg /F2 10.5 Tf 54 565 Td (Systems Engineer, Nordlicht Labs) Tj ET
+BT 0.360 0.400 0.460 rg /F3 8 Tf 541 565 Td (2021 - 2023) Tj ET
+BT 0.360 0.400 0.460 rg /F1 9 Tf 62 550 Td (-) Tj ET
+BT 0.070 0.090 0.130 rg /F1 9.2 Tf 72 550 Td (Owned event ingestion at 2.1B events/day; cut p99 latency 38% with an SPSC ring buffer.) Tj ET
+BT 0.360 0.400 0.460 rg /F1 9 Tf 62 537 Td (-) Tj ET
+BT 0.070 0.090 0.130 rg /F1 9.2 Tf 72 537 Td (Led the migration from a shared Postgres queue to partitioned gRPC workers with idempotent retries.) Tj ET
+BT 0.360 0.400 0.460 rg /F1 9 Tf 62 524 Td (-) Tj ET
+BT 0.070 0.090 0.130 rg /F1 9.2 Tf 72 524 Td (Introduced property-based tests for the reconciliation pipeline; incidents dropped by half.) Tj ET
+BT 0.070 0.090 0.130 rg /F2 10.5 Tf 54 506 Td (Software Engineering Intern, Fjord Security) Tj ET
+BT 0.360 0.400 0.460 rg /F3 8 Tf 541 506 Td (Summer 2020) Tj ET
+BT 0.360 0.400 0.460 rg /F1 9 Tf 62 491 Td (-) Tj ET
+BT 0.070 0.090 0.130 rg /F1 9.2 Tf 72 491 Td (Built a WASM pcap parser used in an internal TLS-handshake teaching tool.) Tj ET
+BT 0.360 0.400 0.460 rg /F1 9 Tf 62 478 Td (-) Tj ET
+BT 0.070 0.090 0.130 rg /F1 9.2 Tf 72 478 Td (Wrote the fuzzing harness that found two out-of-bounds reads before release.) Tj ET
+BT 0.050 0.420 0.220 rg /F3 8 Tf 54 450 Td (EDUCATION) Tj ET
+0.7 w 0.840 0.850 0.830 RG 54 443 m 541 443 l S
+BT 0.070 0.090 0.130 rg /F2 10.5 Tf 54 426 Td (M.Sc. Computer Science - TU Berlin) Tj ET
+BT 0.360 0.400 0.460 rg /F3 8 Tf 541 426 Td (2019 - 2021) Tj ET
+BT 0.360 0.400 0.460 rg /F1 9 Tf 62 411 Td (-) Tj ET
+BT 0.070 0.090 0.130 rg /F1 9.2 Tf 72 411 Td (Thesis: Scheduling flexible workloads under intermittent carbon constraints. Grade 1.3.) Tj ET
+BT 0.070 0.090 0.130 rg /F2 10.5 Tf 54 393 Td (B.Sc. Computer Science - University of Edinburgh) Tj ET
+BT 0.360 0.400 0.460 rg /F3 8 Tf 541 393 Td (2015 - 2019) Tj ET
+BT 0.360 0.400 0.460 rg /F1 9 Tf 62 378 Td (-) Tj ET
+BT 0.070 0.090 0.130 rg /F1 9.2 Tf 72 378 Td (First-class honours. Dissertation on memory reclamation strategies for concurrent queues.) Tj ET
+BT 0.050 0.420 0.220 rg /F3 8 Tf 54 350 Td (SELECTED PROJECTS) Tj ET
+0.7 w 0.840 0.850 0.830 RG 54 343 m 541 343 l S
+BT 0.070 0.090 0.130 rg /F2 9.4 Tf 54 326 Td (Helios) Tj ET
+BT 0.360 0.400 0.460 rg /F1 8.9 Tf 142 326 Td (Replicated work-stealing scheduler in Rust; etcd-backed control plane; Prometheus metrics.) Tj ET
+BT 0.070 0.090 0.130 rg /F2 9.4 Tf 54 313 Td (AttnScope) Tj ET
+BT 0.360 0.400 0.460 rg /F1 8.9 Tf 142 313 Td (Attention-flow explorer with activation hooks, ablations and token attribution timelines.) Tj ET
+BT 0.070 0.090 0.130 rg /F2 9.4 Tf 54 300 Td (Packet Lab) Tj ET
+BT 0.360 0.400 0.460 rg /F1 8.9 Tf 142 300 Td (Go + WebAssembly packet explorer that reconstructs TLS handshakes entirely in the browser.) Tj ET
+BT 0.070 0.090 0.130 rg /F2 9.4 Tf 54 287 Td (Ciphernote) Tj ET
+BT 0.360 0.400 0.460 rg /F1 8.9 Tf 142 287 Td (Local-first encrypted notes: per-device WebCrypto keys, CRDT sync, ciphertext-only server.) Tj ET
+BT 0.050 0.420 0.220 rg /F3 8 Tf 54 264 Td (TOOLBOX) Tj ET
+0.7 w 0.840 0.850 0.830 RG 54 257 m 541 257 l S
+BT 0.070 0.090 0.130 rg /F2 9 Tf 54 240 Td (Languages) Tj ET
+BT 0.360 0.400 0.460 rg /F1 9 Tf 142 240 Td (Rust, Go, TypeScript, Python, C, SQL) Tj ET
+BT 0.070 0.090 0.130 rg /F2 9 Tf 54 227 Td (Systems) Tj ET
+BT 0.360 0.400 0.460 rg /F1 9 Tf 142 227 Td (Linux, Kubernetes, gRPC, PostgreSQL, Redis, etcd) Tj ET
+BT 0.070 0.090 0.130 rg /F2 9 Tf 54 214 Td (ML / Security) Tj ET
+BT 0.360 0.400 0.460 rg /F1 9 Tf 142 214 Td (PyTorch, Hugging Face, eval tooling, WebCrypto, eBPF) Tj ET
+BT 0.360 0.400 0.460 rg /F3 7.5 Tf 54 44 Td (Placeholder resume - replace assets/resume.pdf with your own.) Tj ET
+BT 0.360 0.400 0.460 rg /F3 7.5 Tf 541 44 Td (luncity.web.app) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000267 00000 n 
+0000005963 00000 n 
+0000006060 00000 n 
+0000006162 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+6257
+%%EOF

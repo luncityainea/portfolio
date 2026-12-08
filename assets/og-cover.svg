@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="luncity Ainea, Computer Scientist">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080b10"/>
+      <stop offset="1" stop-color="#0a1410"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.18" r="0.65">
+      <stop offset="0" stop-color="#7ee787" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#7ee787" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#7ee787" stroke-opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <g font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace">
+    <text x="72" y="104" fill="#7ee787" font-size="16" letter-spacing="4">~/luncity</text>
+    <text x="1128" y="104" fill="#8b95a5" font-size="14" text-anchor="end" letter-spacing="3">PORTFOLIO / 2026</text>
+    <text x="72" y="272" fill="#eef1f5" font-size="76" font-weight="600" letter-spacing="-3">luncity Ainea</text>
+    <text x="74" y="330" fill="#7ee787" font-size="26">Computer Scientist</text>
+    <text x="74" y="378" fill="#aab4c2" font-size="19">Distributed systems, applied ML, security.</text>
+    <text x="74" y="412" fill="#8b95a5" font-size="17">Building small systems that hold up under load.</text>
+    <g transform="translate(690 200)">
+      <rect width="438" height="270" rx="14" fill="#0b1016" stroke="#2a333f"/>
+      <rect width="438" height="40" rx="14" fill="#11171f"/>
+      <rect y="26" width="438" height="14" fill="#11171f"/>
+      <circle cx="24" cy="20" r="5" fill="#ff7b72" fill-opacity="0.7"/>
+      <circle cx="42" cy="20" r="5" fill="#e3b341" fill-opacity="0.7"/>
+      <circle cx="60" cy="20" r="5" fill="#7ee787" fill-opacity="0.7"/>
+      <text x="28" y="88" fill="#7ee787" font-size="15">$ whoami</text>
+      <text x="28" y="120" fill="#dfe5ec" font-size="15">luncity@ainea:~$</text>
+      <text x="28" y="152" fill="#aab4c2" font-size="14">systems • ml • security</text>
+      <text x="28" y="192" fill="#7ee787" font-size="15">$ ls projects/</text>
+      <text x="28" y="224" fill="#aab4c2" font-size="14">helios  attnscope  verdant</text>
+      <rect x="28" y="248" width="9" height="14" fill="#7ee787">
+        <animate attributeName="opacity" values="1;0.15;1" dur="1.4s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <line x1="72" y1="530" x2="1128" y2="530" stroke="#7ee787" stroke-opacity="0.2"/>
+    <text x="72" y="570" fill="#8b95a5" font-size="14">luncity.web.app</text>
+    <text x="1128" y="570" fill="#8b95a5" font-size="14" text-anchor="end">github.com/luncityaninea</text>
+  </g>
+</svg>

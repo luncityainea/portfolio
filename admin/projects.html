@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Projects — luncity Ainea Admin</title>
+    <meta name="theme-color" content="#0a0c0f" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("portfolio-theme");
+          document.documentElement.dataset.theme =
+            stored ||
+            (window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark");
+        } catch (error) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+  </head>
+
+  <body class="admin-body" data-admin-page="projects">
+    <div class="admin-shell">
+      <aside class="admin-side">
+        <a class="brand" href="/admin/" aria-label="luncity Ainea admin — overview">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 5 5-5 5"/><path d="M13 17h6"/></svg></span>
+          <span class="brand-text">luncity<span class="dim">@</span>ainea<span class="dim">:~$</span></span>
+        </a>
+        <div>
+          <p class="admin-side__label">Studio</p>
+          <ul class="admin-nav">
+            <li><a data-page="dashboard" href="/admin/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></a></li>
+            <li><a data-page="projects" href="/admin/projects.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg><span>Projects</span><span class="nav-count" data-count-projects>0</span></a></li>
+            <li><a data-page="posts" href="/admin/posts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Writing</span><span class="nav-count" data-count-posts>0</span></a></li>
+            <li><a data-page="books" href="/admin/books.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.4 4.5 4 4.5v14c4.4 0 6.5.5 8 2 1.5-1.5 3.6-2 8-2v-14c-4.4 0-6.5.5-8 2Z"/><path d="M12 6.5v14"/></svg><span>Books</span><span class="nav-count" data-count-books>0</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="admin-side__label">Create</p>
+          <ul class="admin-nav">
+            <li><a href="/admin/editor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New essay</span></a></li>
+            <li><a href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg><span>View site</span></a></li>
+          </ul>
+        </div>
+        <div class="admin-side__foot">
+          <div class="admin-user">
+            <span class="avatar" data-admin-avatar>AL</span>
+            <div class="admin-user__meta">
+              <strong data-admin-name>Administrator</strong>
+              <span data-admin-email>checking session…</span>
+            </div>
+          </div>
+          <div class="admin-side__actions">
+            <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false" title="Toggle theme">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+            <button class="admin-signout" type="button" data-signout>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg> Sign out
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="admin-main">
+        <div class="admin-topbar">
+          <div class="admin-topbar__copy">
+            <span class="admin-eyebrow">Work</span>
+            <h1 class="admin-title">Projects</h1>
+            <p class="admin-sub">
+              The work grid on the homepage. Order controls position; featured
+              projects lead the section and carry a star.
+            </p>
+          </div>
+          <div class="admin-actions">
+            <a class="btn btn--ghost" href="/index.html#work" target="_blank" rel="noopener">View on site</a>
+            <button class="btn btn--primary" type="button" id="new-project" data-requires-backend>New project</button>
+          </div>
+        </div>
+
+        <div id="admin-setup"></div>
+
+        <div class="admin-toolbar">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input class="input" id="project-search" type="search" placeholder="Search projects…" aria-label="Search projects" autocomplete="off" />
+          </div>
+          <span class="admin-toolbar__count" id="project-count">0 projects</span>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Cover</th>
+                <th>Project</th>
+                <th>Category</th>
+                <th>Featured</th>
+                <th>Order</th>
+                <th>Updated</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="project-body">
+              <tr><td colspan="7"><div class="admin-loading">Loading projects</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <dialog class="admin-dialog" id="project-dialog">
+          <form class="admin-dialog__form" id="project-form">
+            <div class="admin-dialog__head">
+              <div>
+                <h2 data-dialog-title>New project</h2>
+                <p>Shown in the work grid. Keep the summary to one sentence.</p>
+              </div>
+              <button type="button" class="admin-icon-btn" data-close-dialog aria-label="Close dialog" title="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div class="admin-dialog__body">
+              <div class="admin-form-grid">
+                <div class="field">
+                  <label for="project-title">Title</label>
+                  <input class="input" id="project-title" name="title" type="text" placeholder="Helios" required />
+                </div>
+                <div class="field">
+                  <label for="project-slug">Slug</label>
+                  <input class="input" id="project-slug" name="slug" type="text" placeholder="helios" />
+                </div>
+                <div class="field">
+                  <label for="project-category">Category</label>
+                  <input class="input" id="project-category" name="category" type="text" list="project-categories" placeholder="Systems" />
+                  <datalist id="project-categories">
+                    <option value="Systems"></option>
+                    <option value="AI/ML"></option>
+                    <option value="Web"></option>
+                    <option value="Security"></option>
+                  </datalist>
+                </div>
+                <div class="field">
+                  <label for="project-order">Order</label>
+                  <input class="input" id="project-order" name="order" type="number" min="0" step="1" placeholder="100" />
+                  <p class="field-hint">Lower numbers appear first.</p>
+                </div>
+                <div class="field field--full">
+                  <label for="project-summary">Short summary</label>
+                  <input class="input" id="project-summary" name="summary" type="text" maxlength="180" placeholder="A fault-tolerant task scheduler…" required />
+                </div>
+                <div class="field field--full">
+                  <label for="project-description">Description</label>
+                  <textarea class="textarea" id="project-description" name="description" rows="4" placeholder="What it does, what was hard, and what changed."></textarea>
+                </div>
+                <div class="field">
+                  <label for="project-tech">Tech stack</label>
+                  <input class="input" id="project-tech" name="tech" type="text" placeholder="Rust, gRPC, etcd" />
+                  <p class="field-hint">Comma separated.</p>
+                </div>
+                <div class="field">
+                  <label for="project-live">Live URL</label>
+                  <input class="input" id="project-live" name="liveUrl" type="url" placeholder="https://…" />
+                </div>
+                <div class="field">
+                  <label for="project-repo">Repository URL</label>
+                  <input class="input" id="project-repo" name="repoUrl" type="url" placeholder="https://github.com/…" />
+                </div>
+                <div class="field">
+                  <label>Visibility</label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="featured" />
+                    Feature on the homepage
+                  </label>
+                </div>
+                <div class="field field--full" data-cover>
+                <label>Cover image</label>
+                <div class="cover-field">
+                  <div class="cover-preview" data-cover-preview>
+                    <img alt="" data-cover-img hidden />
+                    <span data-cover-placeholder>No cover</span>
+                  </div>
+                  <div class="cover-controls">
+                    <div class="upload-row">
+                      <input class="input" type="file" accept="image/*" data-cover-file />
+                      <button class="btn btn--ghost btn--sm" type="button" data-cover-clear>Clear</button>
+                    </div>
+                    <div class="upload-progress" data-cover-progress hidden><span></span></div>
+                    <p class="upload-status" data-cover-status></p>
+                    <input class="input" type="url" placeholder="…or paste an image URL" data-cover-url />
+                    <p class="field-hint">Wide image, ideally 1200×750. Uploads go to Firebase Storage.</p>
+                  </div>
+                </div>
+              </div>
+                <p class="upload-status is-error field--full" data-form-error hidden></p>
+              </div>
+            </div>
+            <div class="admin-dialog__foot">
+              <button type="button" class="btn btn--ghost" data-close-dialog>Cancel</button>
+              <button type="submit" class="btn btn--primary" data-requires-backend>Create project</button>
+            </div>
+          </form>
+        </dialog>
+      </main>
+    </div>
+
+    <script type="module" src="/js/admin/projects.js"></script>
+  </body>
+</html>

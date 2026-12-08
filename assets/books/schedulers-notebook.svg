@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200" role="img" aria-label="The Scheduler's Notebook book cover">
+  <defs>
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.07"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="1200" fill="#101a2b"/>
+  
+  <g>
+    <line x1="88" y1="330" x2="712" y2="330" stroke="#eef1f5" stroke-opacity="0.25" stroke-dasharray="4 8"/>
+    <line x1="88" y1="600" x2="712" y2="600" stroke="#eef1f5" stroke-opacity="0.16" stroke-dasharray="4 8"/>
+    <g fill="#f0a35e">
+      <circle cx="150" cy="330" r="9"/>
+      <circle cx="330" cy="330" r="9" fill-opacity="0.7"/>
+      <circle cx="510" cy="330" r="9" fill-opacity="0.45"/>
+      <circle cx="690" cy="330" r="9" fill-opacity="0.25"/>
+    </g>
+    <g fill="#eef1f5" fill-opacity="0.5">
+      <rect x="150" y="640" width="64" height="150" rx="4"/>
+      <rect x="246" y="690" width="64" height="100" rx="4"/>
+      <rect x="342" y="660" width="64" height="130" rx="4"/>
+      <rect x="438" y="720" width="64" height="70" rx="4"/>
+      <rect x="534" y="700" width="64" height="90" rx="4"/>
+    </g>
+    <path d="M150 640 L246 690 L342 660 L438 720 L534 700 L630 748" fill="none" stroke="#f0a35e" stroke-width="2" stroke-opacity="0.7"/>
+    <g fill="none" stroke="#f0a35e" stroke-opacity="0.35">
+      <path d="M88 810 C 240 760, 300 880, 420 830 S 620 760, 712 810"/>
+      <path d="M88 860 C 240 810, 300 930, 420 880 S 620 810, 712 860"/>
+    </g>
+  </g>
+
+  <rect width="800" height="1200" filter="url(#grain)" opacity="0.6"/>
+  <rect width="34" height="1200" fill="url(#spine)"/>
+  <rect x="34" y="0" width="1" height="1200" fill="#eef1f5" opacity="0.18"/>
+
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="88" y="112" fill="#f0a35e" font-size="15" letter-spacing="5">FIELD NOTES / 2018 - 2024</text>
+    <text x="88" y="146" fill="#eef1f5" fill-opacity="0.55" font-size="13" letter-spacing="2">DISTRIBUTED SYSTEMS</text>
+    <g font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif" font-weight="700">
+      <text x="86" y="470" fill="#eef1f5" font-size="92" letter-spacing="-3">The</text>
+      <text x="86" y="568" fill="#eef1f5" font-size="92" letter-spacing="-3">Scheduler's</text>
+      <text x="86" y="665" fill="#eef1f5" font-size="92" letter-spacing="-3">Notebook</text>
+    </g>
+    <text x="88" y="1010" fill="#eef1f5" font-size="18" letter-spacing="1">Fairness, failover and the benchmarks nobody asks for.</text>
+    <line x1="88" y1="1052" x2="300" y2="1052" stroke="#f0a35e" stroke-width="2"/>
+    <text x="88" y="1092" fill="#eef1f5" font-size="20" letter-spacing="2">LUNCITY AINEA</text>
+    <text x="712" y="1092" fill="#eef1f5" fill-opacity="0.55" font-size="12" letter-spacing="3" text-anchor="end">LUNCITY / PRESS</text>
+    <text x="712" y="112" fill="#eef1f5" fill-opacity="0.6" font-size="12" letter-spacing="3" text-anchor="end">SECOND PRINTING</text>
+  </g>
+</svg>

@@ -1,0 +1,428 @@
+# luncity Ainea — Portfolio & Studio
+
+A fast, dependency-free personal site for a computer scientist, plus a private
+CMS for projects, essays and books. Everything is hand-written HTML, CSS and
+ES modules, hosted on Firebase.
+
+- **Public site** — hero, project grid with category filters, a books showcase
+  with retailer links, a Markdown blog and a contact form that falls back to
+  `mailto:`.
+- **Studio (`/admin/`)** — Firebase Auth protected dashboard, project CRUD with
+  image uploads, a Markdown editor with live preview and local draft backup,
+  and book CRUD with dynamic retailer rows.
+- **No build step** — the browser loads the modules directly. Firebase, `marked`
+  and `highlight.js` come from CDNs via dynamic imports.
+
+---
+
+## Stack
+
+| Layer      | Choice                                                            |
+| ---------- | ----------------------------------------------------------------- |
+| Markup     | HTML5, shared header/footer per page                              |
+| Styles     | CSS custom properties, grid, flexbox, dark/light themes           |
+| Behaviour  | Vanilla JavaScript ES modules                                     |
+| Markdown   | `marked` + `highlight.js` + `DOMPurify` (CDN)                     |
+| Backend    | Firebase Hosting, Firestore, Auth, Storage                        |
+| Security   | `firestore.rules` + `storage.rules` (public read / admin write)   |
+
+No framework, bundler or package manager is required to run the site.
+
+---
+
+## Project structure
+
+```
+.
+├── index.html              Public homepage (hero, work, books, writing, about)
+├── books.html              Full book showcase with tag filters and detail dialogs
+├── blog.html               Published essay index with tag filters
+├── blog-post.html          Single essay rendered from Markdown
+├── 404.html                Not-found page
+├── admin/
+│   ├── login.html          Firebase sign-in
+│   ├── index.html          Dashboard
+│   ├── projects.html       Project CRUD + cover upload
+│   ├── posts.html          Essay list, publish toggle, delete
+│   ├── editor.html         Markdown editor with live preview
+│   └── books.html          Book CRUD + retailer rows + cover upload
+├── css/
+│   ├── styles.css          Public design system, themes, components
+│   └── admin.css           Studio UI (reuses the tokens from styles.css)
+├── js/
+│   ├── firebase-config.js  ← put your Firebase keys here
+│   ├── firebase.js         Lazy SDK bootstrap (dynamic CDN imports)
+│   ├── api.js              Data access: public reads + admin CRUD
+│   ├── data/sample.js      Demo projects, posts, books
+│   ├── markdown.js         Markdown → sanitised HTML, code copy buttons
+│   ├── site.js             Site metadata, categories, navigation
+│   ├── utils.js            Formatting, slugging, dates, tags
+│   ├── ui.js               Theme, nav, contact form
+│   ├── main.js             Homepage controller
+│   ├── projects.js         Project grid + filters
+│   ├── books.js            Book showcase + detail dialog
+│   ├── blog.js             Blog index / post rendering
+│   └── admin/
+│       ├── auth.js         requireAdmin, sign-in, password reset
+│       ├── ui.js           Shell, setup notices, toasts, confirm dialogs
+│       ├── media.js        Cover upload field
+│       ├── login.js        Login page controller
+│       ├── dashboard.js    Overview controller
+│       ├── projects.js     Projects page controller
+│       ├── posts.js        Posts page controller
+│       ├── editor.js       Markdown editor controller
+│       └── books.js        Books page controller
+├── assets/                 SVG covers/OG image, favicon, résumé placeholder
+├── firestore.rules         Firestore security rules
+├── storage.rules           Storage security rules
+├── firestore.indexes.json  Composite index for posts
+├── firebase.json           Hosting + rules deployment config
+└── README.md
+```
+
+---
+
+## Run locally
+
+Because the site uses root-relative paths (`/css/…`, `/js/…`, `/assets/…`),
+serve it over HTTP rather than opening `file://`.
+
+```bash
+# Any static server works. Python is always available:
+python3 -m http.server 4173
+# → http://127.0.0.1:4173
+```
+
+Until Firebase is configured the public site runs in **demo mode** using the
+sample content in `js/data/sample.js`. The admin pages also load, show a
+"backend not connected" notice, and disable every write action.
+
+With the Firebase CLI you can preview the real hosting config:
+
+```bash
+firebase serve --only hosting
+```
+
+---
+
+## Connect Firebase
+
+### 1. Create the project
+
+1. Open the [Firebase console](https://console.firebase.google.com/) and create
+   a project.
+2. Add a **Web app** (Project settings → General → Your apps).
+3. Copy the SDK config object into `js/firebase-config.js`:
+
+```js
+export const firebaseConfig = {
+  apiKey: "…",
+  authDomain: "your-project.firebaseapp.com",
+  projectId: "your-project",
+  storageBucket: "your-project.appspot.com",
+  messagingSenderId: "…",
+  appId: "…",
+};
+```
+
+> The web config is **not** a secret. Firestore/Storage rules protect the data.
+> Once `apiKey` and `projectId` no longer contain `REPLACE`, the site leaves demo
+> mode automatically.
+
+### 2. Enable sign-in
+
+In **Authentication → Sign-in method**, enable:
+
+- **Email/Password**
+- **Google** (optional, but the login page offers it)
+
+Create the administrator account under **Authentication → Users → Add user**.
+Google accounts are created the first time someone signs in with Google.
+
+### 3. Set the admin allowlist
+
+Edit **both** of these, keeping them identical:
+
+- `js/firebase-config.js` → `ADMIN_EMAILS`
+- `firestore.rules` and `storage.rules` → the email list in `isAdmin()`
+
+```js
+export const ADMIN_EMAILS = ["luncityainea@gmail.com"];
+```
+
+```js
+request.auth.token.email in ['luncityainea@gmail.com']
+```
+
+Use the exact address you sign in with. Email rules are case-sensitive in
+Firestore, so keep everything lowercase.
+
+### 4. Create the database and bucket
+
+- **Firestore Database** → Create database → **Production mode**.
+- **Storage** → Get started (the default bucket is fine).
+
+### 5. Link the CLI and deploy the rules
+
+```bash
+npm install -g firebase-tools   # once
+firebase login
+firebase use --add              # pick your project, alias it "default"
+firebase deploy --only firestore:rules,firestore:indexes,storage
+```
+
+### 6. Deploy the site
+
+```bash
+firebase deploy --only hosting
+```
+
+`firebase.json` publishes the repository root, ignores dotfiles and the rules
+files, and adds long-lived caching for images, PDFs and fonts.
+
+---
+
+## Seed sample content (optional)
+
+1. Configure Firebase and deploy the rules (steps above).
+2. Sign in at `/admin/login.html`.
+3. On the dashboard choose **Import sample content**.
+
+This writes the demo projects, essays and books into Firestore with fixed IDs,
+so re-running it overwrites the same documents. It requires an authenticated
+admin because the rules allow writes only for the allowlist.
+
+To start from a clean slate instead, skip seeding and create content from the
+studio.
+
+---
+
+## Data model
+
+### `projects/{id}`
+
+| Field         | Type      | Notes                                         |
+| ------------- | --------- | --------------------------------------------- |
+| `title`       | string    | Required                                      |
+| `slug`        | string    | Unique, used for lookups                      |
+| `summary`     | string    | One line for the cards                        |
+| `description` | string    | Longer text for the detail view               |
+| `category`    | string    | One of `js/site.js` → `categories`            |
+| `tech`        | string[]  | Stack chips                                   |
+| `liveUrl`     | string    | Optional                                      |
+| `repoUrl`     | string    | Optional                                      |
+| `coverImage`  | string    | Storage download URL or absolute image URL    |
+| `featured`    | boolean   | Leads the work grid                           |
+| `order`       | number    | Lower first; ties fall back to title          |
+| `createdAt`   | timestamp | Server timestamp                              |
+| `updatedAt`   | timestamp | Server timestamp                              |
+
+### `posts/{id}`
+
+| Field         | Type      | Notes                                           |
+| ------------- | --------- | ----------------------------------------------- |
+| `title`       | string    | Required                                        |
+| `slug`        | string    | Unique; used by `/blog-post.html?slug=…`        |
+| `summary`     | string    | Card / SEO description (auto-derived if empty)  |
+| `content`     | string    | Markdown                                        |
+| `tags`        | string[]  | Filter chips                                    |
+| `coverImage`  | string    | Optional                                        |
+| `published`   | boolean   | Public reads are limited to `true`              |
+| `publishedAt` | timestamp | Set on first publish, cleared on unpublish      |
+| `createdAt`   | timestamp | Server timestamp                                |
+| `updatedAt`   | timestamp | Server timestamp                                |
+| `author`      | string    | Defaults to the site owner                      |
+
+Public post queries filter on `published == true` and order by `publishedAt`
+descending, so `firestore.indexes.json` ships the required composite index.
+
+### `books/{id}`
+
+| Field             | Type      | Notes                                          |
+| ----------------- | --------- | ---------------------------------------------- |
+| `title`           | string    | Required                                       |
+| `slug`            | string    | Unique                                         |
+| `author`          | string    | Defaults to the site owner                     |
+| `coverImageUrl`   | string    | Storage download URL or absolute image URL     |
+| `shortDescription`| string    | Card text                                      |
+| `longDescription` | string    | Markdown shown in the public detail dialog     |
+| `publishedDate`   | string    | `YYYY-MM-DD`; used for sorting                 |
+| `tags`            | string[]  | Filter chips                                   |
+| `retailers`       | array     | `[{ name: "Amazon", url: "https://…" }]`       |
+| `featured`        | boolean   | Shown on the homepage                          |
+| `order`           | number    | Sort fallback                                  |
+| `createdAt`       | timestamp | Server timestamp                               |
+| `updatedAt`       | timestamp | Server timestamp                               |
+
+The API normalises the legacy `coverImage` field on books to
+`coverImageUrl`, but new writes should use `coverImageUrl`.
+
+---
+
+## Hardening admin access
+
+The email allowlist is intentionally simple. To remove emails from the rules
+altogether:
+
+1. Give the account the custom claim `admin: true` with the Admin SDK:
+
+```js
+// Node script using firebase-admin, run once
+const admin = require("firebase-admin");
+admin.initializeApp({ credential: admin.credential.applicationDefault() });
+
+const user = await admin.auth().getUserByEmail("luncityainea@gmail.com");
+await admin.auth().setCustomUserClaims(user.uid, { admin: true });
+```
+
+2. Sign out and back in so the client receives a fresh ID token.
+3. Optionally replace the email lists in both rules files with a UID check:
+
+```js
+function isAdmin() {
+  return request.auth != null
+    && request.auth.token.admin == true;
+}
+```
+
+The client already treats a `admin: true` claim as sufficient in
+`js/admin/auth.js`, so no frontend change is needed.
+
+**Never** allow public writes. If you fork this and add a new collection, add a
+rule for it and keep the default `allow read, write: if false;` catch-all.
+
+---
+
+## Customising the identity
+
+The site ships with the identity **luncity Ainea** (**Ainea James Alung'au**,
+`luncityainea@gmail.com`). The biography, timeline, Berlin location and all
+demo projects, essays and books are still fictional sample copy — replace them
+with your real details.
+
+Only the domain (`luncity.web.app`) is a placeholder. GitHub
+(`github.com/luncityaninea`) and LinkedIn
+(`linkedin.com/in/luncity-ainea-326a62344`) already point at the real
+profiles. Update the domain in `js/site.js`, the public HTML metadata and the
+JSON-LD block in `index.html` when you have one.
+
+To make it yours, search for `luncity` and update:
+
+- `js/site.js` — name, email, location, social URLs, categories.
+- `index.html`, `books.html`, `blog.html`, `blog-post.html`, `404.html` — copy,
+  metadata, JSON-LD and social links.
+- `js/data/sample.js` — demo projects, essays and books.
+- `assets/` — `favicon.svg`, `og-cover.svg`, project/post/book covers, and
+  `resume.pdf` (replace the placeholder PDF).
+- `js/firebase-config.js` — `ADMIN_EMAILS`.
+- `firestore.rules` + `storage.rules` — the same allowlist.
+- `admin/*.html` — brand mark and titles (the shell is generated, but the
+  files are plain HTML and safe to edit).
+
+Theme colours live in `css/styles.css` under `:root` (dark) and
+`[data-theme="light"]`. The theme is stored in `localStorage` under
+`portfolio-theme`.
+
+---
+
+## Common tasks
+
+| Task                         | Where                                              |
+| ---------------------------- | -------------------------------------------------- |
+| Add/edit a project           | `/admin/projects.html`                             |
+| Write or publish an essay    | `/admin/editor.html`                               |
+| Add a book + retailer links  | `/admin/books.html`                                |
+| Toggle an essay live/draft   | `/admin/posts.html` → eye button                   |
+| Import the demo content      | `/admin/` → Import sample content                  |
+| Change categories            | `js/site.js` → `categories` (and the datalist in the generator) |
+| Change colours / fonts       | `css/styles.css` tokens                            |
+| Change hero/about copy       | `index.html`                                       |
+| Change the résumé            | Replace `assets/resume.pdf`                        |
+
+### Keyboard shortcuts in the editor
+
+| Shortcut          | Action        |
+| ----------------- | ------------- |
+| `Ctrl/Cmd + S`    | Save draft    |
+| `Ctrl/Cmd + Enter`| Publish       |
+
+The editor also keeps a snapshot in `localStorage` while you type and offers to
+restore it after a reload or crash.
+
+---
+
+## Deployment commands
+
+```bash
+# Everything (hosting + rules + indexes)
+firebase deploy
+
+# Hosting only
+firebase deploy --only hosting
+
+# Security rules and indexes only
+firebase deploy --only firestore:rules,firestore:indexes,storage
+
+# Local hosting preview
+firebase serve --only hosting
+
+# Emulators (optional)
+firebase emulators:start
+```
+
+---
+
+## Troubleshooting
+
+**The site shows sample content / the admin says "Backend not connected".**
+`js/firebase-config.js` still has `REPLACE_WITH_…` values (or `projectId` is
+missing). Paste the real web config and hard-reload.
+
+**"The query requires an index" when opening the blog.**
+Deploy `firestore.indexes.json`:
+
+```bash
+firebase deploy --only firestore:indexes
+```
+
+The first build can take a minute. The console error also contains a direct
+"create index" link.
+
+**Sign-in succeeds but the page redirects to `?error=unauthorized`.**
+The signed-in email is not on the allowlist. Make sure the address matches
+exactly in `js/firebase-config.js` **and** in both rules files, then redeploy
+the rules. Google accounts must be added the same way.
+
+**Google sign-in popup fails with `auth/unauthorized-domain`.**
+Add your hosting domain (for example `your-project.web.app` and any custom
+domain) under **Authentication → Settings → Authorized domains**.
+
+**Cover uploads fail with `storage/unauthorized`.**
+Deploy `storage.rules`. Confirm you are signed in as an allowlisted admin and
+that the file is an image under 8 MB. Storage also needs the default bucket to
+exist (**Storage → Get started**).
+
+**Images load on the site but not in the admin preview.**
+Some hosts block hot-linking; upload through the studio instead of pasting an
+external URL, or use a URL that allows cross-origin reads.
+
+**`/admin/` returns the public 404 page.**
+Make sure the `admin/` folder was deployed (it is not ignored) and that you are
+using a server that resolves directory indexes. `firebase serve` and Firebase
+Hosting do this automatically.
+
+**The blog post page is slow on first load.**
+`marked`, `highlight.js` and `DOMPurify` are fetched from CDNs. The page renders
+a fallback if they are unavailable; a warm cache makes later loads instant.
+
+---
+
+## Notes
+
+- The `assets/resume.pdf` file is a placeholder — replace it with a real PDF.
+- Sample covers are SVGs generated for the demo; replace them with your own
+  images and upload through the studio.
+- The contact form opens the visitor's email client. Nothing is stored; there is
+  no server-side form handler to maintain.
+- This project intentionally has no build step, no framework and no npm
+  dependencies. Keep it that way unless you have a concrete reason not to.

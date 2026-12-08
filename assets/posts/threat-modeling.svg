@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Threat Model cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080b10"/>
+      <stop offset="1" stop-color="#0a0f0c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.32" r="0.62">
+      <stop offset="0" stop-color="#ff7b72" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ff7b72" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ff7b72" stroke-opacity="0.055"/>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <g opacity="0.9"><g>
+<rect x="570" y="190" width="60" height="26" rx="4" fill="#ff7b72" fill-opacity="0.26" stroke="#ff7b72" stroke-opacity="0.3"/>
+<rect x="622" y="227" width="60" height="26" rx="4" fill="#ff7b72" fill-opacity="0.15" stroke="#ff7b72" stroke-opacity="0.3"/>
+<rect x="674" y="264" width="60" height="26" rx="4" fill="#ff7b72" fill-opacity="0.20" stroke="#ff7b72" stroke-opacity="0.3"/>
+<rect x="726" y="301" width="60" height="26" rx="4" fill="#ff7b72" fill-opacity="0.18" stroke="#ff7b72" stroke-opacity="0.3"/>
+<rect x="778" y="338" width="60" height="26" rx="4" fill="#ff7b72" fill-opacity="0.13" stroke="#ff7b72" stroke-opacity="0.3"/>
+<rect x="830" y="375" width="60" height="26" rx="4" fill="#ff7b72" fill-opacity="0.28" stroke="#ff7b72" stroke-opacity="0.3"/>
+<rect x="882" y="412" width="60" height="26" rx="4" fill="#ff7b72" fill-opacity="0.16" stroke="#ff7b72" stroke-opacity="0.3"/>
+<rect x="934" y="209" width="60" height="26" rx="4" fill="#ff7b72" fill-opacity="0.08" stroke="#ff7b72" stroke-opacity="0.3"/>
+<rect x="986" y="246" width="60" height="26" rx="4" fill="#ff7b72" fill-opacity="0.20" stroke="#ff7b72" stroke-opacity="0.3"/>
+<rect x="1038" y="283" width="60" height="26" rx="4" fill="#ff7b72" fill-opacity="0.28" stroke="#ff7b72" stroke-opacity="0.3"/>
+</g>
+<rect x="745.0" y="245.0" width="210" height="210" rx="18" fill="none" stroke="#ff7b72" stroke-width="1.5" stroke-opacity="0.65" transform="rotate(0 850 350)"/>
+<rect x="775.0" y="275.0" width="150" height="150" rx="24" fill="none" stroke="#ff7b72" stroke-width="1.5" stroke-opacity="0.52" transform="rotate(8 850 350)"/>
+<rect x="802.0" y="302.0" width="96" height="96" rx="30" fill="none" stroke="#ff7b72" stroke-width="1.5" stroke-opacity="0.39" transform="rotate(16 850 350)"/>
+<circle cx="850" cy="350" r="20" fill="#ff7b72" fill-opacity="0.8"/></g>
+  <rect width="1200" height="750" filter="url(#grain)" opacity="0.5"/>
+  <g font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace">
+    <text x="64" y="622" fill="#ff7b72" font-size="15" letter-spacing="4" opacity="0.85">N° 02</text>
+    <text x="64" y="668" fill="#eef1f5" font-size="36" letter-spacing="-0.5">Threat Model</text>
+    <text x="64" y="702" fill="#8b95a5" font-size="17" letter-spacing="1">solo developers</text>
+    <text x="1136" y="70" fill="#ff7b72" font-size="13" text-anchor="end" letter-spacing="3" opacity="0.7">LUNCITY AINEA / 2026</text>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="749" fill="none" stroke="#ff7b72" stroke-opacity="0.15"/>
+</svg>

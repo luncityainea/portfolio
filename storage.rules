@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Storage security rules for cover images.
+//
+// Anyone may read images (they are served through Firebase Storage download
+// URLs). Only administrators may upload, replace or delete them.
+//
+// Keep the allowlist in sync with firestore.rules and
+// js/firebase-config.js (ADMIN_EMAILS).
+//
+// Deploy with:
+//   firebase deploy --only storage
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAdmin() {
+      return request.auth != null
+        && (
+          request.auth.token.email in [
+            'luncityainea@gmail.com'
+          ]
+          || request.auth.token.admin == true
+        );
+    }
+
+    match /{allPaths=**} {
+      allow read: if true;
+
+      // Images only, up to 8 MB — matches the client-side check in
+      // js/api.js and js/admin/media.js.
+      allow create, update: if isAdmin()
+        && request.resource.size < 8 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+
+      allow delete: if isAdmin();
+    }
+  }
+}
