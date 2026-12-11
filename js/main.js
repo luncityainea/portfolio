@@ -3,10 +3,11 @@ import { initChrome } from "./ui.js";
 import { initProjects } from "./projects.js";
 import { initBlog } from "./blog.js";
 import { initBooks } from "./books.js";
+import { initTimeline } from "./timeline.js";
 
 initChrome();
 
-Promise.allSettled([initProjects(), initBlog(), initBooks()]).then((results) => {
+Promise.allSettled([initProjects(), initBlog(), initBooks(), initTimeline()]).then((results) => {
   results.forEach((result) => {
     if (result.status === "rejected") {
       console.error("[main] A page section failed to initialise:", result.reason);

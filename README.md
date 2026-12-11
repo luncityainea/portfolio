@@ -45,7 +45,8 @@ No framework, bundler or package manager is required to run the site.
 │   ├── projects.html       Project CRUD + cover upload
 │   ├── posts.html          Essay list, publish toggle, delete
 │   ├── editor.html         Markdown editor with live preview
-│   └── books.html          Book CRUD + retailer rows + cover upload
+│   ├── books.html          Book CRUD + retailer rows + cover upload
+│   └── timeline.html       About-section experience & education editor
 ├── css/
 │   ├── styles.css          Public design system, themes, components
 │   └── admin.css           Studio UI (reuses the tokens from styles.css)
@@ -53,7 +54,7 @@ No framework, bundler or package manager is required to run the site.
 │   ├── firebase-config.js  ← put your Firebase keys here
 │   ├── firebase.js         Lazy SDK bootstrap (dynamic CDN imports)
 │   ├── api.js              Data access: public reads + admin CRUD
-│   ├── data/sample.js      Demo projects, posts, books
+│   ├── data/sample.js      Demo projects, posts, books, timeline
 │   ├── markdown.js         Markdown → sanitised HTML, code copy buttons
 │   ├── site.js             Site metadata, categories, navigation
 │   ├── utils.js            Formatting, slugging, dates, tags
@@ -62,6 +63,7 @@ No framework, bundler or package manager is required to run the site.
 │   ├── projects.js         Project grid + filters
 │   ├── books.js            Book showcase + detail dialog
 │   ├── blog.js             Blog index / post rendering
+│   ├── timeline.js         About timeline renderer
 │   └── admin/
 │       ├── auth.js         requireAdmin, sign-in, password reset
 │       ├── ui.js           Shell, setup notices, toasts, confirm dialogs
@@ -71,7 +73,8 @@ No framework, bundler or package manager is required to run the site.
 │       ├── projects.js     Projects page controller
 │       ├── posts.js        Posts page controller
 │       ├── editor.js       Markdown editor controller
-│       └── books.js        Books page controller
+│       ├── books.js        Books page controller
+│       └── timeline.js     Timeline page controller
 ├── assets/                 SVG covers/OG image, favicon, résumé placeholder
 ├── firestore.rules         Firestore security rules
 ├── storage.rules           Storage security rules
@@ -242,6 +245,21 @@ descending, so `firestore.indexes.json` ships the required composite index.
 The API normalises the legacy `coverImage` field on books to
 `coverImageUrl`, but new writes should use `coverImageUrl`.
 
+### `content/timeline`
+
+A single document holding the ordered About timeline. Public reads are open;
+only admins can write it. Until the document exists the homepage keeps the
+built-in markup in `index.html`, and the studio offers **Import current
+timeline** once to copy those four entries in.
+
+| Field       | Type      | Notes                                              |
+| ----------- | --------- | -------------------------------------------------- |
+| `entries`   | array     | Ordered top to bottom                              |
+| `updatedAt` | timestamp | Server timestamp                                   |
+
+Each entry has `date`, `role`, `organisation`, `description` and `location`.
+Dates are free text, so `2023 — present` is valid.
+
 ---
 
 ## Hardening admin access
@@ -281,9 +299,10 @@ rule for it and keep the default `allow read, write: if false;` catch-all.
 ## Customising the identity
 
 The site ships with the identity **luncity Ainea** (**Ainea James Alung'au**,
-`luncityainea@gmail.com`). The biography, timeline, Nairobi location and all
-demo projects, essays and books are still fictional sample copy — replace them
-with your real details.
+`luncityainea@gmail.com`). The biography, Nairobi location and all demo
+projects, essays and books are still fictional sample copy — replace them with
+your real details. The About timeline is already editable from the studio at
+`/admin/timeline.html`.
 
 The site is live at `https://luncity.web.app` (Firebase project `luncity`),
 and GitHub (`github.com/luncityainea`) and LinkedIn
@@ -296,7 +315,7 @@ To make it yours, search for `luncity` and update:
 - `js/site.js` — name, email, location, social URLs, categories.
 - `index.html`, `books.html`, `blog.html`, `blog-post.html`, `404.html` — copy,
   metadata, JSON-LD and social links.
-- `js/data/sample.js` — demo projects, essays and books.
+- `js/data/sample.js` — demo projects, essays, books and timeline entries.
 - `assets/` — `favicon.svg`, `og-cover.svg`, project/post/book covers, and
   `resume.pdf` (replace the placeholder PDF).
 - `js/firebase-config.js` — `ADMIN_EMAILS`.
@@ -317,11 +336,12 @@ Theme colours live in `css/styles.css` under `:root` (dark) and
 | Add/edit a project           | `/admin/projects.html`                             |
 | Write or publish an essay    | `/admin/editor.html`                               |
 | Add a book + retailer links  | `/admin/books.html`                                |
+| Edit the About timeline      | `/admin/timeline.html`                             |
 | Toggle an essay live/draft   | `/admin/posts.html` → eye button                   |
 | Import the demo content      | `/admin/` → Import sample content                  |
 | Change categories            | `js/site.js` → `categories` and the datalist in `admin/projects.html` |
 | Change colours / fonts       | `css/styles.css` tokens                            |
-| Change hero/about copy       | `index.html`                                       |
+| Change hero / About prose    | `index.html` (the timeline has its own page)       |
 | Change the résumé            | Replace `assets/resume.pdf`                        |
 
 ### Keyboard shortcuts in the editor

@@ -3,7 +3,7 @@ rules_version = '2';
 // Firestore security rules for the portfolio.
 //
 // Public reads:
-//   - projects and books are fully public
+//   - projects, books and content documents are fully public
 //   - posts are public only when `published == true`
 //
 // Writes are restricted to administrators. An administrator is either:
@@ -50,6 +50,13 @@ service cloud.firestore {
 
     // Books -----------------------------------------------------------------
     match /books/{bookId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Editable site copy ----------------------------------------------------
+    // `content/timeline` holds the ordered About timeline entries.
+    match /content/{docId} {
       allow read: if true;
       allow create, update, delete: if isAdmin();
     }

@@ -6,7 +6,7 @@
  * when the backend is unavailable.
  */
 import { firebaseReady, isFirebaseConfigured } from "./firebase.js";
-import { sampleBooks, samplePosts, sampleProjects } from "./data/sample.js";
+import { sampleBooks, samplePosts, sampleProjects, sampleTimeline } from "./data/sample.js";
 import { byNewest, readingTime, slugify, toDate } from "./utils.js";
 
 export const isDemoMode = !isFirebaseConfigured;
@@ -101,6 +101,23 @@ const sortBooks = (items) =>
     return a.title.localeCompare(b.title);
   });
 
+function normalizeTimelineEntry(entry = {}) {
+  return {
+    date: String(entry.date || "").trim(),
+    role: String(entry.role || "").trim(),
+    organisation: String(entry.organisation || "").trim(),
+    description: String(entry.description || "").trim(),
+    location: String(entry.location || "").trim(),
+  };
+}
+
+const cleanTimeline = (entries) =>
+  (Array.isArray(entries) ? entries : [])
+    .map(normalizeTimelineEntry)
+    .filter((entry) => entry.role || entry.date);
+
+const TIMELINE_DOC = ["content", "timeline"];
+
 /* -------------------------------------------------------------------------- */
 /* Public reads                                                               */
 /* -------------------------------------------------------------------------- */
@@ -190,6 +207,39 @@ export async function getBookBySlug(slug) {
   return { book: items.find((book) => book.slug === slug) || null, demo };
 }
 
+/**
+ * The homepage timeline. `saved` is false until an admin has imported the
+ * built-in entries, which lets the static markup in index.html stay in place
+ * as a no-JavaScript fallback.
+ */
+export async function getTimeline() {
+  if (isDemoMode) {
+    return { entries: cleanTimeline(sampleTimeline), demo: true, saved: false };
+  }
+
+  const fb = await firebaseReady;
+  if (!fb) {
+    return {
+      entries: cleanTimeline(sampleTimeline),
+      demo: true,
+      saved: false,
+      error: true,
+    };
+  }
+
+  try {
+    const snapshot = await fb.fs.getDoc(fb.fs.doc(fb.db, ...TIMELINE_DOC));
+    if (!snapshot.exists()) {
+      return { entries: [], demo: false, saved: false };
+    }
+    const data = snapshot.data() || {};
+    return { entries: cleanTimeline(data.entries), demo: false, saved: true };
+  } catch (error) {
+    console.error("[api] Failed to load the timeline:", error);
+    return { entries: [], demo: false, saved: false, error };
+  }
+}
+
 /* -------------------------------------------------------------------------- */
 /* Admin reads                                                                */
 /* -------------------------------------------------------------------------- */
@@ -218,6 +268,29 @@ export async function isSlugTaken(collection, slug, excludeId = "") {
   );
   const snapshot = await fb.fs.getDocs(q);
   return snapshot.docs.some((doc) => doc.id !== excludeId);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Timeline                                                                   */
+/* -------------------------------------------------------------------------- */
+
+export async function getTimelineForAdmin() {
+  const fb = await context();
+  const snapshot = await fb.fs.getDoc(fb.fs.doc(fb.db, ...TIMELINE_DOC));
+  if (!snapshot.exists()) return { entries: [], saved: false };
+  const data = snapshot.data() || {};
+  return { entries: cleanTimeline(data.entries), saved: true };
+}
+
+/** Replace the whole ordered list. Returns the normalised entries. */
+export async function saveTimeline(entries) {
+  const fb = await context();
+  const clean = cleanTimeline(entries);
+  await fb.fs.setDoc(fb.fs.doc(fb.db, ...TIMELINE_DOC), {
+    entries: clean,
+    updatedAt: fb.fs.serverTimestamp(),
+  });
+  return clean;
 }
 
 /* -------------------------------------------------------------------------- */

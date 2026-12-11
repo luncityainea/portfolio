@@ -643,3 +643,43 @@ This is the book I wanted after deleting a 400 MB node_modules folder for the th
     order: 4,
   },
 ];
+
+/**
+ * The experience & education list shown in the homepage About section.
+ * The same markup ships in index.html as a no-JavaScript fallback; this copy
+ * is what the studio imports the first time the timeline is edited.
+ */
+export const sampleTimeline = [
+  {
+    date: "2023 — present",
+    role: "Independent researcher & engineer",
+    organisation: "",
+    description:
+      "Building Helios and AttnScope, writing books, and taking on systems and security consulting.",
+    location: "Nairobi",
+  },
+  {
+    date: "2021 — 2023",
+    role: "Systems engineer",
+    organisation: "Nordlicht Labs",
+    description:
+      "Owned event ingestion at 2.1B events/day; cut p99 latency by 38% and halved reconciliation incidents.",
+    location: "Berlin",
+  },
+  {
+    date: "2019 — 2021",
+    role: "M.Sc. Computer Science",
+    organisation: "TU Berlin",
+    description:
+      "Thesis on scheduling flexible workloads under intermittent carbon constraints.",
+    location: "Berlin",
+  },
+  {
+    date: "2015 — 2019",
+    role: "B.Sc. Computer Science",
+    organisation: "Tharaka University",
+    description:
+      "First-class honours. Dissertation on memory reclamation for concurrent queues.",
+    location: "Kenya",
+  },
+];

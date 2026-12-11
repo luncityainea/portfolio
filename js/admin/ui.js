@@ -115,6 +115,20 @@ async function hydrateNavCounts(fb) {
         node.textContent = String(count);
       });
   });
+
+  // The timeline is one document holding an ordered array.
+  if (fs.getDoc && fs.doc) {
+    fs.getDoc(fs.doc(db, "content", "timeline"))
+      .then((snapshot) => {
+        const count = snapshot.exists()
+          ? (snapshot.data().entries || []).length
+          : 0;
+        document.querySelectorAll("[data-count-timeline]").forEach((node) => {
+          node.textContent = String(count);
+        });
+      })
+      .catch(() => {});
+  }
 }
 
 function renderSetup(demo, error) {
