@@ -124,17 +124,22 @@ Every push to `main` deploys Hosting with
 `FIREBASE_SERVICE_ACCOUNT_LUNCITY` repository secret. Pull requests get a
 temporary preview channel instead of touching the live site.
 
-### Finish in the Firebase console (one-time)
+### Signing in to the studio
 
-Two features have no public provisioning API, so they need one click each:
+Authentication is enabled with **Email/Password**, and the administrator
+account `luncityainea@gmail.com` already exists. Set its password from the
+reset email, or use **Forgot password?** on
+<https://luncity.web.app/admin/login.html>.
 
-1. **Authentication → Get started**, then enable **Email/Password** and
-   **Google**, and add the administrator under **Users**.
-2. **Storage → Get started** — new Firebase projects need the Blaze plan for
-   Cloud Storage, which also enables image uploads in the studio.
-
-The admin allowlist is already set to `luncityainea@gmail.com` in
+The admin allowlist is set to `luncityainea@gmail.com` in
 `js/firebase-config.js`, `firestore.rules` and `storage.rules`.
+
+### Still needs the Firebase console
+
+1. **Google sign-in** (optional) — enabling it provisions an OAuth client,
+   which has no public API.
+2. **Storage** — Cloud Storage requires the **Blaze** plan. Until then,
+   uploading images from the studio is disabled, but image URLs work fine.
 
 ### Rebuilding this setup for another project
 
@@ -165,9 +170,8 @@ files, and adds long-lived caching for images, PDFs and fonts.
 
 ## Seed sample content (optional)
 
-1. Enable Authentication in the Firebase console (see above).
-2. Sign in at `/admin/login.html`.
-3. On the dashboard choose **Import sample content**.
+1. Sign in at `/admin/login.html` (see above for the account).
+2. On the dashboard choose **Import sample content**.
 
 This writes the demo projects, essays and books into Firestore with fixed IDs,
 so re-running it overwrites the same documents. It requires an authenticated
