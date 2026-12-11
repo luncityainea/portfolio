@@ -15,8 +15,7 @@ export const sampleProjects = [
     description:
       "Helios is a work-stealing scheduler built around a replicated control plane. Workers advertise capacity over gRPC; the leader balances queues with a weighted fair-share policy and survives failover in under two seconds. Includes a Prometheus exporter, structured audit log, and a deterministic replay harness for post-mortems.",
     tech: ["Rust", "Tokio", "gRPC", "etcd", "Prometheus"],
-    liveUrl: "https://luncity.web.app/projects/helios",
-    repoUrl: "https://github.com/luncityaninea/helios",
+    repoUrl: "https://github.com/luncityainea/helios",
     coverImage: "/assets/projects/helios.svg",
     featured: true,
     order: 1,
@@ -31,8 +30,7 @@ export const sampleProjects = [
     description:
       "AttnScope instruments Hugging Face models with streaming activation hooks, then renders per-head attention flow, ablation deltas, and token attribution in a single timeline. The goal is to make it routine to ask which heads actually carry a behaviour — not just which ones look busy.",
     tech: ["Python", "PyTorch", "NumPy", "FastAPI"],
-    liveUrl: "https://luncity.web.app/projects/attnscope",
-    repoUrl: "https://github.com/luncityaninea/attnscope",
+    repoUrl: "https://github.com/luncityainea/attnscope",
     coverImage: "/assets/projects/attnscope.svg",
     featured: true,
     order: 2,
@@ -47,8 +45,7 @@ export const sampleProjects = [
     description:
       "Every mutation is an immutable journal entry; balances are materialised views that can be rebuilt from scratch. The UI is server-rendered HTML with small islands of vanilla JavaScript, which keeps the whole product under 90 KB of JavaScript on first load.",
     tech: ["TypeScript", "PostgreSQL", "Node.js", "HTMX"],
-    liveUrl: "https://luncity.web.app/projects/ledgerline",
-    repoUrl: "https://github.com/luncityaninea/ledgerline",
+    repoUrl: "https://github.com/luncityainea/ledgerline",
     coverImage: "/assets/projects/ledgerline.svg",
     featured: true,
     order: 3,
@@ -63,8 +60,7 @@ export const sampleProjects = [
     description:
       "pcap files never leave the machine: a Go core compiled to WebAssembly parses frames, reassembles TCP streams and annotates the handshake. Built for teaching, so every field is clickable and links back to the relevant RFC section.",
     tech: ["Go", "WebAssembly", "eBPF", "SQLite"],
-    liveUrl: "https://luncity.web.app/projects/packetlab",
-    repoUrl: "https://github.com/luncityaninea/packet-lab",
+    repoUrl: "https://github.com/luncityainea/packet-lab",
     coverImage: "/assets/projects/packet-lab.svg",
     featured: false,
     order: 4,
@@ -79,8 +75,7 @@ export const sampleProjects = [
     description:
       "Verdant reads grid carbon-intensity forecasts and delays non-urgent jobs until the marginal emissions estimate drops. In a six-week simulation over real workloads it cut emissions by 31% with a median delay of 74 minutes and no missed deadlines.",
     tech: ["Go", "Kubernetes", "Prometheus", "GCP"],
-    liveUrl: "",
-    repoUrl: "https://github.com/luncityaninea/verdant",
+    repoUrl: "https://github.com/luncityainea/verdant",
     coverImage: "/assets/projects/verdant.svg",
     featured: false,
     order: 5,
@@ -95,9 +90,8 @@ export const sampleProjects = [
     description:
       "LLMs are fluent at producing reasoning-shaped text and unreliable at actually deriving conclusions. Proof of Thought translates each step into a Lean goal and rejects the chain at the first unprovable claim — a useful filter before anyone trusts a model's maths.",
     tech: ["Lean 4", "Python", "LLMs", "Formal Methods"],
-    liveUrl: "",
-    repoUrl: "https://github.com/luncityaninea/proof-of-thought",
-    coverImage: "/assets/posts/proof-of-thought.svg",
+    repoUrl: "https://github.com/luncityainea/proof-of-thought",
+    coverImage: "/assets/projects/proof-of-thought.svg",
     featured: false,
     order: 6,
   },
@@ -111,8 +105,7 @@ export const sampleProjects = [
     description:
       "Notes are encrypted with WebCrypto before they touch IndexedDB. Each device holds its own keypair, so adding a phone never means exporting the vault. CRDT merge keeps concurrent edits predictable, and the server only ever stores ciphertext blobs.",
     tech: ["TypeScript", "WebCrypto", "IndexedDB", "CRDTs"],
-    liveUrl: "https://luncity.web.app/projects/ciphernote",
-    repoUrl: "https://github.com/luncityaninea/ciphernote",
+    repoUrl: "https://github.com/luncityainea/ciphernote",
     coverImage: "/assets/projects/ciphernote.svg",
     featured: false,
     order: 7,
@@ -127,8 +120,7 @@ export const sampleProjects = [
     description:
       "Tempo turns a metronome into a training log. You set a target tempo and a difficulty curve; it generates a ramp, tracks clean passes, and schedules the next drill with spaced repetition. Offline-first as an installable PWA, no account required.",
     tech: ["Vanilla JS", "Web Audio", "PWA", "IndexedDB"],
-    liveUrl: "https://luncity.web.app/projects/tempo",
-    repoUrl: "https://github.com/luncityaninea/tempo",
+    repoUrl: "https://github.com/luncityainea/tempo",
     coverImage: "/assets/projects/tempo.svg",
     featured: false,
     order: 8,

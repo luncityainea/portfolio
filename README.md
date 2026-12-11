@@ -296,12 +296,12 @@ rule for it and keep the default `allow read, write: if false;` catch-all.
 ## Customising the identity
 
 The site ships with the identity **luncity Ainea** (**Ainea James Alung'au**,
-`luncityainea@gmail.com`). The biography, timeline, Berlin location and all
+`luncityainea@gmail.com`). The biography, timeline, Nairobi location and all
 demo projects, essays and books are still fictional sample copy — replace them
 with your real details.
 
 Only the domain (`luncity.web.app`) is a placeholder. GitHub
-(`github.com/luncityaninea`) and LinkedIn
+(`github.com/luncityainea`) and LinkedIn
 (`linkedin.com/in/luncity-ainea-326a62344`) already point at the real
 profiles. Update the domain in `js/site.js`, the public HTML metadata and the
 JSON-LD block in `index.html` when you have one.
@@ -334,7 +334,7 @@ Theme colours live in `css/styles.css` under `:root` (dark) and
 | Add a book + retailer links  | `/admin/books.html`                                |
 | Toggle an essay live/draft   | `/admin/posts.html` → eye button                   |
 | Import the demo content      | `/admin/` → Import sample content                  |
-| Change categories            | `js/site.js` → `categories` (and the datalist in the generator) |
+| Change categories            | `js/site.js` → `categories` and the datalist in `admin/projects.html` |
 | Change colours / fonts       | `css/styles.css` tokens                            |
 | Change hero/about copy       | `index.html`                                       |
 | Change the résumé            | Replace `assets/resume.pdf`                        |

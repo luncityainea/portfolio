@@ -45,6 +45,7 @@ export function initTheme() {
   buttons.forEach((button) => {
     button.addEventListener("click", () => {
       current = current === "light" ? "dark" : "light";
+      stored = current; // an explicit choice wins over later OS changes
       applyTheme(current);
     });
   });

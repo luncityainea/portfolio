@@ -172,16 +172,16 @@ function fallbackMarkdown(markdown) {
 export async function renderMarkdown(markdown) {
   const libs = await loadLibraries();
 
-  if (!libs.marked) return fallbackMarkdown(markdown);
+  // Never render marked output without the sanitizer: if DOMPurify fails to
+  // load, fall back to the escaping renderer instead of trusting the Markdown.
+  if (!libs.marked || !libs.DOMPurify) return fallbackMarkdown(markdown);
 
   let html = libs.marked.parse(markdown, { gfm: true, breaks: false });
   if (typeof html !== "string") html = String(html);
 
-  if (libs.DOMPurify) {
-    html = libs.DOMPurify.sanitize(html, {
-      ADD_ATTR: ["target", "rel", "loading", "decoding"],
-    });
-  }
+  html = libs.DOMPurify.sanitize(html, {
+    ADD_ATTR: ["target", "rel", "loading", "decoding"],
+  });
 
   return html;
 }

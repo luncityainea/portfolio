@@ -301,6 +301,7 @@ async function initBlogPost() {
   setMeta('meta[name="description"]', post.summary);
   setMeta('meta[property="og:title"]', post.title);
   setMeta('meta[property="og:description"]', post.summary);
+  setMeta('meta[property="og:url"]', window.location.href);
   setMeta('meta[property="og:image"]', new URL(cover, window.location.origin).href);
   setMeta('meta[name="twitter:title"]', post.title);
   setMeta('meta[name="twitter:description"]', post.summary);
