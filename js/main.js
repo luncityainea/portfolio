@@ -4,6 +4,7 @@ import { initProjects } from "./projects.js";
 import { initBlog } from "./blog.js";
 import { initBooks } from "./books.js";
 import { initTimeline } from "./timeline.js";
+import "./pwa.js";
 
 initChrome();
 

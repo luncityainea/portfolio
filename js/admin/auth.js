@@ -4,6 +4,7 @@
  * Sign-in is restricted to the email allowlist in js/firebase-config.js and,
  * optionally, any account with the custom claim `admin: true`.
  */
+import "../pwa.js";
 import { ADMIN_EMAILS } from "../firebase-config.js";
 import {
   firebaseReady,

@@ -25,6 +25,7 @@ ES modules, hosted on Firebase.
 | Markdown   | `marked` + `highlight.js` + `DOMPurify` (CDN)                     |
 | Backend    | Firebase Hosting, Firestore, Auth, Storage                        |
 | Security   | `firestore.rules` + `storage.rules` (public read / admin write)   |
+| App        | Installable PWA: manifest, offline shell, runtime caching, shortcuts |
 
 No framework, bundler or package manager is required to run the site.
 
@@ -39,6 +40,9 @@ No framework, bundler or package manager is required to run the site.
 ├── blog.html               Published essay index with tag filters
 ├── blog-post.html          Single essay rendered from Markdown
 ├── 404.html                Not-found page
+├── offline.html            Offline fallback served by the service worker
+├── manifest.webmanifest    Install metadata, icons, shortcuts, screenshots
+├── sw.js                   Shell precache + runtime caching strategies
 ├── admin/
 │   ├── login.html          Firebase sign-in
 │   ├── index.html          Dashboard
@@ -64,6 +68,7 @@ No framework, bundler or package manager is required to run the site.
 │   ├── books.js            Book showcase + detail dialog
 │   ├── blog.js             Blog index / post rendering
 │   ├── timeline.js         About timeline renderer
+│   ├── pwa.js              Service worker, install prompt, update & offline UI
 │   └── admin/
 │       ├── auth.js         requireAdmin, sign-in, password reset
 │       ├── ui.js           Shell, setup notices, toasts, confirm dialogs
@@ -75,7 +80,7 @@ No framework, bundler or package manager is required to run the site.
 │       ├── editor.js       Markdown editor controller
 │       ├── books.js        Books page controller
 │       └── timeline.js     Timeline page controller
-├── assets/                 SVG covers/OG image, favicon, résumé placeholder
+├── assets/                 SVG covers, app icons, PWA screenshots, iOS splashes
 ├── firestore.rules         Firestore security rules
 ├── storage.rules           Storage security rules
 ├── firestore.indexes.json  Composite index for posts
@@ -337,6 +342,7 @@ Theme colours live in `css/styles.css` under `:root` (dark) and
 | Write or publish an essay    | `/admin/editor.html`                               |
 | Add a book + retailer links  | `/admin/books.html`                                |
 | Edit the About timeline      | `/admin/timeline.html`                             |
+| Refresh the offline cache    | Bump `CACHE_VERSION` in `sw.js` and redeploy       |
 | Toggle an essay live/draft   | `/admin/posts.html` → eye button                   |
 | Import the demo content      | `/admin/` → Import sample content                  |
 | Change categories            | `js/site.js` → `categories` and the datalist in `admin/projects.html` |
@@ -353,6 +359,63 @@ Theme colours live in `css/styles.css` under `:root` (dark) and
 
 The editor also keeps a snapshot in `localStorage` while you type and offers to
 restore it after a reload or crash.
+
+---
+
+## Progressive web app
+
+The site installs as a standalone app on desktop, Android and iOS, and keeps
+working when the network drops.
+
+| File | Role |
+| --- | --- |
+| `manifest.webmanifest` | Name, icons, screenshots, shortcuts, standalone display |
+| `sw.js` | Precache, navigation fallback, runtime caching, update lifecycle |
+| `js/pwa.js` | Registers the worker, install prompt, update reload, offline banner |
+| `offline.html` | Shown for a page that was never visited while online |
+
+Caching rules:
+
+- **App shell** — precached on install: public pages, studio pages, CSS, ES
+  modules, icons, sample covers, the résumé, the Firebase SDK and the
+  Markdown / highlighting / sanitiser modules used by essays.
+- **Navigations** — network first with a six-second timeout; successful pages
+  are cached, and anything unavailable falls back to the saved copy or
+  `offline.html`.
+- **Static assets & images** — stale-while-revalidate, so the cached copy paints
+  immediately and updates in the background.
+- **Google Fonts & the Firebase CDN** — cache first.
+- **Firestore, Auth and Storage APIs** — never cached by the service worker.
+  Firestore content is kept in IndexedDB by the SDK (`persistentLocalCache`), so
+  the content you have already seen is available offline.
+
+The studio is part of the same app. Its shell works offline, but saving changes
+still needs a connection.
+
+### After changing the site
+
+Bump `CACHE_VERSION` at the top of `sw.js` whenever you change precached files.
+The browser revalidates `sw.js` on every visit (Hosting sends it with
+`Cache-Control: no-cache`), installs the new worker, and shows a **Reload**
+banner through `js/pwa.js`.
+
+### Checking it
+
+Open Chrome DevTools → **Application**:
+
+- **Manifest** should show no errors, 192/512 icons, a maskable icon and two
+  screenshots.
+- **Service Workers** should list `sw.js` as activated.
+- Tick **Offline** and reload: the homepage, books, writing and the studio shell
+  should still render.
+- Click the install icon in the header (or the browser's install control) to
+  launch it as a standalone window.
+
+iOS uses `apple-touch-icon` and the launch screens in `assets/splash/`; the
+install hint explains **Share → Add to Home Screen**.
+
+Push and periodic sync handlers are present in `sw.js`, but no notification
+sender or backend is configured yet.
 
 ---
 
@@ -422,6 +485,17 @@ Hosting do this automatically.
 **The blog post page is slow on first load.**
 `marked`, `highlight.js` and `DOMPurify` are fetched from CDNs. The page renders
 a fallback if they are unavailable; a warm cache makes later loads instant.
+
+**The installed app still shows an old version.**
+Bump `CACHE_VERSION` in `sw.js`, redeploy, then use the **Reload** banner or
+DevTools → Application → Service Workers → **Update**. Hard-reload the page if
+the banner was dismissed.
+
+**The install button does nothing, or the app is not installable.**
+The site must be served over HTTPS (or `localhost`), and Chrome requires a
+manifest with 192/512 icons, a service worker and a start URL in scope. Check
+DevTools → Application → Manifest for the exact error. On iOS use
+**Share → Add to Home Screen**; Firefox uses its menu.
 
 ---
 

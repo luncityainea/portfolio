@@ -3161,6 +3161,155 @@ pre::-webkit-scrollbar-thumb,
   }
 }
 
+/* 15. Progressive web app ------------------------------------------------ */
+.pwa-stack {
+  position: fixed;
+  z-index: 120;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(560px, calc(100vw - 1.5rem));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pwa-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.8rem 0.85rem 0.8rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.45;
+  pointer-events: auto;
+}
+
+.pwa-banner--accent {
+  border-color: var(--accent-line);
+  background:
+    linear-gradient(var(--accent-faint), var(--accent-faint)),
+    var(--surface);
+}
+
+.pwa-banner--offline {
+  border-color: rgba(251, 191, 36, 0.4);
+  background:
+    linear-gradient(rgba(251, 191, 36, 0.08), rgba(251, 191, 36, 0.08)),
+    var(--surface);
+}
+
+.pwa-banner__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pwa-banner__text strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pwa-banner__text span {
+  color: var(--muted);
+}
+
+.pwa-banner__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.pwa-banner__close {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 2px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.pwa-banner__close:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.pwa-banner__close svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 560px) {
+  .pwa-banner {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .pwa-banner__actions {
+    width: 100%;
+  }
+
+  .pwa-banner__actions .btn {
+    flex: 1;
+  }
+}
+
+@media (display-mode: standalone), (display-mode: window-controls-overlay) {
+  .site-footer {
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .pwa-stack {
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.offline-main {
+  padding-block: clamp(4rem, 12vw, 8rem);
+}
+
+.offline-main .wrap {
+  max-width: 720px;
+  text-align: center;
+}
+
+.offline-main h1 {
+  margin: 1.1rem 0 0.8rem;
+  font-size: clamp(2.1rem, 6vw, 2.9rem);
+  letter-spacing: -0.03em;
+}
+
+.offline-main .offline-copy {
+  max-width: 52ch;
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+.offline-main .hero-actions {
+  justify-content: center;
+}
+
+.offline-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
 /* Print: articles only */
 @media print {
   .site-header,

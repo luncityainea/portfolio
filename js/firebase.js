@@ -39,7 +39,25 @@ async function initFirebase() {
 
     const app = appMod.initializeApp(firebaseConfig);
     const auth = authMod.getAuth(app);
-    const db = fsMod.getFirestore(app);
+
+    // Keep Firestore documents in IndexedDB so content and the studio stay
+    // usable offline after the first visit. Fall back to memory when the
+    // browser blocks persistent storage (private mode, for example).
+    let db;
+    try {
+      db = fsMod.initializeFirestore(app, {
+        localCache: fsMod.persistentLocalCache({
+          tabManager: fsMod.persistentMultipleTabManager(),
+        }),
+      });
+    } catch (error) {
+      console.warn(
+        "[firebase] Persistent cache unavailable, using memory cache:",
+        error,
+      );
+      db = fsMod.getFirestore(app);
+    }
+
     const storage = storageMod.getStorage(app);
 
     // Keep sessions across reloads on shared devices for a little longer than
