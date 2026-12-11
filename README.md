@@ -93,9 +93,10 @@ python3 -m http.server 4173
 # → http://127.0.0.1:4173
 ```
 
-Until Firebase is configured the public site runs in **demo mode** using the
+Without a Firebase config the public site runs in **demo mode** using the
 sample content in `js/data/sample.js`. The admin pages also load, show a
-"backend not connected" notice, and disable every write action.
+"backend not connected" notice, and disable every write action. This repository
+is already connected, so it runs against Firestore instead.
 
 With the Firebase CLI you can preview the real hosting config:
 
@@ -105,77 +106,57 @@ firebase serve --only hosting
 
 ---
 
-## Connect Firebase
+## Firebase
 
-### 1. Create the project
+The site is wired to the **`luncity`** Firebase project:
 
-1. Open the [Firebase console](https://console.firebase.google.com/) and create
-   a project.
-2. Add a **Web app** (Project settings → General → Your apps).
-3. Copy the SDK config object into `js/firebase-config.js`:
+| Piece | Where it lives |
+| --- | --- |
+| Web config (not a secret) | `js/firebase-config.js` |
+| Project alias | `.firebaserc` → `luncity` |
+| Firestore database | `(default)`, `africa-south1` |
+| Security rules + index | `firestore.rules`, `firestore.indexes.json` |
+| Hosting | https://luncity.web.app |
+| Continuous deployment | `.github/workflows/firebase-hosting-*.yml` |
 
-```js
-export const firebaseConfig = {
-  apiKey: "…",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project",
-  storageBucket: "your-project.appspot.com",
-  messagingSenderId: "…",
-  appId: "…",
-};
-```
+Every push to `main` deploys Hosting with
+`FirebaseExtended/action-hosting-deploy`, authenticating with the
+`FIREBASE_SERVICE_ACCOUNT_LUNCITY` repository secret. Pull requests get a
+temporary preview channel instead of touching the live site.
 
-> The web config is **not** a secret. Firestore/Storage rules protect the data.
-> Once `apiKey` and `projectId` no longer contain `REPLACE`, the site leaves demo
-> mode automatically.
+### Finish in the Firebase console (one-time)
 
-### 2. Enable sign-in
+Two features have no public provisioning API, so they need one click each:
 
-In **Authentication → Sign-in method**, enable:
+1. **Authentication → Get started**, then enable **Email/Password** and
+   **Google**, and add the administrator under **Users**.
+2. **Storage → Get started** — new Firebase projects need the Blaze plan for
+   Cloud Storage, which also enables image uploads in the studio.
 
-- **Email/Password**
-- **Google** (optional, but the login page offers it)
+The admin allowlist is already set to `luncityainea@gmail.com` in
+`js/firebase-config.js`, `firestore.rules` and `storage.rules`.
 
-Create the administrator account under **Authentication → Users → Add user**.
-Google accounts are created the first time someone signs in with Google.
+### Rebuilding this setup for another project
 
-### 3. Set the admin allowlist
+1. Create a project (`firebase projects:create <id>`) and a Web app, then copy
+   the SDK config into `js/firebase-config.js`.
+2. Point `.firebaserc` at the new project id.
+3. Create Firestore in a region close to you and deploy the rules and index:
 
-Edit **both** of these, keeping them identical:
+   ```bash
+   firebase deploy --only firestore:rules,firestore:indexes
+   ```
 
-- `js/firebase-config.js` → `ADMIN_EMAILS`
-- `firestore.rules` and `storage.rules` → the email list in `isAdmin()`
+4. Deploy the site:
 
-```js
-export const ADMIN_EMAILS = ["luncityainea@gmail.com"];
-```
+   ```bash
+   firebase deploy --only hosting
+   ```
 
-```js
-request.auth.token.email in ['luncityainea@gmail.com']
-```
-
-Use the exact address you sign in with. Email rules are case-sensitive in
-Firestore, so keep everything lowercase.
-
-### 4. Create the database and bucket
-
-- **Firestore Database** → Create database → **Production mode**.
-- **Storage** → Get started (the default bucket is fine).
-
-### 5. Link the CLI and deploy the rules
-
-```bash
-npm install -g firebase-tools   # once
-firebase login
-firebase use --add              # pick your project, alias it "default"
-firebase deploy --only firestore:rules,firestore:indexes,storage
-```
-
-### 6. Deploy the site
-
-```bash
-firebase deploy --only hosting
-```
+5. For CI, update `projectId` in both workflows, create a service account with
+   **Firebase Hosting Admin**, download its JSON key, and save it as
+   `FIREBASE_SERVICE_ACCOUNT_<PROJECT_ID>` under
+   GitHub → Settings → Secrets and variables → Actions.
 
 `firebase.json` publishes the repository root, ignores dotfiles and the rules
 files, and adds long-lived caching for images, PDFs and fonts.
@@ -184,7 +165,7 @@ files, and adds long-lived caching for images, PDFs and fonts.
 
 ## Seed sample content (optional)
 
-1. Configure Firebase and deploy the rules (steps above).
+1. Enable Authentication in the Firebase console (see above).
 2. Sign in at `/admin/login.html`.
 3. On the dashboard choose **Import sample content**.
 
@@ -300,11 +281,11 @@ The site ships with the identity **luncity Ainea** (**Ainea James Alung'au**,
 demo projects, essays and books are still fictional sample copy — replace them
 with your real details.
 
-Only the domain (`luncity.web.app`) is a placeholder. GitHub
-(`github.com/luncityainea`) and LinkedIn
-(`linkedin.com/in/luncity-ainea-326a62344`) already point at the real
-profiles. Update the domain in `js/site.js`, the public HTML metadata and the
-JSON-LD block in `index.html` when you have one.
+The site is live at `https://luncity.web.app` (Firebase project `luncity`),
+and GitHub (`github.com/luncityainea`) and LinkedIn
+(`linkedin.com/in/luncity-ainea-326a62344`) point at the real profiles. If you
+move to a custom domain, update `js/site.js`, the public HTML metadata and the
+JSON-LD block in `index.html`.
 
 To make it yours, search for `luncity` and update:
 
@@ -369,6 +350,9 @@ firebase serve --only hosting
 # Emulators (optional)
 firebase emulators:start
 ```
+
+CI deploys Hosting on every push to `main`; rules and indexes are still
+deployed manually with the command above.
 
 ---
 
