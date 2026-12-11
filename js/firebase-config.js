@@ -1,15 +1,16 @@
 /**
- * Firebase configuration.
+ * Firebase configuration for the `luncity` project.
  *
- * Replace the placeholders below with the values from:
+ * These values identify the project to the browser and come from:
  *   Firebase console → Project settings → General → Your apps → SDK setup
  *
  * A Firebase web config is not a secret — it identifies your project to the
  * browser. Your data is protected by firestore.rules and storage.rules, so
  * make sure those are deployed before you publish anything.
  *
- * While the placeholders are untouched the site runs in "demo mode" with the
- * sample content in js/data/sample.js. No network calls are made.
+ * If these are left as `REPLACE_WITH_…` placeholders the site runs in "demo
+ * mode" with the sample content in js/data/sample.js. No network calls are
+ * made.
  */
 
 export const firebaseConfig = {
