@@ -71,21 +71,21 @@
       "name": "Projects",
       "short_name": "Projects",
       "description": "Helios, AttnScope and other things built at the bench",
-      "url": "/index.html#work",
+      "url": "/?app=projects",
       "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Writing",
       "short_name": "Writing",
       "description": "Essays on systems, machine learning and security",
-      "url": "/blog.html",
+      "url": "/?app=blog",
       "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Books",
       "short_name": "Books",
       "description": "Books and every retailer link",
-      "url": "/books.html",
+      "url": "/?app=books",
       "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }]
     },
     {
