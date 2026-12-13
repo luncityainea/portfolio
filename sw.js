@@ -6,7 +6,7 @@
  * worker activates immediately. js/pwa.js then reloads once so open tabs pick
  * up the new shell without a manual hard refresh.
  */
-const CACHE_VERSION = "2026-12-13.5";
+const CACHE_VERSION = "2026-12-13.6";
 const CACHE_PREFIX = "luncity-portfolio";
 const PRECACHE = `${CACHE_PREFIX}-shell-${CACHE_VERSION}`;
 const PAGES = `${CACHE_PREFIX}-pages-${CACHE_VERSION}`;
@@ -273,7 +273,14 @@ async function offlineFallback(request) {
 }
 
 async function staleWhileRevalidate(request) {
-  const cached = await caches.match(request);
+  // Look in this version's precache first. It was filled with `cache: reload`,
+  // so it always holds the files that shipped with this worker. Falling back to
+  // a plain caches.match() would let an older version's runtime copy win and
+  // serve the previous UI after a deploy.
+  const cached =
+    (await caches.match(request, { cacheName: PRECACHE })) ||
+    (await caches.match(request, { cacheName: PAGES })) ||
+    (await caches.match(request, { cacheName: RUNTIME }));
   const network = fetch(request, {
     cache: request.destination === "image" ? "default" : "no-cache",
   })
@@ -291,7 +298,9 @@ async function staleWhileRevalidate(request) {
 }
 
 async function cacheFirst(request) {
-  const cached = await caches.match(request);
+  const cached =
+    (await caches.match(request, { cacheName: PRECACHE })) ||
+    (await caches.match(request, { cacheName: RUNTIME }));
   if (cached) return cached;
 
   try {
