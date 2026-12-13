@@ -4,9 +4,11 @@ A fast, dependency-free personal site for a computer scientist, plus a private
 CMS for projects, essays and books. Everything is hand-written HTML, CSS and
 ES modules, hosted on Firebase.
 
-- **Public site** — hero, project grid with category filters, a books showcase
-  with retailer links, a Markdown blog and a contact form that falls back to
-  `mailto:`.
+- **Public site** — a Windows 11 inspired desktop shell with draggable app
+  windows, a centred taskbar, Start menu and search. About, projects, essays,
+  books, résumé, contact and an interactive terminal all open as apps.
+- **Classic pages** — `blog.html`, `blog-post.html` and `books.html` remain as
+  direct, shareable and no-JavaScript fallbacks for the same content.
 - **Studio (`/admin/`)** — Firebase Auth protected dashboard, project CRUD with
   image uploads, a Markdown editor with live preview and local draft backup,
   and book CRUD with dynamic retailer rows.
@@ -21,6 +23,7 @@ ES modules, hosted on Firebase.
 | ---------- | ----------------------------------------------------------------- |
 | Markup     | HTML5, shared header/footer per page                              |
 | Styles     | CSS custom properties, grid, flexbox, dark/light themes           |
+| Desktop    | Framework-free window manager, Fluent glass, SVG wallpapers       |
 | Behaviour  | Vanilla JavaScript ES modules                                     |
 | Markdown   | `marked` + `highlight.js` + `DOMPurify` (CDN)                     |
 | Backend    | Firebase Hosting, Firestore, Auth, Storage                        |
@@ -35,7 +38,7 @@ No framework, bundler or package manager is required to run the site.
 
 ```
 .
-├── index.html              Public homepage (hero, work, books, writing, about)
+├── index.html              Windows 11 style desktop shell (also the SEO homepage)
 ├── books.html              Full book showcase with tag filters and detail dialogs
 ├── blog.html               Published essay index with tag filters
 ├── blog-post.html          Single essay rendered from Markdown
@@ -53,6 +56,7 @@ No framework, bundler or package manager is required to run the site.
 │   └── timeline.html       About-section experience & education editor
 ├── css/
 │   ├── styles.css          Public design system, themes, components
+│   ├── desktop.css         Desktop shell, windows, taskbar, app views, motion
 │   └── admin.css           Studio UI (reuses the tokens from styles.css)
 ├── js/
 │   ├── firebase-config.js  ← put your Firebase keys here
@@ -63,12 +67,27 @@ No framework, bundler or package manager is required to run the site.
 │   ├── site.js             Site metadata, categories, navigation
 │   ├── utils.js            Formatting, slugging, dates, tags
 │   ├── ui.js               Theme, nav, contact form
-│   ├── main.js             Homepage controller
+│   ├── main.js             Classic homepage controller
 │   ├── projects.js         Project grid + filters
 │   ├── books.js            Book showcase + detail dialog
 │   ├── blog.js             Blog index / post rendering
 │   ├── timeline.js         About timeline renderer
 │   ├── pwa.js              Service worker, install prompt, update & offline UI
+│   ├── desktop/
+│   │   ├── main.js         Boots the shell: icons, taskbar, Start, search, URLs
+│   │   ├── window-manager.js  Open/close/focus/drag/resize/maximize/minimize
+│   │   ├── data.js         Profile, skills, live data + bundled fallback
+│   │   ├── icons.js        Inline SVG glyph set
+│   │   └── apps/
+│   │       ├── about.js    About Me
+│   │       ├── explorer.js Projects file explorer
+│   │       ├── vscode.js   VS Code style project reader
+│   │       ├── blog.js     Essay index + reader
+│   │       ├── books.js    Book shelf + detail view
+│   │       ├── terminal.js Interactive shell
+│   │       ├── resume.js   Résumé viewer
+│   │       ├── contact.js  Contact card
+│   │       └── shared.js   Toasts, tags, URLs, empty states
 │   └── admin/
 │       ├── auth.js         requireAdmin, sign-in, password reset
 │       ├── ui.js           Shell, setup notices, toasts, confirm dialogs
@@ -111,6 +130,80 @@ With the Firebase CLI you can preview the real hosting config:
 ```bash
 firebase serve --only hosting
 ```
+
+---
+
+## Desktop shell
+
+`index.html` boots a Windows 11 inspired desktop instead of a scrolling page.
+The wallpaper, glass surfaces, window chrome, taskbar and app views all live in
+`css/desktop.css`; behaviour is split into small ES modules under
+`js/desktop/`.
+
+- **Desktop icons** — About Me, Projects, VS Code, Writing, Books, Terminal,
+  Resume.pdf, GitHub and LinkedIn. Click an icon (or tap it on touch) to open.
+- **Windows** — Projects and VS Code open on first load. Every app opens in a
+  draggable, resizable window with working Minimize, Maximize/Restore, Close and
+  focus ordering. Windows are remembered only for the current session.
+- **Taskbar** — Start, a live search field, pinned/running app buttons with
+  indicators, the theme toggle, Quick Settings (Wi-Fi, Bluetooth, airplane,
+  battery saver, night light, brightness, volume) and a live clock.
+- **Start menu** — pinned apps, recommended projects/essays, a fuzzy search and
+  the profile bar with **Contact Me**.
+- **Search** — taskbar search and Start search cover apps, projects, skills,
+  essays and books. `Ctrl/Cmd + K` focuses search; `Esc` closes panels.
+- **Apps** — File Explorer groups projects (All, Web, Systems/AI, Open Source)
+  with cards and detail views; VS Code shows the selected project as editable
+  files; Writing has a reader with reading time and article navigation; the
+  Terminal accepts `help`, `about`, `projects`, `blog`, `skills`, `contact`,
+  `clear`, plus `open <project-name>`.
+- **Theme** — the tray button and Quick Settings switch dark/light and persist
+  under `localStorage["portfolio-theme"]`. Quick Settings persist separately
+  under `portfolio-quick-settings`.
+
+### Shareable URLs
+
+Window state is mirrored into the query string, so links can deep-link into an
+app:
+
+| URL | Opens |
+| --- | --- |
+| `/?app=projects&project=helios` | Projects with the Helios detail view |
+| `/?app=code&project=helios` | VS Code on Helios |
+| `/?app=blog&post=<slug>` | The essay reader |
+| `/?app=books&book=<slug>` | Book detail |
+| `/?app=about`, `/?app=contact`, `/?app=terminal`, `/?app=resume` | The other apps |
+
+Hash aliases are also accepted: `#work`, `#projects`, `#about`, `#contact`,
+`#writing`, `#blog`, `#books`, `#terminal`. The shell uses `history.pushState`,
+so Back/Forward move between open apps, and a reload restores the same window.
+
+### Mobile
+
+Below 768px the desktop switches to a touch layout: the icons are hidden, the
+taskbar stays reachable, and exactly one app is shown full-screen at a time.
+The VS Code explorer becomes a toggleable overlay, and all panels fit the
+viewport without horizontal scrolling.
+
+### Content and data
+
+The shell paints immediately from `js/data/sample.js`, then replaces it with
+Firestore data through the same `getProjects`, `getPublishedPosts`, `getBooks`
+and `getTimeline` calls used by the classic pages. Firebase, Markdown parsing
+and the PWA are unchanged. If a collection is empty, the bundled portfolio
+content fills the app and is labelled **demo data** where the UI supports it,
+so a fresh deployment never looks broken.
+
+### Customising the desktop
+
+| Task | Where |
+| --- | --- |
+| Change wallpaper | Replace `assets/wallpapers/windows-11-{dark,light}.svg` |
+| Reorder desktop icons | `DESKTOP_ICONS` in `js/desktop/main.js` |
+| Change pinned/Start apps | `PINNED` and `START_PINNED` in `js/desktop/main.js` |
+| Tune window sizes | each app's `defaultSize` / `minSize` |
+| Change glass, radii, shadows | tokens at the top of `css/desktop.css` |
+| Change the terminal | `js/desktop/apps/terminal.js` |
 
 ---
 
@@ -347,6 +440,8 @@ Theme colours live in `css/styles.css` under `:root` (dark) and
 | Import the demo content      | `/admin/` → Import sample content                  |
 | Change categories            | `js/site.js` → `categories` and the datalist in `admin/projects.html` |
 | Change colours / fonts       | `css/styles.css` tokens                            |
+| Change desktop wallpaper     | `assets/wallpapers/windows-11-{dark,light}.svg`    |
+| Change desktop icons/apps    | `js/desktop/main.js` + `css/desktop.css`           |
 | Change hero / About prose    | `index.html` (the timeline has its own page)       |
 | Change the résumé            | Replace `assets/resume.pdf`                        |
 
@@ -376,9 +471,10 @@ working when the network drops.
 
 Caching rules:
 
-- **App shell** — precached on install: public pages, studio pages, CSS, ES
-  modules, icons, sample covers, the résumé, the Firebase SDK and the
-  Markdown / highlighting / sanitiser modules used by essays.
+- **App shell** — precached on install: the desktop shell, classic public pages,
+  studio pages, CSS, ES modules, icons, sample covers, wallpapers, the résumé,
+  the Firebase SDK and the Markdown / highlighting / sanitiser modules used by
+  essays.
 - **Navigations** — network first with a six-second timeout; successful pages
   are cached, and anything unavailable falls back to the saved copy or
   `offline.html`.
@@ -406,8 +502,9 @@ Open Chrome DevTools → **Application**:
 - **Manifest** should show no errors, 192/512 icons, a maskable icon and two
   screenshots.
 - **Service Workers** should list `sw.js` as activated.
-- Tick **Offline** and reload: the homepage, books, writing and the studio shell
-  should still render.
+- Tick **Offline** and reload: the desktop shell, projects, books, writing and
+  the studio shell should still render. Deep links such as
+  `/?app=blog&post=<slug>` also reopen from the cached shell.
 - Click the install icon in the header (or the browser's install control) to
   launch it as a standalone window.
 
@@ -484,7 +581,18 @@ Hosting do this automatically.
 
 **The blog post page is slow on first load.**
 `marked`, `highlight.js` and `DOMPurify` are fetched from CDNs. The page renders
-a fallback if they are unavailable; a warm cache makes later loads instant.
+a fallback if they are unavailable; a warm cache makes later loads instant. The
+desktop reader shows the local fallback after 1.5 seconds instead of waiting on
+a slow CDN.
+
+**The desktop is blank or an app never opens.**
+Check the browser console for a failed ES module. The shell requires HTTP(S)
+(root-relative imports do not work over `file://`) and a browser with ES modules.
+To start fresh, unregister the service worker and clear site data, then reload.
+
+**A window cannot be dragged on a phone.**
+That is intentional: below 768px windows are full-screen and one app at a time.
+Use the taskbar to switch apps and the window's Back/Close controls to leave.
 
 **The installed app still shows an old version.**
 Bump `CACHE_VERSION` in `sw.js`, redeploy, then use the **Reload** banner or

@@ -14,6 +14,21 @@ const CDN = {
 
 let libsPromise = null;
 
+const LIBRARY_TIMEOUT = 1500;
+const EMPTY_LIBS = { marked: null, hljs: null, DOMPurify: null };
+
+/**
+ * Resolve the CDN libraries, but never make a reader wait on a slow or offline
+ * CDN: after a short grace period the local fallback renderer takes over.
+ * Once the modules do arrive, later renders use them automatically.
+ */
+function loadLibrariesFast() {
+  return Promise.race([
+    loadLibraries(),
+    new Promise((resolve) => window.setTimeout(() => resolve(EMPTY_LIBS), LIBRARY_TIMEOUT)),
+  ]);
+}
+
 function loadLibraries() {
   if (!libsPromise) {
     libsPromise = Promise.allSettled([
@@ -170,7 +185,7 @@ function fallbackMarkdown(markdown) {
 /* -------------------------------------------------------------------------- */
 
 export async function renderMarkdown(markdown) {
-  const libs = await loadLibraries();
+  const libs = await loadLibrariesFast();
 
   // Never render marked output without the sanitizer: if DOMPurify fails to
   // load, fall back to the escaping renderer instead of trusting the Markdown.
@@ -202,7 +217,7 @@ function copyLabel(button, copied) {
  */
 export async function enhanceContent(container) {
   if (!container) return;
-  const libs = await loadLibraries();
+  const libs = await loadLibrariesFast();
 
   // Tables need a scroll container on narrow screens.
   container.querySelectorAll("table").forEach((table) => {

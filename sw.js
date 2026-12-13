@@ -5,7 +5,7 @@
  * revalidates this file on every visit, installs the new worker in the
  * background, and js/pwa.js offers the visitor a reload when it is ready.
  */
-const CACHE_VERSION = "2026-12-11.3";
+const CACHE_VERSION = "2026-12-13.1";
 const CACHE_PREFIX = "luncity-portfolio";
 const PRECACHE = `${CACHE_PREFIX}-shell-${CACHE_VERSION}`;
 const PAGES = `${CACHE_PREFIX}-pages-${CACHE_VERSION}`;
@@ -31,6 +31,7 @@ const CORE_ASSETS = [
   "/404.html",
   "/manifest.webmanifest",
   "/css/styles.css",
+  "/css/desktop.css",
   "/css/admin.css",
   "/js/main.js",
   "/js/site.js",
@@ -46,6 +47,19 @@ const CORE_ASSETS = [
   "/js/firebase-config.js",
   "/js/data/sample.js",
   "/js/pwa.js",
+  "/js/desktop/main.js",
+  "/js/desktop/data.js",
+  "/js/desktop/icons.js",
+  "/js/desktop/window-manager.js",
+  "/js/desktop/apps/shared.js",
+  "/js/desktop/apps/about.js",
+  "/js/desktop/apps/blog.js",
+  "/js/desktop/apps/books.js",
+  "/js/desktop/apps/contact.js",
+  "/js/desktop/apps/explorer.js",
+  "/js/desktop/apps/resume.js",
+  "/js/desktop/apps/terminal.js",
+  "/js/desktop/apps/vscode.js",
   "/js/admin/auth.js",
   "/js/admin/ui.js",
   "/js/admin/login.js",
@@ -98,6 +112,8 @@ const CORE_ASSETS = [
   "/assets/books/proof-before-prompts.svg",
   "/assets/books/schedulers-notebook.svg",
   "/assets/books/small-web-sharp-edges.svg",
+  "/assets/wallpapers/windows-11-dark.svg",
+  "/assets/wallpapers/windows-11-light.svg",
   `${FIREBASE_SDK}/firebase-app.js`,
   `${FIREBASE_SDK}/firebase-auth.js`,
   `${FIREBASE_SDK}/firebase-firestore.js`,

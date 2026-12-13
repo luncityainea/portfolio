@@ -185,7 +185,7 @@ async function promptInstall() {
   });
 }
 
-function mountInstallButtons() {
+export function mountInstallButtons() {
   if (standalone()) return;
 
   const containers = document.querySelectorAll(
