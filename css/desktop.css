@@ -228,71 +228,6 @@ body.is-battery-saver .desktop__veil {
   opacity: 0.78;
 }
 
-.desktop-boot {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  background: rgba(3, 6, 13, 0.42);
-  backdrop-filter: blur(3px);
-  color: #fff;
-  pointer-events: none;
-  transition: opacity 0.5s ease, visibility 0.5s ease;
-}
-
-[data-theme="light"] .desktop-boot {
-  background: rgba(235, 241, 252, 0.4);
-  color: #172033;
-}
-
-html.desktop-ready .desktop-boot {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.desktop-boot__mark {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  border-radius: 18px;
-  background: linear-gradient(150deg, rgba(76, 194, 255, 0.34), rgba(155, 140, 255, 0.22));
-  font-family: var(--desk-mono);
-  font-size: 1.4rem;
-  font-weight: 700;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
-}
-
-.desktop-boot__name {
-  font-family: var(--desk-mono);
-  font-size: 0.9rem;
-  letter-spacing: 0.02em;
-}
-
-.desktop-boot__name span {
-  color: var(--desk-accent);
-}
-
-.desktop-boot__spin {
-  width: 22px;
-  height: 22px;
-  margin-top: 0.4rem;
-  border: 2px solid rgba(255, 255, 255, 0.24);
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: desk-spin 0.9s linear infinite;
-}
-
-[data-theme="light"] .desktop-boot__spin {
-  border-color: rgba(20, 30, 50, 0.2);
-  border-top-color: var(--desk-accent);
-}
-
 /* 03. Desktop shortcuts --------------------------------------------------- */
 .desktop-icons {
   position: absolute;
@@ -825,7 +760,10 @@ body.is-resizing {
 }
 
 /* 06. Start menu, search & quick settings -------------------------------- */
-.dx-panel {
+/* Only the three flyouts use panel-in; window panels must not be translated. */
+#start-menu,
+#search-panel,
+#quick-settings {
   animation: panel-in 0.16s cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
 
@@ -5280,8 +5218,7 @@ html.desktop-loaded .dx-book-card:nth-child(3n) {
     animation: none;
   }
 
-  .dx-spinner,
-  .desktop-boot__spin {
+  .dx-spinner {
     animation-duration: 1.6s !important;
   }
 }
@@ -5322,7 +5259,6 @@ html.desktop-loaded .dx-book-card:nth-child(3n) {
   .desktop__veil,
   .desktop-icons,
   .taskbar,
-  .desktop-boot,
   .desktop-watermark,
   #start-menu,
   #search-panel,
