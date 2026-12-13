@@ -479,7 +479,9 @@ Caching rules:
   are cached, and anything unavailable falls back to the saved copy or
   `offline.html`.
 - **Static assets & images** — stale-while-revalidate, so the cached copy paints
-  immediately and updates in the background.
+  immediately and updates in the background. HTML, JS and CSS are served with
+  `Cache-Control: no-cache` and precached with `cache: "reload"`, so a deploy
+  can never be assembled from stale HTTP-cache entries.
 - **Google Fonts & the Firebase CDN** — cache first.
 - **Firestore, Auth and Storage APIs** — never cached by the service worker.
   Firestore content is kept in IndexedDB by the SDK (`persistentLocalCache`), so
@@ -488,12 +490,19 @@ Caching rules:
 The studio is part of the same app. Its shell works offline, but saving changes
 still needs a connection.
 
+Updates apply themselves. The new worker calls `skipWaiting()` and claims open
+pages; `js/pwa.js` listens for `controllerchange` and reloads once so the HTML,
+CSS and JS always match. It also checks for a new `sw.js` on focus, when the tab
+becomes visible and every five minutes. Visitors should never need a hard
+refresh — the only exception is the one-time upgrade from a pre-auto-update
+service worker.
+
 ### After changing the site
 
-Bump `CACHE_VERSION` at the top of `sw.js` whenever you change precached files.
-The browser revalidates `sw.js` on every visit (Hosting sends it with
-`Cache-Control: no-cache`), installs the new worker, and shows a **Reload**
-banner through `js/pwa.js`.
+Bump `CACHE_VERSION` at the top of `sw.js` whenever you change precached files,
+then deploy. The browser revalidates `sw.js` on every visit (Hosting sends it
+with `Cache-Control: no-store`), installs the new worker immediately, and the
+open page reloads itself onto the fresh shell.
 
 ### Checking it
 

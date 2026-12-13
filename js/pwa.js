@@ -107,34 +107,14 @@ function showBanner({
   return banner;
 }
 
-function showUpdate(nextRegistration) {
-  if (document.querySelector('[data-pwa-banner="update"]')) return;
-
-  showBanner({
-    id: "update",
-    title: "A new version is available",
-    message: "Reload to pick up the latest changes.",
-    tone: "accent",
-    dismissible: true,
-    actions: [
-      {
-        label: "Reload",
-        variant: "primary",
-        onClick: (banner) => {
-          banner.remove();
-          if (!nextRegistration.waiting) {
-            window.location.reload();
-            return;
-          }
-          reloading = true;
-          nextRegistration.waiting.postMessage({ type: "SKIP_WAITING" });
-          window.setTimeout(() => {
-            if (reloading) window.location.reload();
-          }, 4000);
-        },
-      },
-    ],
-  });
+function applyUpdate(worker) {
+  if (!worker || reloading) return;
+  // The new worker calls skipWaiting() itself; this also covers older workers
+  // that are still waiting. controllerchange below reloads the page with the
+  // new shell, so no manual hard refresh is ever needed.
+  reloading = true;
+  worker.postMessage({ type: "SKIP_WAITING" });
+  window.setTimeout(() => window.location.reload(), 2500);
 }
 
 function installInstructions() {
@@ -273,7 +253,7 @@ function setupNetworkBanner() {
 
 function watchRegistration(activeRegistration) {
   if (activeRegistration.waiting && navigator.serviceWorker.controller) {
-    showUpdate(activeRegistration);
+    applyUpdate(activeRegistration.waiting);
   }
 
   activeRegistration.addEventListener("updatefound", () => {
@@ -281,7 +261,7 @@ function watchRegistration(activeRegistration) {
     if (!worker) return;
     worker.addEventListener("statechange", () => {
       if (worker.state === "installed" && navigator.serviceWorker.controller) {
-        showUpdate(activeRegistration);
+        applyUpdate(worker);
       }
     });
   });
@@ -293,6 +273,11 @@ async function registerServiceWorker() {
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   if (location.protocol !== "https:" && !local) return;
 
+  // A page that was already controlled is running the old shell; when a new
+  // worker takes over we reload once so HTML, CSS and JS all match. The very
+  // first install never reloads — the page was just fetched from the network.
+  let controlled = Boolean(navigator.serviceWorker.controller);
+
   try {
     registration = await navigator.serviceWorker.register("/sw.js", {
       scope: "/",
@@ -301,16 +286,25 @@ async function registerServiceWorker() {
     watchRegistration(registration);
 
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (reloading) window.location.reload();
+      if (!controlled) {
+        controlled = true;
+        return;
+      }
+      reloading = true;
+      window.location.reload();
     });
 
+    let lastCheck = 0;
     const checkForUpdates = () => {
-      if (document.visibilityState === "visible") {
-        registration?.update().catch(() => {});
-      }
+      if (document.visibilityState !== "visible") return;
+      if (Date.now() - lastCheck < 60 * 1000) return;
+      lastCheck = Date.now();
+      registration?.update().catch(() => {});
     };
     document.addEventListener("visibilitychange", checkForUpdates);
-    window.setInterval(checkForUpdates, 60 * 60 * 1000);
+    window.addEventListener("focus", checkForUpdates);
+    window.setInterval(checkForUpdates, 5 * 60 * 1000);
+    window.setTimeout(checkForUpdates, 1500);
 
     registerPeriodicSync();
   } catch (error) {

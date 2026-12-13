@@ -2,10 +2,11 @@
  * luncity Ainea — service worker.
  *
  * Bump CACHE_VERSION whenever the precached shell changes. The browser
- * revalidates this file on every visit, installs the new worker in the
- * background, and js/pwa.js offers the visitor a reload when it is ready.
+ * revalidates this file on every visit, installs the new worker, and the
+ * worker activates immediately. js/pwa.js then reloads once so open tabs pick
+ * up the new shell without a manual hard refresh.
  */
-const CACHE_VERSION = "2026-12-13.4";
+const CACHE_VERSION = "2026-12-13.5";
 const CACHE_PREFIX = "luncity-portfolio";
 const PRECACHE = `${CACHE_PREFIX}-shell-${CACHE_VERSION}`;
 const PAGES = `${CACHE_PREFIX}-pages-${CACHE_VERSION}`;
@@ -137,6 +138,9 @@ self.addEventListener("install", (event) => {
         }),
         precacheFonts(cache),
       ]);
+      // Activate immediately: js/pwa.js reloads controlled pages once the new
+      // worker claims them, so updates never wait for a manual hard refresh.
+      await self.skipWaiting();
     })(),
   );
 });
