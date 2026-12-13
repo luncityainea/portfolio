@@ -234,7 +234,7 @@ body.is-battery-saver .desktop__veil {
   top: 12px;
   bottom: 86px;
   left: 10px;
-  z-index: 2;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   align-content: flex-start;
@@ -243,6 +243,15 @@ body.is-battery-saver .desktop__veil {
   width: 108px;
   padding: 4px;
   overflow: visible;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+/* A maximized window owns the whole desktop; keep icons from bleeding
+   through the glass or lingering above it. */
+html.has-maximized-window .desktop-icons {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .desktop-icon {

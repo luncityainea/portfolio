@@ -902,6 +902,10 @@ function boot() {
     apps: APP_MAP,
     isMobile,
     onChange: () => {
+      const maximized = manager
+        .running()
+        .some((win) => win.maximized && !win.minimized);
+      document.documentElement.classList.toggle("has-maximized-window", maximized);
       renderTaskbar();
       if (!$("#start-menu")?.hidden) renderStartMenu();
       if (!manager.running().length) {

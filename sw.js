@@ -5,7 +5,7 @@
  * revalidates this file on every visit, installs the new worker in the
  * background, and js/pwa.js offers the visitor a reload when it is ready.
  */
-const CACHE_VERSION = "2026-12-13.3";
+const CACHE_VERSION = "2026-12-13.4";
 const CACHE_PREFIX = "luncity-portfolio";
 const PRECACHE = `${CACHE_PREFIX}-shell-${CACHE_VERSION}`;
 const PAGES = `${CACHE_PREFIX}-pages-${CACHE_VERSION}`;
