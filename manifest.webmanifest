@@ -11,8 +11,8 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui", "browser"],
   "orientation": "any",
-  "background_color": "#0a0c0f",
-  "theme_color": "#0a0c0f",
+  "background_color": "#1a0e07",
+  "theme_color": "#1a0e07",
   "categories": ["portfolio", "education", "productivity"],
   "prefer_related_applications": false,
   "launch_handler": {
@@ -86,6 +86,34 @@
       "short_name": "Books",
       "description": "Books and every retailer link",
       "url": "/?app=books",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Luntyping",
+      "short_name": "Typing",
+      "description": "Precision typing lessons and timed tests",
+      "url": "/?app=typing",
+      "icons": [{ "src": "/typing/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Lunkanban",
+      "short_name": "Kanban",
+      "description": "Corkboard Kanban with swimlanes and flow analytics",
+      "url": "/?app=kanban",
+      "icons": [{ "src": "/kanban/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "LunScan",
+      "short_name": "LunScan",
+      "description": "Privacy-first local file converter",
+      "url": "/?app=scan",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Snake",
+      "short_name": "Snake",
+      "description": "Nokia 3310 Snake game",
+      "url": "/?app=snake",
       "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }]
     },
     {

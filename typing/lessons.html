@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lessons — Luntyping</title>
+<meta name="description" content="23 punch-card typing lessons across five stages, from home row to symbols.">
+<meta name="theme-color" content="#2e1a0e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Luntyping">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="desk">
+
+  <div class="hex-screw tl" aria-hidden="true"></div>
+  <div class="hex-screw tr" aria-hidden="true"></div>
+  <div class="hex-screw bl" aria-hidden="true"></div>
+  <div class="hex-screw br" aria-hidden="true"></div>
+
+  <nav class="topnav" aria-label="Primary">
+    <a class="brand" href="index.html">LUNTYPING</a>
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="trainer.html">Trainer</a>
+    <a class="nav-link active" href="lessons.html" aria-current="page">Lessons</a>
+    <a class="nav-link" href="custom.html">Custom Text</a>
+    <a class="nav-link" href="progress.html">Progress</a>
+  </nav>
+
+  <main class="page-wrap">
+    <div class="nameplate">
+      <div class="nameplate-badge">LESSON BINDER</div>
+      <div class="nameplate-sub">PUNCH-CARD INDEX · PASS AT 92% ACCURACY</div>
+    </div>
+    <p class="page-intro">Pick a stage, pick a card. Finish a lesson at 92% accuracy or better and it earns its Certified stamp.</p>
+
+    <!-- ===== Lesson binder (punch-card index) ===== -->
+    <div id="lessonBinder" class="binder">
+      <div class="binder-tabs" id="binderTabs"></div>
+      <div class="binder-cards" id="binderCards"></div>
+    </div>
+  </main>
+
+<script src="shared.js"></script>
+<script src="lessons.js"></script>
+</body>
+</html>

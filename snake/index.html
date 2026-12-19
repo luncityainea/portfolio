@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Nokia 3310 Snake</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <!-- ============================================================
+       NOKIA 3310 PHONE
+       ============================================================ -->
+  <div class="nokia-3310" id="nokiaPhone">
+    <div class="earpiece"></div>
+    <div class="nokia-brand">NOKIA</div>
+
+    <!-- SCREEN -->
+    <div class="screen-bezel">
+      <div class="lcd-wrapper">
+        <canvas id="gameCanvas" width="200" height="160"></canvas>
+      </div>
+    </div>
+
+    <!-- KEYPAD -->
+    <div class="keypad-area">
+      <!-- Navigation rocker -->
+      <div class="nav-rocker">
+        <button class="nav-btn menu-btn" id="btnMenu" data-key="menu">MENU</button>
+        <button class="nav-btn clear-btn" id="btnClear" data-key="c">C</button>
+        <div class="rocker">
+          <button class="nav-btn" id="btnUp" data-key="arrowup" title="Up">▲</button>
+          <button class="nav-btn" id="btnDown" data-key="arrowdown" title="Down">▼</button>
+        </div>
+      </div>
+
+      <!-- Numeric keypad -->
+      <div class="numeric-keypad" id="numericKeypad">
+        <!-- 1 -->
+        <div class="num-key" data-key="1">
+          <span class="num">1</span>
+          <span class="letters">∞</span>
+        </div>
+        <!-- 2 -->
+        <div class="num-key" data-key="2">
+          <span class="num">2</span>
+          <span class="letters">ABC</span>
+        </div>
+        <!-- 3 -->
+        <div class="num-key" data-key="3">
+          <span class="num">3</span>
+          <span class="letters">DEF</span>
+        </div>
+        <!-- 4 -->
+        <div class="num-key" data-key="4">
+          <span class="num">4</span>
+          <span class="letters">GHI</span>
+        </div>
+        <!-- 5 -->
+        <div class="num-key" data-key="5">
+          <span class="num">5</span>
+          <span class="letters">JKL</span>
+        </div>
+        <!-- 6 -->
+        <div class="num-key" data-key="6">
+          <span class="num">6</span>
+          <span class="letters">MNO</span>
+        </div>
+        <!-- 7 -->
+        <div class="num-key" data-key="7">
+          <span class="num">7</span>
+          <span class="letters">PQRS</span>
+        </div>
+        <!-- 8 -->
+        <div class="num-key" data-key="8">
+          <span class="num">8</span>
+          <span class="letters">TUV</span>
+        </div>
+        <!-- 9 -->
+        <div class="num-key" data-key="9">
+          <span class="num">9</span>
+          <span class="letters">WXYZ</span>
+        </div>
+        <!-- * -->
+        <div class="num-key" data-key="*">
+          <span class="num">*</span>
+          <span class="letters">+</span>
+        </div>
+        <!-- 0 -->
+        <div class="num-key" data-key="0">
+          <span class="num">0</span>
+          <span class="letters">␣</span>
+        </div>
+        <!-- # -->
+        <div class="num-key hash-key" data-key="#">
+          <span class="num">#</span>
+          <span class="letters">⇧</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

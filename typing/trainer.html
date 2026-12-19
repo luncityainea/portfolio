@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trainer — Luntyping</title>
+<meta name="description" content="The LT-80 console: timed tests, word-count drills, lessons, and custom text.">
+<meta name="theme-color" content="#2e1a0e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Luntyping">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="desk">
+
+  <div class="hex-screw tl" aria-hidden="true"></div>
+  <div class="hex-screw tr" aria-hidden="true"></div>
+  <div class="hex-screw bl" aria-hidden="true"></div>
+  <div class="hex-screw br" aria-hidden="true"></div>
+
+  <nav class="topnav" aria-label="Primary">
+    <a class="brand" href="index.html">LUNTYPING</a>
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link active" href="trainer.html" aria-current="page">Trainer</a>
+    <a class="nav-link" href="lessons.html">Lessons</a>
+    <a class="nav-link" href="custom.html">Custom Text</a>
+    <a class="nav-link" href="progress.html">Progress</a>
+  </nav>
+
+  <!-- ===== Machine chassis ===== -->
+  <section class="console" id="console">
+    <div class="chassis">
+
+      <div class="nameplate">
+        <div class="nameplate-badge">LUNTYPING</div>
+        <div class="nameplate-sub">MODEL LT-80 PRECISION TYPING TRAINER</div>
+      </div>
+
+      <div id="lessonBanner" class="lesson-banner hidden">
+        <span id="lessonBannerText"></span>
+        <a class="banner-link" href="lessons.html">All Lessons</a>
+      </div>
+
+      <!-- Controls -->
+      <div class="control-panel">
+        <div class="mode-group">
+          <button id="modeTimed" class="chip-btn active">Timed</button>
+          <button id="modeWord" class="chip-btn">Word Count</button>
+          <button id="modeCustom" class="chip-btn">Custom Text</button>
+        </div>
+        <div class="diff-group">
+          <label for="timedDur">Timed</label>
+          <select id="timedDur">
+            <option value="15">15s</option>
+            <option value="30" selected>30s</option>
+            <option value="60">60s</option>
+          </select>
+          <label for="wordCount">Words</label>
+          <select id="wordCount">
+            <option value="10">10</option>
+            <option value="25" selected>25</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+        <div class="paper-group">
+          <button class="paper-chip active" data-theme="bond">Bond White</button>
+          <button class="paper-chip" data-theme="legal">Legal Pad</button>
+          <button class="paper-chip" data-theme="tractor">Tractor Green-Bar</button>
+        </div>
+      </div>
+
+      <!-- Analog readouts -->
+      <div class="readouts">
+        <div class="counter">
+          <span class="counter-label">WPM</span>
+          <span id="wpmOut" class="nixie">--</span>
+          <span class="counter-glass"></span>
+        </div>
+        <div class="counter">
+          <span class="counter-label">TIMER</span>
+          <span id="timerOut" class="nixie">--</span>
+          <span class="counter-glass"></span>
+        </div>
+        <div class="counter">
+          <span class="counter-label">ACCURACY</span>
+          <span id="accOut" class="nixie">--</span>
+          <span class="counter-glass"></span>
+        </div>
+      </div>
+
+      <!-- Paper feed -->
+      <div class="paper-deck">
+        <div class="paper-platen"><div class="platen-grip"></div></div>
+        <div id="paper" class="paper paper--bond">
+          <div id="paperChars"></div>
+        </div>
+      </div>
+
+      <!-- Mechanical keyboard -->
+      <div class="keyboard-deck">
+        <div class="key-row" id="kr1"></div>
+        <div class="key-row" id="kr2"></div>
+        <div class="key-row" id="kr3"></div>
+        <div class="key-row" id="kr4"></div>
+      </div>
+
+      <!-- Finger guide -->
+      <div class="bezel finger-guide">Finger Placement Indicator: <span id="fingerHint">Left Index</span></div>
+
+      <!-- Buttons -->
+      <div class="console-buttons">
+        <button id="ejectBtn" class="big-btn red">EJECT / NEXT</button>
+        <div class="knob-wrap">
+          <div id="volumeKnob" class="knob" title="Volume — drag, scroll, or use arrow keys" tabindex="0" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"></div>
+          <span class="knob-label">VOLUME</span>
+        </div>
+        <button id="muteSwitch" class="switch small">
+          <span class="switch-knob"></span>
+          <span class="switch-label">MUTE</span>
+        </button>
+        <button id="zoneToggle" class="chip-btn">Zone Accents ON</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Official record receipt ===== -->
+  <div id="receipt" class="receipt hidden">
+    <div class="receipt-inner">
+      <div class="receipt-head">LUNTYPING OFFICIAL RECORD</div>
+      <div class="receipt-row"><span>Net WPM</span><b id="rNetWpm">--</b></div>
+      <div class="receipt-row"><span>Raw WPM</span><b id="rRawWpm">--</b></div>
+      <div class="receipt-row"><span>Accuracy</span><b id="rAccuracy">--</b></div>
+      <div class="receipt-row"><span>Correct</span><b id="rCorrect">--</b></div>
+      <div class="receipt-row"><span>Incorrect</span><b id="rIncorrect">--</b></div>
+      <div class="receipt-row"><span>Missed</span><b id="rMissed">--</b></div>
+      <div class="receipt-row"><span>Weakest Key 1</span><b id="rWeak1">--</b></div>
+      <div class="receipt-row"><span>Weakest Key 2</span><b id="rWeak2">--</b></div>
+      <div class="receipt-row"><span>Weakest Key 3</span><b id="rWeak3">--</b></div>
+      <div class="receipt-actions">
+        <button id="practiceWeakBtn" class="big-btn">Practice Weak Keys</button>
+        <button id="receiptCloseBtn" class="big-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+<script src="shared.js"></script>
+<script src="trainer.js"></script>
+</body>
+</html>

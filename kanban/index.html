@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Lunkanban — a skeuomorphic corkboard Kanban board with WIP limits, swimlanes, and flow analytics. Works offline.">
+<meta name="theme-color" content="#6b4423">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lunkanban">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Lunkanban</title>
+<script>
+  window.deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    window.deferredInstallPrompt = e;
+    window.dispatchEvent(new CustomEvent('pwa-install-available'));
+  });
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='18' width='84' height='74' rx='6' fill='%23fef08a'/%3E%3Ccircle cx='50' cy='20' r='13' fill='%23dc2626'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <!-- ===== TOP WOODEN FRAME / BRASS PLAQUE ===== -->
+  <header class="top-frame">
+    <div class="screws" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="nameplate" aria-label="Lunkanban">
+      <div class="plate-screw left"></div>
+      <h1>Lunkanban</h1>
+      <p>Pin your work · Flow without friction</p>
+      <div class="plate-screw right"></div>
+    </div>
+    <div class="desk-controls" role="toolbar" aria-label="Desk controls">
+      <button type="button" class="btn btn-brass" id="btnInstall" hidden>⬇ Install app</button>
+      <button type="button" class="btn btn-brass" id="btnAnalytics">📊 Analytics</button>
+      <button type="button" class="btn btn-wood" id="btnLighting" aria-pressed="false" title="Switch between Daylight Studio and Warm Desk Lamp">💡 Desk Lamp</button>
+      <button type="button" class="btn btn-wood" id="btnExport">Export JSON</button>
+      <button type="button" class="btn btn-wood" id="btnImport">Import JSON</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button type="button" class="btn btn-danger-wood" id="btnReset">Reset demo</button>
+    </div>
+  </header>
+
+  <!-- ===== WOODEN SHELF / CONTROL BAR ===== -->
+  <section class="shelf" aria-label="Board controls">
+    <div class="shelf-row">
+      <label class="search-wrap">
+        <span class="sr-only">Search cards</span>
+        <span aria-hidden="true">🔍</span>
+        <input id="filterSearch" type="search" placeholder="Search title, description, labels…  ( / )" autocomplete="off">
+      </label>
+      <label class="field">Assignee
+        <select id="filterAssignee" multiple size="1" aria-label="Filter by assignee"></select>
+      </label>
+      <label class="field">Label
+        <select id="filterLabel" multiple size="1" aria-label="Filter by label"></select>
+      </label>
+      <label class="field">Due
+        <select id="filterDue">
+          <option value="">All due states</option>
+          <option value="overdue">Overdue</option>
+          <option value="soon">Due soon (≤2 days)</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="none">No due date</option>
+        </select>
+      </label>
+      <label class="check-field"><input type="checkbox" id="filterBlocked"> Blocked only</label>
+      <button type="button" class="btn btn-ghost" id="btnClearFilters">Clear filters</button>
+      <span class="result-count" id="resultCount" aria-live="polite"></span>
+    </div>
+    <div class="shelf-row shelf-row-2">
+      <label class="field">View
+        <select id="viewSwimlane">
+          <option value="none">Standard columns</option>
+          <option value="priority">Swimlanes · Priority</option>
+          <option value="assignee">Swimlanes · Assignee</option>
+          <option value="category">Swimlanes · Category</option>
+        </select>
+      </label>
+      <form id="addColumnForm" class="add-column-form">
+        <input id="newColumnName" maxlength="24" placeholder="New column name" aria-label="New column name">
+        <button type="submit" class="btn btn-paper">＋ Column</button>
+      </form>
+      <button type="button" class="btn btn-brass" id="btnNewCardTop">📌 New sticky note</button>
+      <span class="hint">Drag notes · Click a note to edit · Focus a note, then <kbd>Ctrl</kbd>+<kbd>←</kbd>/<kbd>→</kbd> to move it · <kbd>/</kbd> searches</span>
+    </div>
+  </section>
+
+  <!-- ===== BOARD ===== -->
+  <main class="board-frame">
+    <div class="corkboard" id="corkboard">
+      <div id="boardRoot"></div>
+      <p class="empty-board" id="emptyBoard" hidden>No columns yet. Add a column from the shelf above.</p>
+    </div>
+  </main>
+  <footer class="desk-note">Lunkanban is saved locally in your browser (<code>lunkanban_</code> storage). Export JSON for a backup you can import anywhere.</footer>
+</div>
+
+<!-- ===== TOASTS ===== -->
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ===== CARD MODAL (Clipboard / Folio) ===== -->
+<div class="modal-backdrop" id="cardModal" hidden role="presentation">
+  <div class="modal folio" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <div class="folio-clip" aria-hidden="true"></div>
+    <div class="folio-head">
+      <h2 id="cardModalTitle">Sticky note</h2>
+      <button type="button" class="icon-btn" data-close-card aria-label="Close editor">✕</button>
+    </div>
+    <form id="cardForm" novalidate>
+      <label class="f-label">Title <span class="req">*</span>
+        <input id="fTitle" required maxlength="120" placeholder="What needs doing?">
+      </label>
+      <label class="f-label">Description
+        <textarea id="fDesc" rows="3" maxlength="600" placeholder="Notes, links in prose, acceptance hints…"></textarea>
+      </label>
+
+      <div class="f-grid">
+        <div>
+          <span class="f-label">Note colour</span>
+          <div class="color-picker" id="fColors" role="radiogroup" aria-label="Sticky note colour">
+            <label><input type="radio" name="fColor" value="yellow" checked><span class="sw yellow" title="Pastel yellow"></span></label>
+            <label><input type="radio" name="fColor" value="pink"><span class="sw pink" title="Pastel pink"></span></label>
+            <label><input type="radio" name="fColor" value="blue"><span class="sw blue" title="Pastel sand"></span></label>
+            <label><input type="radio" name="fColor" value="green"><span class="sw green" title="Mint green"></span></label>
+          </div>
+        </div>
+        <label class="f-label">Priority
+          <select id="fPriority"><option>High</option><option selected>Medium</option><option>Low</option></select>
+        </label>
+        <label class="f-label">Category (for swimlanes)
+          <input id="fCategory" maxlength="40" placeholder="e.g. Design, Backend" list="categoryList">
+          <datalist id="categoryList"><option value="Design"></option><option value="Frontend"></option><option value="Backend"></option><option value="Research"></option><option value="Docs"></option><option value="Ops"></option></datalist>
+        </label>
+        <label class="f-label">Column
+          <select id="fColumn"></select>
+        </label>
+        <label class="f-label">Due date
+          <input type="date" id="fDue">
+        </label>
+        <div class="due-badge-slot" id="fDueBadge"></div>
+      </div>
+
+      <div class="f-section">
+        <span class="f-label">Assignees</span>
+        <div class="chip-row" id="fAssignees"></div>
+        <div class="inline-add">
+          <input id="fNewMember" maxlength="40" placeholder="Add team member name" aria-label="New team member">
+          <button type="button" class="btn btn-paper btn-sm" id="btnAddMember">Add member</button>
+        </div>
+      </div>
+
+      <div class="f-section">
+        <span class="f-label">Labels</span>
+        <div class="chip-row" id="fLabels"></div>
+        <div class="inline-add">
+          <input id="fNewLabel" maxlength="24" placeholder="New label (e.g. Bug)" aria-label="New label">
+          <button type="button" class="btn btn-paper btn-sm" id="btnAddLabel">Add label</button>
+        </div>
+        <div class="suggested-labels" id="suggestedLabels"></div>
+      </div>
+
+      <div class="f-section block-box">
+        <label class="check-field big"><input type="checkbox" id="fBlocked"> 🚫 Blocked</label>
+        <div id="fBlockedWrap" hidden>
+          <label class="f-label">Blocker reason <span class="req">*</span> <span class="muted">(who / what are we waiting on?)</span>
+            <textarea id="fBlockerReason" rows="2" maxlength="300" placeholder="Blocked because…"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="f-section">
+        <span class="f-label">Checklist</span>
+        <div id="fChecklist" class="checklist-edit"></div>
+        <div class="inline-add">
+          <input id="fNewSubtask" maxlength="120" placeholder="New subtask" aria-label="New subtask">
+          <button type="button" class="btn btn-paper btn-sm" id="btnAddSubtask">＋ Subtask</button>
+        </div>
+      </div>
+
+      <div class="f-section">
+        <span class="f-label">Attachments / links</span>
+        <div id="fLinks" class="links-edit"></div>
+        <div class="inline-add">
+          <input id="fLinkUrl" placeholder="https://… or file path" aria-label="Link URL">
+          <input id="fLinkLabel" placeholder="Label" aria-label="Link label" style="max-width:150px">
+          <button type="button" class="btn btn-paper btn-sm" id="btnAddLink">＋ Link</button>
+        </div>
+      </div>
+
+      <div class="f-section">
+        <span class="f-label">Comments</span>
+        <div id="fComments" class="comments"></div>
+        <div class="inline-add">
+          <input id="fCommentAuthor" maxlength="40" placeholder="Your name" aria-label="Comment author">
+          <input id="fCommentText" maxlength="300" placeholder="Add a comment…" aria-label="Comment text">
+          <button type="button" class="btn btn-paper btn-sm" id="btnAddComment">Comment</button>
+        </div>
+      </div>
+
+      <details class="activity-details">
+        <summary>Activity log</summary>
+        <ul id="fActivity" class="activity"></ul>
+      </details>
+
+      <p class="form-error" id="cardFormError" role="alert" hidden></p>
+      <div class="folio-actions">
+        <button type="button" class="btn btn-danger-wood" id="btnDeleteCard">Delete note</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-paper" data-close-card>Cancel</button>
+        <button type="submit" class="btn btn-brass">Save note</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== ANALYTICS MODAL ===== -->
+<div class="modal-backdrop" id="analyticsModal" hidden role="presentation">
+  <div class="modal clipboard" role="dialog" aria-modal="true" aria-labelledby="analyticsTitle">
+    <div class="folio-head">
+      <h2 id="analyticsTitle">📊 Flow analytics</h2>
+      <button type="button" class="icon-btn" data-close-analytics aria-label="Close analytics">✕</button>
+    </div>
+    <div class="metric-cards" id="metricCards"></div>
+    <p class="muted small">Lead time = created → Done · Cycle time = first entry to <em>In Progress</em> → Done. Based on cards currently in Done with timestamps.</p>
+    <h3 class="chart-title">Cumulative flow — cards per column over time</h3>
+    <div class="graph-paper" id="cfdWrap"></div>
+    <div class="cfd-legend" id="cfdLegend"></div>
+    <details>
+      <summary>How snapshots are recorded</summary>
+      <p class="small muted">Lunkanban records a daily snapshot of column counts in local storage. The seeded demo includes 14 days of history so the diagram renders immediately; from now on a new snapshot is added each day the board is opened.</p>
+    </details>
+  </div>
+</div>
+
+<!-- ===== CONFIRM MODAL (WIP / deletes) ===== -->
+<div class="modal-backdrop" id="confirmModal" hidden role="presentation">
+  <div class="modal small-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+    <h2 id="confirmTitle">Are you sure?</h2>
+    <p id="confirmBody"></p>
+    <div class="folio-actions">
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-paper" id="confirmCancel">Cancel</button>
+      <button type="button" class="btn btn-brass" id="confirmOk">Continue anyway</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    var reloadingForUpdate = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (reloadingForUpdate) return;
+      reloadingForUpdate = true;
+      window.location.reload();
+    });
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').then(function (registration) {
+        registration.addEventListener('updatefound', function () {
+          var worker = registration.installing;
+          if (!worker) return;
+          worker.addEventListener('statechange', function () {
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+              var toast = document.createElement('div');
+              toast.className = 'toast';
+              toast.setAttribute('role', 'status');
+              var label = document.createElement('span');
+              label.textContent = 'A new version of Lunkanban is ready. ';
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.textContent = 'Reload';
+              btn.style.cssText = 'margin-left:8px;font-weight:800;text-decoration:underline;background:none;border:none;cursor:pointer;color:#92400e';
+              btn.addEventListener('click', function () {
+                toast.remove();
+                if (registration.waiting) registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+                else window.location.reload();
+              });
+              toast.appendChild(label);
+              toast.appendChild(btn);
+              document.getElementById('toasts').appendChild(toast);
+            }
+          });
+        });
+      }).catch(function () { /* offline support is progressive enhancement */ });
+    });
+  }
+</script>
+</body>
+</html>

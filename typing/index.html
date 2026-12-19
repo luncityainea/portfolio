@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luntyping — Precision Typing Trainer</title>
+<meta name="description" content="A precision typing trainer with guided lessons, timed and word-count tests, and custom text practice. Works offline.">
+<meta name="theme-color" content="#2e1a0e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Luntyping">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="desk">
+
+  <div class="hex-screw tl" aria-hidden="true"></div>
+  <div class="hex-screw tr" aria-hidden="true"></div>
+  <div class="hex-screw bl" aria-hidden="true"></div>
+  <div class="hex-screw br" aria-hidden="true"></div>
+
+  <nav class="topnav" aria-label="Primary">
+    <a class="brand" href="index.html">LUNTYPING</a>
+    <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+    <a class="nav-link" href="trainer.html">Trainer</a>
+    <a class="nav-link" href="lessons.html">Lessons</a>
+    <a class="nav-link" href="custom.html">Custom Text</a>
+    <a class="nav-link" href="progress.html">Progress</a>
+  </nav>
+
+  <main class="page-wrap">
+    <div class="nameplate">
+      <div class="nameplate-badge">LUNTYPING</div>
+      <div class="nameplate-sub">MODEL LT-80 PRECISION TYPING TRAINER</div>
+    </div>
+
+    <p class="page-intro">A heavy console on a warm desk. Work through five stages of punch-card lessons, then put your fingers on a timer. Every test is stamped onto an official record receipt the moment you finish.</p>
+
+    <button id="continueBtn" class="big-btn red home-continue"><span id="continueLabel">Continue</span></button>
+
+    <section class="stat-grid" aria-label="Summary">
+      <div class="stat-card"><span>Lessons Passed</span><b id="homePassed">--</b></div>
+      <div class="stat-card"><span>Tests Taken</span><b id="homeTests">--</b></div>
+      <div class="stat-card"><span>Average WPM</span><b id="homeAvgWpm">--</b></div>
+      <div class="stat-card"><span>Peak WPM</span><b id="homePeakWpm">--</b></div>
+      <div class="stat-card"><span>Accuracy</span><b id="homeAcc">--</b></div>
+      <div class="stat-card"><span>Last Test</span><b id="homeLast">--</b></div>
+    </section>
+
+    <section class="page-cards" aria-label="Pages">
+      <a class="page-card" href="lessons.html">
+        <h3>Lesson Binder</h3>
+        <p>23 punch-card lessons across five stages, from home row to symbols.</p>
+        <span class="page-card-link">Open binder →</span>
+      </a>
+      <a class="page-card" href="trainer.html">
+        <h3>Trainer Console</h3>
+        <p>Timed, word-count, and lesson drills on the LT-80 machine.</p>
+        <span class="page-card-link">Start typing →</span>
+      </a>
+      <a class="page-card" href="custom.html">
+        <h3>Custom Text</h3>
+        <p>Paste your own paragraph or code and type it on the console.</p>
+        <span class="page-card-link">Load text →</span>
+      </a>
+      <a class="page-card" href="progress.html">
+        <h3>Progress &amp; Certificate</h3>
+        <p>Test history, records, and your certificate of mastery.</p>
+        <span class="page-card-link">View record →</span>
+      </a>
+    </section>
+  </main>
+
+<script src="shared.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

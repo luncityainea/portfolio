@@ -1,0 +1,419 @@
+    /* ============================================================
+       SKEUOMORPHIC NOKIA 3310 — FULL STYLESHEET
+       ============================================================ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --phone-dark: #1a1e2c;
+      --phone-mid: #2a3044;
+      --phone-light: #3c445c;
+      --silver-dark: #7a7f8a;
+      --silver-mid: #a8adb8;
+      --silver-light: #d4d8e0;
+      --silver-highlight: #eef0f4;
+      --lcd-bg: #9bbc0f;
+      --lcd-bg-dark: #8bac0f;
+      --lcd-pixel: #0f380f;
+      --lcd-glow: rgba(155, 188, 15, 0.4);
+      --key-dark: #1e2230;
+      --key-mid: #2e3448;
+      --key-light: #4a5168;
+      --key-highlight: #6a7288;
+      --key-glow: rgba(155, 188, 15, 0.15);
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background: #1c1f2a;
+      background-image:
+        radial-gradient(ellipse at 50% 30%, #2e3448 0%, #141720 70%),
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 1px, transparent 1px, transparent 4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Courier New', monospace;
+      min-height: 100vh;
+      padding: 10px;
+      user-select: none;
+    }
+
+    /* ---------- PHONE BODY ---------- */
+    .nokia-3310 {
+      position: relative;
+      width: 340px;
+      height: 660px;
+      max-height: 95vh;
+      max-width: 95vw;
+      background: var(--phone-mid);
+      background-image:
+        linear-gradient(160deg, var(--phone-light) 0%, var(--phone-mid) 25%, var(--phone-dark) 80%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 3px);
+      border-radius: 40px 40px 48px 48px;
+      box-shadow:
+        0 25px 50px rgba(0,0,0,0.7),
+        0 10px 20px rgba(0,0,0,0.5),
+        inset 0 2px 6px rgba(255,255,255,0.15),
+        inset 0 -6px 12px rgba(0,0,0,0.6),
+        inset 6px 0 10px rgba(0,0,0,0.3),
+        inset -6px 0 10px rgba(0,0,0,0.3);
+      border: 2px solid #0c0e16;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px 18px 16px;
+      transition: transform 0.15s;
+    }
+
+    /* Rubber side grips */
+    .nokia-3310::before,
+    .nokia-3310::after {
+      content: "";
+      position: absolute;
+      top: 15%;
+      bottom: 15%;
+      width: 10px;
+      background: repeating-linear-gradient(0deg, var(--phone-dark) 0px, var(--phone-dark) 6px, #151924 6px, #151924 8px);
+      border-radius: 6px;
+      box-shadow: inset 0 0 4px rgba(0,0,0,0.6), 0 0 3px rgba(0,0,0,0.4);
+      z-index: 5;
+    }
+    .nokia-3310::before { left: -4px; }
+    .nokia-3310::after { right: -4px; }
+
+    /* Earpiece slot */
+    .earpiece {
+      width: 70px;
+      height: 10px;
+      background: linear-gradient(180deg, #0e1018, #2a3040);
+      border-radius: 8px;
+      margin: 4px auto 10px auto;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.1);
+      flex-shrink: 0;
+      position: relative;
+    }
+    .earpiece::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      right: 10px;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-50%);
+    }
+
+    /* Nokia logo */
+    .nokia-brand {
+      text-align: center;
+      color: var(--silver-mid);
+      font-family: 'Arial', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.15), 0 -1px 0 rgba(0,0,0,0.5);
+      margin-bottom: 8px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    /* ---------- SCREEN BEZEL ---------- */
+    .screen-bezel {
+      background: var(--silver-mid);
+      background-image: linear-gradient(180deg, var(--silver-light) 0%, var(--silver-mid) 40%, var(--silver-dark) 100%);
+      border-radius: 10px 10px 14px 14px;
+      padding: 12px 14px 16px 14px;
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,0.7),
+        inset 0 -3px 6px rgba(0,0,0,0.4),
+        0 3px 6px rgba(0,0,0,0.5);
+      border: 1px solid #6a6f7a;
+      position: relative;
+      flex-shrink: 0;
+      margin-bottom: 14px;
+    }
+
+    /* recessed inner lip */
+    .screen-bezel::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 6px;
+      box-shadow: inset 0 3px 8px rgba(0,0,0,0.4), inset 0 -1px 3px rgba(255,255,255,0.2);
+      pointer-events: none;
+    }
+
+    /* ---------- LCD CANVAS ---------- */
+    .lcd-wrapper {
+      position: relative;
+      background: var(--lcd-bg);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow:
+        inset 0 0 20px rgba(80, 100, 10, 0.5),
+        inset 0 0 4px rgba(0,0,0,0.3),
+        0 0 0 2px #5a5f4a,
+        0 0 12px var(--lcd-glow);
+      width: 100%;
+      aspect-ratio: 20 / 16;
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: var(--lcd-bg);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* LCD pixel grid overlay */
+    .lcd-wrapper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(15, 56, 15, 0.06) 0px, rgba(15, 56, 15, 0.06) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(15, 56, 15, 0.06) 0px, rgba(15, 56, 15, 0.06) 1px, transparent 1px, transparent 3px);
+    }
+
+    /* subtle screen glare */
+    .lcd-wrapper::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -20%;
+      width: 80%;
+      height: 120%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 50%);
+      transform: rotate(15deg);
+      pointer-events: none;
+      z-index: 2;
+      border-radius: 50%;
+    }
+
+    /* ---------- KEYPAD AREA ---------- */
+    .keypad-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      padding-top: 4px;
+      position: relative;
+    }
+
+    /* Navigation rocker (Menu / C / Up-Down) */
+    .nav-rocker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 6px;
+      width: 100%;
+      position: relative;
+    }
+
+    .nav-btn {
+      background: var(--silver-mid);
+      background-image: linear-gradient(180deg, var(--silver-light) 0%, var(--silver-mid) 50%, var(--silver-dark) 100%);
+      border: 1px solid #5a5f6a;
+      border-radius: 20px;
+      color: var(--phone-dark);
+      font-family: 'Arial', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 3px 0 #4a4f5a,
+        0 4px 6px rgba(0,0,0,0.4),
+        inset 0 1px 3px rgba(255,255,255,0.8);
+      transition: transform 0.05s, box-shadow 0.05s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px 10px;
+      min-width: 52px;
+      height: 32px;
+      position: relative;
+      line-height: 1.1;
+    }
+
+    .nav-btn:active,
+    .nav-btn.pressed {
+      transform: translateY(3px);
+      box-shadow:
+        0 0px 0 #4a4f5a,
+        0 2px 4px rgba(0,0,0,0.3),
+        inset 0 1px 4px rgba(0,0,0,0.3);
+      background: linear-gradient(180deg, var(--silver-dark) 0%, var(--silver-mid) 50%, var(--silver-light) 100%);
+    }
+
+    .nav-btn.menu-btn {
+      min-width: 64px;
+      border-radius: 18px;
+    }
+
+    .nav-btn.clear-btn {
+      min-width: 36px;
+      border-radius: 50%;
+      font-size: 14px;
+      padding: 0;
+      width: 36px;
+      height: 36px;
+      font-weight: 900;
+      color: #6a2020;
+    }
+
+    /* Up/Down rocker */
+    .rocker {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-left: 2px;
+    }
+
+    .rocker .nav-btn {
+      height: 16px;
+      min-width: 36px;
+      font-size: 8px;
+      border-radius: 8px;
+      padding: 0;
+      letter-spacing: 0;
+    }
+
+    /* ---------- NUMERIC KEYPAD ---------- */
+    .numeric-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      width: 100%;
+      padding: 0 6px;
+      margin-top: 2px;
+    }
+
+    .num-key {
+      background: var(--key-mid);
+      background-image: linear-gradient(180deg, var(--key-light) 0%, var(--key-mid) 45%, var(--key-dark) 100%);
+      border: 1px solid #0e1018;
+      border-radius: 14px;
+      padding: 6px 4px 8px 4px;
+      cursor: pointer;
+      box-shadow:
+        0 4px 0 #0a0c14,
+        0 6px 8px rgba(0,0,0,0.5),
+        inset 0 1px 3px rgba(255,255,255,0.15),
+        inset 0 -2px 4px rgba(0,0,0,0.4);
+      transition: transform 0.05s, box-shadow 0.05s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      color: var(--silver-light);
+      font-family: 'Arial', sans-serif;
+      position: relative;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .num-key::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .num-key .num {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 4px var(--key-glow);
+      letter-spacing: 1px;
+    }
+
+    .num-key .letters {
+      font-size: 7px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--silver-mid);
+      margin-top: 2px;
+      font-weight: 600;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.5);
+      opacity: 0.75;
+    }
+
+    .num-key:active,
+    .num-key.pressed {
+      transform: translateY(4px);
+      box-shadow:
+        0 0px 0 #0a0c14,
+        0 2px 4px rgba(0,0,0,0.4),
+        inset 0 2px 5px rgba(0,0,0,0.5),
+        inset 0 -1px 2px rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, var(--key-dark) 0%, var(--key-mid) 50%, var(--key-light) 100%);
+    }
+
+    .num-key:active .num,
+    .num-key.pressed .num {
+      text-shadow: 0 0 8px var(--lcd-glow), 0 1px 1px rgba(0,0,0,0.8);
+    }
+
+    /* # key special mute indicator */
+    .num-key.hash-key .num {
+      font-size: 18px;
+    }
+
+    /* hidden helper text */
+    .key-hint {
+      position: absolute;
+      bottom: 1px;
+      right: 3px;
+      font-size: 5px;
+      color: var(--key-highlight);
+      opacity: 0.5;
+      font-weight: 400;
+    }
+
+    /* responsive scaling */
+    @media (max-height: 720px) {
+      .nokia-3310 {
+        transform: scale(0.85);
+        transform-origin: center center;
+      }
+    }
+    @media (max-height: 620px) {
+      .nokia-3310 {
+        transform: scale(0.72);
+      }
+    }
+    @media (max-height: 520px) {
+      .nokia-3310 {
+        transform: scale(0.6);
+      }
+    }
+    @media (max-width: 380px) {
+      .nokia-3310 {
+        transform: scale(0.9);
+      }
+    }
+  

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LunScan — a privacy-first, offline, in-browser universal file converter styled as a desktop scanner-printer. No uploads, no servers.">
+<meta name="theme-color" content="#ece5d3">
+<title>LunScan // Universal Desktop Converter</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-desk="oak">
+
+<!-- Corner desk-surface selector -->
+<div class="desk-switch" role="group" aria-label="Desk surface">
+  <span class="desk-switch-label">DESK&nbsp;SURFACE</span>
+  <button type="button" class="desk-btn is-active" data-desk-choice="oak" aria-pressed="true">Warm Oak</button>
+  <button type="button" class="desk-btn" data-desk-choice="mat" aria-pressed="false">Cutting Mat</button>
+  <button type="button" class="desk-btn" data-desk-choice="slate" aria-pressed="false">Dark Slate</button>
+</div>
+
+<main class="stage">
+  <!-- ===================== HARDWARE CHASSIS ===================== -->
+  <section class="chassis" id="chassis" aria-label="LunScan desktop converter">
+
+    <span class="screw tl" aria-hidden="true"></span>
+    <span class="screw tr" aria-hidden="true"></span>
+    <span class="screw bl" aria-hidden="true"></span>
+    <span class="screw br" aria-hidden="true"></span>
+
+    <!-- Top plate: nameplate + power + LCD -->
+    <header class="top-plate">
+      <div class="brand-block">
+        <div class="nameplate" aria-label="LunScan Universal Desktop Converter">
+          <span class="plate-brand">LunScan</span>
+          <span class="plate-sub">//&nbsp;UNIVERSAL DESKTOP CONVERTER</span>
+        </div>
+        <p class="plate-tag">100% LOCAL · NO CLOUD · NO UPLOADS · MODEL LS-01</p>
+      </div>
+
+      <div class="lcd-wrap">
+        <div class="lcd" role="status" aria-live="polite" aria-label="Machine status display">
+          <div class="lcd-text" id="lcdText">LUNSCAN READY</div>
+          <div class="lcd-sub" id="lcdSub">100% LOCAL — OFFLINE SAFE</div>
+        </div>
+        <div class="lcd-bezel-label">STATUS DISPLAY</div>
+      </div>
+
+      <div class="power-block">
+        <button type="button" id="powerSwitch" class="rocker is-on" role="switch" aria-checked="true" aria-label="Power switch">
+          <span class="rocker-half rocker-on-mark">I</span>
+          <span class="rocker-half rocker-off-mark">O</span>
+        </button>
+        <span class="power-label">POWER</span>
+      </div>
+    </header>
+
+    <!-- LED bank + analog meter -->
+    <div class="status-row">
+      <div class="led-bank" aria-label="Indicator lights">
+        <div class="led-cluster"><span class="led led-power is-lit" id="ledPower"></span><span class="led-label">POWER</span></div>
+        <div class="led-cluster"><span class="led led-proc" id="ledProc"></span><span class="led-label">PROCESSING</span></div>
+        <div class="led-cluster"><span class="led led-done" id="ledDone"></span><span class="led-label">COMPLETE</span></div>
+        <div class="led-cluster"><span class="led led-error" id="ledError"></span><span class="led-label">PAPER JAM</span></div>
+      </div>
+
+      <div class="meter" aria-hidden="true">
+        <div class="meter-face">
+          <span class="meter-tick t0">0</span><span class="meter-tick t25">25</span>
+          <span class="meter-tick t50">50</span><span class="meter-tick t75">75</span>
+          <span class="meter-tick t100">100</span>
+          <span class="meter-red"></span>
+          <div class="needle" id="needle"></div>
+          <div class="needle-cap"></div>
+          <div class="meter-label">OUTPUT&nbsp;%</div>
+        </div>
+      </div>
+      <div class="visually-hidden" role="status" id="progressSr">Progress 0%</div>
+    </div>
+
+    <!-- ===================== PAPER FEED TRAY ===================== -->
+    <div class="tray-shell">
+      <div class="tray-label-row">
+        <span class="panel-label">▼ PAPER FEED TRAY — DROP FILES HERE</span>
+        <span class="tray-meta" id="trayMeta">0 SHEETS LOADED</span>
+      </div>
+
+      <div id="dropZone" class="tray" tabindex="0" role="button"
+           aria-label="Paper feed tray. Activate to browse for files, or drop files here.">
+        <div class="roller-bar roller-top" aria-hidden="true"></div>
+        <div class="guide guide-left" aria-hidden="true"></div>
+        <div class="guide guide-right" aria-hidden="true"></div>
+        <div class="grip-strip" aria-hidden="true"></div>
+
+        <div class="tray-empty" id="trayEmpty">
+          <div class="tray-empty-icon" aria-hidden="true">⎘</div>
+          <p class="tray-empty-title">DROP PAGES HERE</p>
+          <p class="tray-empty-sub">or click / press Enter to load from disk<br>
+          Images · PDF · DOCX · TXT · MD · JSON · CSV</p>
+        </div>
+        <ul class="pending-list" id="pendingList" aria-label="Loaded files"></ul>
+        <input type="file" id="fileInput" multiple hidden
+               accept=".png,.jpg,.jpeg,.webp,.bmp,.ico,.pdf,.docx,.txt,.md,.markdown,.json,.csv,image/*,application/pdf">
+        <div class="roller-bar roller-bottom" aria-hidden="true"></div>
+      </div>
+      <div class="tray-foot">
+        <span class="grip-strip-h" aria-hidden="true"></span>
+        <button type="button" id="clearTrayBtn" class="mini-btn" disabled>REMOVE ALL PAGES</button>
+      </div>
+    </div>
+
+    <!-- ===================== CONTROL PANEL ===================== -->
+    <div class="control-panel">
+      <!-- Format preset bank -->
+      <fieldset class="panel format-panel">
+        <legend class="panel-label">OUTPUT FORMAT PRESETS</legend>
+        <div class="format-bank" id="formatBank" role="radiogroup" aria-label="Target format">
+          <button type="button" class="fmt-btn" data-format="pdf"  role="radio" aria-checked="false" disabled><span class="fmt-led"></span>PDF</button>
+          <button type="button" class="fmt-btn" data-format="docx" role="radio" aria-checked="false" disabled><span class="fmt-led"></span>DOCX</button>
+          <button type="button" class="fmt-btn" data-format="png"  role="radio" aria-checked="false" disabled><span class="fmt-led"></span>PNG</button>
+          <button type="button" class="fmt-btn" data-format="jpeg" role="radio" aria-checked="false" disabled><span class="fmt-led"></span>JPEG</button>
+          <button type="button" class="fmt-btn" data-format="webp" role="radio" aria-checked="false" disabled><span class="fmt-led"></span>WEBP</button>
+          <button type="button" class="fmt-btn" data-format="txt"  role="radio" aria-checked="false" disabled><span class="fmt-led"></span>TXT</button>
+          <button type="button" class="fmt-btn" data-format="csv"  role="radio" aria-checked="false" disabled><span class="fmt-led"></span>CSV</button>
+          <button type="button" class="fmt-btn fmt-btn-small" data-format="json" role="radio" aria-checked="false" disabled><span class="fmt-led"></span>JSON</button>
+          <button type="button" class="fmt-btn fmt-btn-small" data-format="bmp"  role="radio" aria-checked="false" disabled><span class="fmt-led"></span>BMP</button>
+          <button type="button" class="fmt-btn fmt-btn-small" data-format="ico"  role="radio" aria-checked="false" disabled><span class="fmt-led"></span>ICO</button>
+        </div>
+        <p class="panel-hint" id="formatHint">Load a page to light up valid outputs.</p>
+      </fieldset>
+
+      <!-- Hardware toggles -->
+      <fieldset class="panel toggle-panel">
+        <legend class="panel-label">HARDWARE SWITCHES</legend>
+        <div class="toggle-list">
+          <label class="hw-toggle">
+            <span class="hw-toggle-names"><span data-side="off">COLOR</span><span data-side="on">B&amp;W PHOTOCOPY</span></span>
+            <input type="checkbox" id="toggleBW" class="hw-toggle-input">
+            <span class="hw-toggle-track" aria-hidden="true"><span class="hw-toggle-lever"></span></span>
+          </label>
+          <label class="hw-toggle">
+            <span class="hw-toggle-names"><span data-side="off">SEPARATE</span><span data-side="on">COLLATE / MERGE PDF</span></span>
+            <input type="checkbox" id="toggleMerge" class="hw-toggle-input">
+            <span class="hw-toggle-track" aria-hidden="true"><span class="hw-toggle-lever"></span></span>
+          </label>
+          <label class="hw-toggle">
+            <span class="hw-toggle-names"><span data-side="off">PORTRAIT</span><span data-side="on">LANDSCAPE</span></span>
+            <input type="checkbox" id="toggleLandscape" class="hw-toggle-input">
+            <span class="hw-toggle-track" aria-hidden="true"><span class="hw-toggle-lever"></span></span>
+          </label>
+          <label class="hw-toggle">
+            <span class="hw-toggle-names"><span data-side="off">A4</span><span data-side="on">LETTER</span></span>
+            <input type="checkbox" id="toggleLetter" class="hw-toggle-input">
+            <span class="hw-toggle-track" aria-hidden="true"><span class="hw-toggle-lever"></span></span>
+          </label>
+          <label class="hw-toggle">
+            <span class="hw-toggle-names"><span data-side="off">OCR OFF</span><span data-side="on">OCR SCAN</span></span>
+            <input type="checkbox" id="toggleOCR" class="hw-toggle-input">
+            <span class="hw-toggle-track" aria-hidden="true"><span class="hw-toggle-lever"></span></span>
+          </label>
+          <label class="hw-toggle">
+            <span class="hw-toggle-names"><span data-side="off">MUTE</span><span data-side="on">AUDIO ON</span></span>
+            <input type="checkbox" id="toggleAudio" class="hw-toggle-input" checked>
+            <span class="hw-toggle-track" aria-hidden="true"><span class="hw-toggle-lever"></span></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Quality fader + action -->
+      <div class="panel dial-panel">
+        <span class="panel-label">IMAGE QUALITY / SCALE</span>
+        <div class="fader-head">
+          <label for="qualityRange">COMPRESSION</label>
+          <output id="qualityOut" for="qualityRange">85%</output>
+        </div>
+        <input type="range" id="qualityRange" min="10" max="100" step="5" value="85" aria-label="JPEG and WebP compression quality">
+        <div class="fader-ticks" aria-hidden="true"><span>10%</span><span>30%</span><span>50%</span><span>70%</span><span>100%</span></div>
+        <div class="scale-row" role="group" aria-label="Resolution scale">
+          <span class="scale-label">SCALE</span>
+          <button type="button" class="scale-btn is-active" data-scale="1" aria-pressed="true">1×</button>
+          <button type="button" class="scale-btn" data-scale="0.5" aria-pressed="false">0.5×</button>
+        </div>
+        <button type="button" id="convertBtn" class="scan-btn" disabled>
+          <span class="scan-btn-ring"></span> SCAN&nbsp;/&nbsp;CONVERT
+        </button>
+        <p class="panel-hint" id="convertHint">Feed tray empty.</p>
+      </div>
+    </div>
+
+    <!-- ===================== OUTPUT SLOT ===================== -->
+    <div class="output-shell">
+      <div class="tray-label-row">
+        <span class="panel-label">▼ OUTPUT SLOT — FRESH PRINTS</span>
+        <button type="button" id="clearOutputsBtn" class="mini-btn" disabled>CLEAR PRINTS</button>
+        <button type="button" id="bundleBtn" class="mini-btn bundle-btn" disabled>BUNDLE ALL (ZIP)</button>
+      </div>
+      <div class="output-slot" id="outputSlot" aria-label="Converted files output">
+        <div class="slot-slit" aria-hidden="true"><span class="slot-teeth"></span></div>
+        <div class="output-empty" id="outputEmpty">NO PRINTS YET — CONVERT TO EJECT SHEETS HERE</div>
+        <ul class="output-list" id="outputList"></ul>
+      </div>
+    </div>
+
+    <footer class="chassis-foot">
+      <span>LUNSCAN LS-01 · SN 2026-1215 · ALL CONVERSION INSIDE THIS BROWSER TAB</span>
+      <span class="foot-led-note"><span class="led led-mini led-power is-lit" aria-hidden="true"></span> STANDBY SAFE</span>
+    </footer>
+  </section>
+
+  <p class="under-note">Your files never leave this device. Close the tab and everything vanishes — no account, no upload queue.</p>
+</main>
+
+<!-- Off-screen print layout used by html2pdf / docx→pdf -->
+<div id="printStage" aria-hidden="true"></div>
+
+<!-- Conversion libraries (CDN; app degrades gracefully if one fails to load) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+<script src="js/soundEngine.js"></script>
+<script src="js/converters/dataConverter.js"></script>
+<script src="js/converters/imageConverter.js"></script>
+<script src="js/converters/docConverter.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

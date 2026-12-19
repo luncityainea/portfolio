@@ -6,7 +6,7 @@
  * worker activates immediately. js/pwa.js then reloads once so open tabs pick
  * up the new shell without a manual hard refresh.
  */
-const CACHE_VERSION = "2026-12-13.6";
+const CACHE_VERSION = "2026-12-15.7";
 const CACHE_PREFIX = "luncity-portfolio";
 const PRECACHE = `${CACHE_PREFIX}-shell-${CACHE_VERSION}`;
 const PAGES = `${CACHE_PREFIX}-pages-${CACHE_VERSION}`;
@@ -60,6 +60,10 @@ const CORE_ASSETS = [
   "/js/desktop/apps/explorer.js",
   "/js/desktop/apps/resume.js",
   "/js/desktop/apps/terminal.js",
+  "/js/desktop/apps/typing.js",
+  "/js/desktop/apps/kanban.js",
+  "/js/desktop/apps/scan.js",
+  "/js/desktop/apps/snake.js",
   "/js/desktop/apps/vscode.js",
   "/js/admin/auth.js",
   "/js/admin/ui.js",
@@ -101,6 +105,10 @@ const CORE_ASSETS = [
   "/assets/projects/placeholder.svg",
   "/assets/projects/proof-of-thought.svg",
   "/assets/projects/tempo.svg",
+  "/assets/projects/luntyping.svg",
+  "/assets/projects/lunkanban.svg",
+  "/assets/projects/lunscan.svg",
+  "/assets/projects/snake.svg",
   "/assets/projects/verdant.svg",
   "/assets/posts/css-scales.svg",
   "/assets/posts/placeholder.svg",
@@ -115,6 +123,51 @@ const CORE_ASSETS = [
   "/assets/books/small-web-sharp-edges.svg",
   "/assets/wallpapers/windows-11-dark.svg",
   "/assets/wallpapers/windows-11-light.svg",
+  // Luntyping (self-contained app served from /typing/)
+  "/typing/",
+  "/typing/index.html",
+  "/typing/trainer.html",
+  "/typing/lessons.html",
+  "/typing/custom.html",
+  "/typing/progress.html",
+  "/typing/style.css",
+  "/typing/shared.js",
+  "/typing/home.js",
+  "/typing/trainer.js",
+  "/typing/lessons.js",
+  "/typing/custom.js",
+  "/typing/progress.js",
+  "/typing/manifest.webmanifest",
+  "/typing/icons/icon-192.png",
+  "/typing/icons/icon-512.png",
+  "/typing/icons/apple-touch-icon.png",
+  "/typing/icons/maskable-512.png",
+  // Lunkanban (self-contained app served from /kanban/)
+  "/kanban/",
+  "/kanban/index.html",
+  "/kanban/app.js",
+  "/kanban/styles.css",
+  "/kanban/manifest.json",
+  "/kanban/icons/icon-192.png",
+  "/kanban/icons/icon-512.png",
+  "/kanban/icons/icon-maskable-512.png",
+  "/kanban/icons/apple-touch-icon.png",
+  // LunScan (self-contained app served from /lunscan/)
+  "/lunscan/",
+  "/lunscan/index.html",
+  "/lunscan/style.css",
+  "/lunscan/manifest.json",
+  "/lunscan/icons/icon.svg",
+  "/lunscan/js/app.js",
+  "/lunscan/js/soundEngine.js",
+  "/lunscan/js/converters/dataConverter.js",
+  "/lunscan/js/converters/imageConverter.js",
+  "/lunscan/js/converters/docConverter.js",
+  // Nokia 3310 Snake (served from /snake/)
+  "/snake/",
+  "/snake/index.html",
+  "/snake/style.css",
+  "/snake/script.js",
   `${FIREBASE_SDK}/firebase-app.js`,
   `${FIREBASE_SDK}/firebase-auth.js`,
   `${FIREBASE_SDK}/firebase-firestore.js`,

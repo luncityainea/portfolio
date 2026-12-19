@@ -13,6 +13,10 @@ const HELP = [
   ["contact", "Email, GitHub and LinkedIn"],
   ["open <project>", "Open a project in VS Code"],
   ["resume", "Open the résumé app"],
+  ["typing", "Open the Luntyping trainer"],
+  ["kanban", "Open the Lunkanban board"],
+  ["scan", "Open the LunScan file converter"],
+  ["snake", "Play Nokia 3310 Snake"],
   ["theme [dark|light]", "Switch the desktop theme"],
   ["date", "Show the current date and time"],
   ["clear", "Clear the terminal"],
@@ -53,7 +57,7 @@ export default {
     const commands = {
       help() {
         print(
-          `<span class="t-blue">Available commands</span>`,
+          `<span class="t-brass">Available commands</span>`,
           "dx-term__line--accent",
         );
         HELP.forEach(([command, description]) => {
@@ -64,7 +68,7 @@ export default {
       },
 
       about() {
-        print(`<span class="t-blue">${escapeHtml(profile.fullName)}</span> <span class="t-dim">(${escapeHtml(profile.name)})</span>`);
+        print(`<span class="t-brass">${escapeHtml(profile.fullName)}</span> <span class="t-dim">(${escapeHtml(profile.name)})</span>`);
         print(`${escapeHtml(profile.role)} · ${escapeHtml(profile.location)}`);
         print("");
         profile.bio.forEach((paragraph) => print(escapeHtml(paragraph)));
@@ -88,7 +92,7 @@ export default {
         if (!filtered.length) {
           return print(`<span class="t-yellow">No project matches “${escapeHtml(arg)}”.</span>`);
         }
-        print(`<span class="t-blue">${filtered.length} project${filtered.length === 1 ? "" : "s"}</span><span class="t-dim">${query ? ` matching “${escapeHtml(arg)}”` : ""}</span>`);
+        print(`<span class="t-brass">${filtered.length} project${filtered.length === 1 ? "" : "s"}</span><span class="t-dim">${query ? ` matching “${escapeHtml(arg)}”` : ""}</span>`);
         filtered.forEach((project) => {
           print(
             `<span class="t-green">${escapeHtml(project.slug).padEnd(20)}</span> <span class="t-white">${escapeHtml(project.title)}</span> <span class="t-dim">· ${escapeHtml(project.category)}</span>`,
@@ -128,15 +132,15 @@ export default {
       skills() {
         skillGroups.forEach((group) => {
           print(
-            `<span class="t-blue">${escapeHtml(group.title)}</span> <span class="t-dim">·</span> <span class="t-white">${group.items.map(escapeHtml).join(", ")}</span>`,
+            `<span class="t-brass">${escapeHtml(group.title)}</span> <span class="t-dim">·</span> <span class="t-white">${group.items.map(escapeHtml).join(", ")}</span>`,
           );
         });
       },
 
       contact() {
-        print(`<span class="t-blue">Email</span>   <a class="dx-term__link" href="mailto:${profile.email}">${profile.email}</a>`);
-        print(`<span class="t-blue">GitHub</span>  <a class="dx-term__link" href="${profile.github}" target="_blank" rel="noopener noreferrer">${profile.github}</a>`);
-        print(`<span class="t-blue">LinkedIn</span> <a class="dx-term__link" href="${profile.linkedin}" target="_blank" rel="noopener noreferrer">${profile.linkedin}</a>`);
+        print(`<span class="t-brass">Email</span>   <a class="dx-term__link" href="mailto:${profile.email}">${profile.email}</a>`);
+        print(`<span class="t-brass">GitHub</span>  <a class="dx-term__link" href="${profile.github}" target="_blank" rel="noopener noreferrer">${profile.github}</a>`);
+        print(`<span class="t-brass">LinkedIn</span> <a class="dx-term__link" href="${profile.linkedin}" target="_blank" rel="noopener noreferrer">${profile.linkedin}</a>`);
         print(`<span class="t-dim">${escapeHtml(profile.availability)} · ${escapeHtml(profile.location)}</span>`);
       },
 
@@ -161,6 +165,26 @@ export default {
       resume() {
         print(`<span class="t-green">Opening résumé…</span>`);
         api.manager.open("resume", { focus: true });
+      },
+
+      typing() {
+        print(`<span class="t-green">Opening</span> Luntyping <span class="t-dim">— warm up those fingers.</span>`);
+        api.manager.open("typing", { focus: true });
+      },
+
+      kanban() {
+        print(`<span class="t-green">Opening</span> Lunkanban <span class="t-dim">— pin your work.</span>`);
+        api.manager.open("kanban", { focus: true });
+      },
+
+      scan() {
+        print(`<span class="t-green">Opening</span> LunScan <span class="t-dim">— convert files locally.</span>`);
+        api.manager.open("scan", { focus: true });
+      },
+
+      snake() {
+        print(`<span class="t-green">Opening</span> Snake <span class="t-dim">— press 5 to start.</span>`);
+        api.manager.open("snake", { focus: true });
       },
 
       theme(arg = "") {

@@ -6,124 +6,66 @@
 
 export const sampleProjects = [
   {
-    id: "helios",
-    title: "Helios",
-    slug: "helios",
-    category: "Systems",
+    id: "luntyping",
+    title: "Luntyping",
+    slug: "luntyping",
+    category: "Web",
     summary:
-      "A fault-tolerant task scheduler that keeps 40k jobs moving across a heterogeneous cluster.",
+      "A precision typing trainer and installable PWA for building speed with honest feedback.",
     description:
-      "Helios is a work-stealing scheduler built around a replicated control plane. Workers advertise capacity over gRPC; the leader balances queues with a weighted fair-share policy and survives failover in under two seconds. Includes a Prometheus exporter, structured audit log, and a deterministic replay harness for post-mortems.",
-    tech: ["Rust", "Tokio", "gRPC", "etcd", "Prometheus"],
-    repoUrl: "https://github.com/luncityainea/helios",
-    coverImage: "/assets/projects/helios.svg",
+      "Luntyping is a multipage typing application with a live dashboard, a structured 23-lesson curriculum, a timed test console, and a custom-text practice mode. It measures WPM, accuracy, streaks and weak keys in real time, keeps progress and test history in the browser, and runs fully offline as a PWA. The app is available on this site at /typing/ and can be opened from the desktop as its own window.",
+    tech: ["Vanilla JS", "PWA", "Service Workers", "Firebase Hosting"],
+    repoUrl: "https://github.com/luncityainea/luntyping",
+    liveUrl: "https://luncity.web.app/typing/",
+    coverImage: "/assets/projects/luntyping.svg",
     featured: true,
     order: 1,
   },
   {
-    id: "attnscope",
-    title: "AttnScope",
-    slug: "attnscope",
-    category: "AI/ML",
+    id: "lunkanban",
+    title: "Lunkanban",
+    slug: "lunkanban",
+    category: "Web",
     summary:
-      "An interpretability workbench for tracing how attention heads route information through transformers.",
+      "A skeuomorphic corkboard Kanban board with WIP limits, swimlanes and flow analytics — saved locally and usable offline.",
     description:
-      "AttnScope instruments Hugging Face models with streaming activation hooks, then renders per-head attention flow, ablation deltas, and token attribution in a single timeline. The goal is to make it routine to ask which heads actually carry a behaviour — not just which ones look busy.",
-    tech: ["Python", "PyTorch", "NumPy", "FastAPI"],
-    repoUrl: "https://github.com/luncityainea/attnscope",
-    coverImage: "/assets/projects/attnscope.svg",
+      "Lunkanban is a tactile Kanban board styled like a pinned corkboard. Cards can be dragged between columns, focused with the keyboard, filtered by assignee, label, due state and blockers, and viewed as priority, assignee or category swimlanes. A daily snapshot powers cumulative-flow and lead/cycle-time analytics, while JSON export and import keep the board portable. Everything lives in the browser under localStorage[\"lunkanban_\"] — no account, no backend. It is an installable PWA available from this site's desktop as a launchable app.",
+    tech: ["Vanilla JS", "PWA", "Drag & Drop", "Canvas", "Service Workers", "Firebase Hosting"],
+    liveUrl: "https://lunkanban.web.app",
+    coverImage: "/assets/projects/lunkanban.svg",
     featured: true,
     order: 2,
   },
   {
-    id: "ledgerline",
-    title: "Ledgerline",
-    slug: "ledgerline",
+    id: "lunscan",
+    title: "LunScan",
+    slug: "lunscan",
     category: "Web",
     summary:
-      "A double-entry accounting engine with an append-only event log and zero-drift reconciliation.",
+      "A privacy-first, offline file converter that runs 100% in the browser — styled like a desktop scanner-printer.",
     description:
-      "Every mutation is an immutable journal entry; balances are materialised views that can be rebuilt from scratch. The UI is server-rendered HTML with small islands of vanilla JavaScript, which keeps the whole product under 90 KB of JavaScript on first load.",
-    tech: ["TypeScript", "PostgreSQL", "Node.js", "HTMX"],
-    repoUrl: "https://github.com/luncityainea/ledgerline",
-    coverImage: "/assets/projects/ledgerline.svg",
+      "LunScan converts files locally with no uploads and no server-side processing. Drop images, PDFs, DOCX, TXT, Markdown, JSON or CSV into the paper tray and export to formats like PDF, PNG, JPG, DOCX, TXT and JSON. The skeuomorphic hardware UI includes a status display, progress meter, format presets and sound effects, and it works offline as an installable PWA. It is available from this site's desktop as a launchable app.",
+    tech: ["Vanilla JS", "PWA", "File Conversion", "Canvas", "Service Workers", "Firebase Hosting"],
+    liveUrl: "https://lunscan-app.web.app",
+    coverImage: "/assets/projects/lunscan.svg",
     featured: true,
     order: 3,
   },
   {
-    id: "packet-lab",
-    title: "Packet Lab",
-    slug: "packet-lab",
-    category: "Security",
-    summary:
-      "A browser-based packet capture explorer for reconstructing TLS handshakes from raw traffic.",
-    description:
-      "pcap files never leave the machine: a Go core compiled to WebAssembly parses frames, reassembles TCP streams and annotates the handshake. Built for teaching, so every field is clickable and links back to the relevant RFC section.",
-    tech: ["Go", "WebAssembly", "eBPF", "SQLite"],
-    repoUrl: "https://github.com/luncityainea/packet-lab",
-    coverImage: "/assets/projects/packet-lab.svg",
-    featured: false,
-    order: 4,
-  },
-  {
-    id: "verdant",
-    title: "Verdant",
-    slug: "verdant",
-    category: "Systems",
-    summary:
-      "Carbon-aware batch scheduling that shifts flexible workloads into cleaner hours.",
-    description:
-      "Verdant reads grid carbon-intensity forecasts and delays non-urgent jobs until the marginal emissions estimate drops. In a six-week simulation over real workloads it cut emissions by 31% with a median delay of 74 minutes and no missed deadlines.",
-    tech: ["Go", "Kubernetes", "Prometheus", "GCP"],
-    repoUrl: "https://github.com/luncityainea/verdant",
-    coverImage: "/assets/projects/verdant.svg",
-    featured: false,
-    order: 5,
-  },
-  {
-    id: "proof-of-thought",
-    title: "Proof of Thought",
-    slug: "proof-of-thought",
-    category: "AI/ML",
-    summary:
-      "A Lean 4 library for checking the deductive steps in chain-of-thought traces.",
-    description:
-      "LLMs are fluent at producing reasoning-shaped text and unreliable at actually deriving conclusions. Proof of Thought translates each step into a Lean goal and rejects the chain at the first unprovable claim — a useful filter before anyone trusts a model's maths.",
-    tech: ["Lean 4", "Python", "LLMs", "Formal Methods"],
-    repoUrl: "https://github.com/luncityainea/proof-of-thought",
-    coverImage: "/assets/projects/proof-of-thought.svg",
-    featured: false,
-    order: 6,
-  },
-  {
-    id: "ciphernote",
-    title: "Ciphernote",
-    slug: "ciphernote",
-    category: "Security",
-    summary:
-      "Local-first encrypted notes with per-device keys and conflict-free sync.",
-    description:
-      "Notes are encrypted with WebCrypto before they touch IndexedDB. Each device holds its own keypair, so adding a phone never means exporting the vault. CRDT merge keeps concurrent edits predictable, and the server only ever stores ciphertext blobs.",
-    tech: ["TypeScript", "WebCrypto", "IndexedDB", "CRDTs"],
-    repoUrl: "https://github.com/luncityainea/ciphernote",
-    coverImage: "/assets/projects/ciphernote.svg",
-    featured: false,
-    order: 7,
-  },
-  {
-    id: "tempo",
-    title: "Tempo",
-    slug: "tempo",
+    id: "nokia-3310-snake",
+    title: "Nokia 3310 Snake",
+    slug: "nokia-3310-snake",
     category: "Web",
     summary:
-      "A practice tracker for musicians with tempo ramps, streaks and drill scheduling.",
+      "A faithful Nokia 3310 Snake recreation — playable in the browser with the original keypad feel.",
     description:
-      "Tempo turns a metronome into a training log. You set a target tempo and a difficulty curve; it generates a ramp, tracks clean passes, and schedules the next drill with spaced repetition. Offline-first as an installable PWA, no account required.",
-    tech: ["Vanilla JS", "Web Audio", "PWA", "IndexedDB"],
-    repoUrl: "https://github.com/luncityainea/tempo",
-    coverImage: "/assets/projects/tempo.svg",
+      "A browser-based recreation of the classic Snake game on a Nokia 3310 phone UI. Play with the on-screen keypad or keyboard controls, chase the high score, and enjoy the retro LCD look and feel. Built as a lightweight static web app and hosted on Firebase.",
+    tech: ["Vanilla JS", "Canvas", "CSS", "Firebase Hosting"],
+    repoUrl: "https://github.com/luncityainea/nokia-3310-snake",
+    liveUrl: "https://nokia3310-snake.web.app",
+    coverImage: "/assets/projects/snake.svg",
     featured: false,
-    order: 8,
+    order: 4,
   },
 ];
 
@@ -499,150 +441,7 @@ For a personal site, the whole stylesheet is smaller than the config file of the
   },
 ];
 
-export const sampleBooks = [
-  {
-    id: "building-secure-systems",
-    title: "Building Secure Systems",
-    slug: "building-secure-systems",
-    author: "luncity Ainea",
-    coverImageUrl: "/assets/books/building-secure-systems.svg",
-    shortDescription:
-      "A practical, engineer-first guide to threat modelling, trust boundaries and writing security rules that actually hold.",
-    longDescription: `# Building Secure Systems
-
-Most security advice is written for organisations with a dedicated team. This book is for the person who ships the feature, owns the database and answers the incident page.
-
-It walks through a small, repeatable process:
-
-- inventory the assets you would hate to lose,
-- draw the four boundaries that matter,
-- ask spoof / tamper / leak / deny at each one,
-- encode the answers as rules, not as intentions.
-
-## What is inside
-
-The first half covers threat modelling for small teams: STRIDE without the workshop, how to write a non-goals list, and why a rule you cannot test is a rule you do not have.
-
-The second half is implementation. Firestore and Storage rules with their sharp edges, session handling, upload surfaces, and a deploy checklist that fits on one page.
-
-Every chapter ends with an exercise you can finish in an afternoon.
-
-> "The goal is not a perfect security posture. The goal is a smaller blast radius, written down."`,
-    publishedDate: "2024-03-15",
-    tags: ["Security", "Systems"],
-    retailers: [
-      { name: "Amazon", url: "https://www.amazon.com/s?k=building+secure+systems" },
-      { name: "Gumroad", url: "https://gumroad.com/" },
-      { name: "Leanpub", url: "https://leanpub.com/" },
-    ],
-    featured: true,
-    order: 1,
-  },
-  {
-    id: "the-schedulers-notebook",
-    title: "The Scheduler's Notebook",
-    slug: "the-schedulers-notebook",
-    author: "luncity Ainea",
-    coverImageUrl: "/assets/books/schedulers-notebook.svg",
-    shortDescription:
-      "Field notes from six years of building work queues: fairness, failover, backpressure and the benchmarks nobody asks for.",
-    longDescription: `# The Scheduler's Notebook
-
-A scheduler is a promise: work will eventually run, and the order will be defensible. Keeping that promise under failure is where most of the engineering lives.
-
-These are the notes I wish I had when I started Helios — half design log, half field manual.
-
-## Chapters
-
-1. **Queues are policies.** FIFO is a choice, not a default.
-2. **Fairness has a cost.** Weighted fair-share, starvation and the metrics that hide both.
-3. **Failover is a data problem.** Leader election is easy; reconstructing intent is not.
-4. **Backpressure or lies.** Why unbounded queues always look healthy right before they don't.
-5. **Benchmarking honestly.** Measuring tail latency without lying to yourself.
-
-Each chapter includes the failure that prompted it, the fix, and the test that keeps it fixed.
-
-The code samples are in Rust and Go, but the reasoning is language-agnostic.`,
-    publishedDate: "2022-09-01",
-    tags: ["Systems", "Distributed Systems"],
-    retailers: [
-      { name: "Leanpub", url: "https://leanpub.com/" },
-      { name: "Gumroad", url: "https://gumroad.com/" },
-    ],
-    featured: true,
-    order: 2,
-  },
-  {
-    id: "proof-before-prompts",
-    title: "Proof Before Prompts",
-    slug: "proof-before-prompts",
-    author: "luncity Ainea",
-    coverImageUrl: "/assets/books/proof-before-prompts.svg",
-    shortDescription:
-      "How to check the reasoning of a language model instead of being persuaded by it. Lean 4, translation and the limits of the approach.",
-    longDescription: `# Proof Before Prompts
-
-Language models are fluent at producing reasoning-shaped text and unreliable at actually deriving conclusions. This book is about the gap between the two.
-
-The central idea is simple: translate each deductive step into a formal goal, and reject the chain at the first unprovable claim. The execution is where it gets interesting.
-
-## Contents
-
-- Why chain-of-thought is evidence, not proof
-- A small Lean 4 kernel for everyday maths
-- Translating model output without trusting the model
-- Where the translation itself lies
-- Evaluation: measuring proof coverage, not answer accuracy
-- Two case studies, including the one that failed
-
-The tone is practical. You do not need to be a proof assistant expert to follow the first half, and you do not need to trust LLMs to enjoy the second.
-
-> Formal methods are not a silver bullet. They are a flashlight with a narrow beam — which is exactly what a confident model needs.`,
-    publishedDate: "2026-02-10",
-    tags: ["AI/ML", "Formal Methods"],
-    retailers: [
-      { name: "Amazon", url: "https://www.amazon.com/s?k=proof+before+prompts" },
-      { name: "Gumroad", url: "https://gumroad.com/" },
-      { name: "Bookshop.org", url: "https://bookshop.org/" },
-    ],
-    featured: true,
-    order: 3,
-  },
-  {
-    id: "small-web-sharp-edges",
-    title: "Small Web, Sharp Edges",
-    slug: "small-web-sharp-edges",
-    author: "luncity Ainea",
-    coverImageUrl: "/assets/books/small-web-sharp-edges.svg",
-    shortDescription:
-      "A field guide to fast, resilient pages without a build pipeline — and an honest look at when a framework still wins.",
-    longDescription: `# Small Web, Sharp Edges
-
-Not every website needs a compiler. This short book is about the other end of the spectrum: hand-written HTML, CSS and ES modules that load instantly and keep working.
-
-It is not a purity argument. It is a set of trade-offs, written down.
-
-## What you will find
-
-- A token layer that makes light and dark themes fifteen lines of CSS
-- Cascade layers without specificity wars
-- Container queries as a replacement for a breakpoint budget
-- Progressive enhancement that is actually progressive
-- The point where a framework starts earning its keep
-
-Every chapter includes the CSS and the reasoning, plus the bug that made me learn it.
-
-This is the book I wanted after deleting a 400 MB node_modules folder for the third time.`,
-    publishedDate: "2021-05-20",
-    tags: ["Web", "Performance"],
-    retailers: [
-      { name: "Gumroad", url: "https://gumroad.com/" },
-      { name: "Leanpub", url: "https://leanpub.com/" },
-    ],
-    featured: false,
-    order: 4,
-  },
-];
+export const sampleBooks = [];
 
 /**
  * The experience & education list shown in the homepage About section.

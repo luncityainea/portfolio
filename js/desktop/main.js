@@ -23,9 +23,26 @@ import books from "./apps/books.js";
 import terminal from "./apps/terminal.js";
 import resume from "./apps/resume.js";
 import contact from "./apps/contact.js";
+import typing from "./apps/typing.js";
+import kanban from "./apps/kanban.js";
+import scan from "./apps/scan.js";
+import snake from "./apps/snake.js";
 import { escapeHtml } from "./apps/shared.js";
 
-const APPS = [about, explorer, vscode, blog, books, terminal, resume, contact];
+const APPS = [
+  about,
+  explorer,
+  vscode,
+  blog,
+  books,
+  terminal,
+  resume,
+  contact,
+  typing,
+  kanban,
+  scan,
+  snake,
+];
 const APP_MAP = new Map(APPS.map((app) => [app.id, app]));
 const APP_LABELS = {
   about: "About Me",
@@ -36,21 +53,42 @@ const APP_LABELS = {
   terminal: "Terminal",
   resume: "Résumé",
   contact: "Contact",
+  typing: "Luntyping",
+  kanban: "Lunkanban",
+  scan: "LunScan",
+  snake: "Snake",
 };
 
-const PINNED = ["about", "projects", "code", "blog", "terminal"];
-const START_PINNED = ["about", "projects", "code", "blog", "books", "terminal", "resume", "contact"];
+const PINNED = ["about", "projects", "code", "blog", "terminal", "typing", "kanban", "scan", "snake"];
+const START_PINNED = [
+  "about",
+  "projects",
+  "code",
+  "blog",
+  "books",
+  "terminal",
+  "resume",
+  "contact",
+  "typing",
+  "kanban",
+  "scan",
+  "snake",
+];
 
 const DESKTOP_ICONS = [
-  { app: "about", label: "About Me", icon: "about", tint: "blue" },
+  { app: "about", label: "About Me", icon: "about", tint: "brass" },
   { app: "projects", label: "Projects", icon: "explorer", tint: "amber" },
-  { app: "code", label: "VS Code", icon: "vscode", tint: "sky" },
+  { app: "code", label: "VS Code", icon: "vscode", tint: "cream" },
   { app: "blog", label: "Writing", icon: "blog", tint: "green" },
-  { app: "books", label: "Books", icon: "books", tint: "violet" },
+  { app: "books", label: "Books", icon: "books", tint: "olive" },
+  { app: "typing", label: "Luntyping", icon: "typing", tint: "amber" },
+  { app: "kanban", label: "Lunkanban", icon: "kanban", tint: "olive" },
+  { app: "scan", label: "LunScan", icon: "scan", tint: "cream" },
+  { app: "snake", label: "Snake", icon: "snake", tint: "green" },
   { app: "terminal", label: "Terminal", icon: "terminal", tint: "slate" },
   { app: "resume", label: "Resume.pdf", icon: "resume", tint: "rose" },
   { href: profile.github, label: "GitHub", icon: "github", tint: "slate", external: true },
-  { href: profile.linkedin, label: "LinkedIn", icon: "linkedin", tint: "blue", external: true },
+  { href: profile.linkedin, label: "LinkedIn", icon: "linkedin", tint: "brass", external: true },
 ];
 
 const HASH_ROUTES = {
@@ -62,6 +100,11 @@ const HASH_ROUTES = {
   blog: { app: "blog" },
   books: { app: "books" },
   terminal: { app: "terminal" },
+  typing: { app: "typing" },
+  kanban: { app: "kanban" },
+  scan: { app: "scan" },
+  lunscan: { app: "scan" },
+  snake: { app: "snake" },
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -87,6 +130,7 @@ function routeFromLocation() {
   const file = params.get("file") || "";
   const group = params.get("group") || "";
   const tag = params.get("tag") || "";
+  const page = params.get("page") || "";
 
   if (!app) {
     if (post) app = "blog";
@@ -108,6 +152,7 @@ function routeFromLocation() {
   if (app === "projects" && project) route.project = project;
   if (app === "projects" && group && group !== "all") route.group = group;
   if (app === "books" && book) route.book = book;
+  if (app === "typing" && page) route.page = page;
   if (app === "code") {
     if (project) route.project = project;
     else if (post) route.post = post;
@@ -128,6 +173,7 @@ function serializeRoute(route) {
   if (route?.post) params.set("post", route.post);
   if (route?.project) params.set("project", route.project);
   if (route?.book) params.set("book", route.book);
+  if (route?.page && route?.app === "typing") params.set("page", route.page);
   if (route?.file) params.set("file", route.file);
   if (route?.group && route.group !== "all") params.set("group", route.group);
   if (route?.tag) params.set("tag", route.tag);
@@ -237,6 +283,8 @@ function renderTaskbar() {
     <div class="taskbar__inner">
       <button type="button" class="taskbar__start" data-start aria-label="Open Start" aria-expanded="false" title="Start">
         <span class="taskbar__start-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="taskbar__start-label" aria-hidden="true">Start</span>
+        <span class="taskbar__start-caret" aria-hidden="true"></span>
       </button>
 
       <label class="taskbar__search">
@@ -668,6 +716,7 @@ function renderStartMenu() {
   const panel = $("#start-menu");
   if (!panel) return;
   panel.innerHTML = `
+    <span class="start-handle" aria-hidden="true"></span>
     <div class="start-search">
       ${icon("search")}
       <input type="search" data-start-search placeholder="Search apps, files and essays" aria-label="Search the start menu" autocomplete="off" value="${escapeHtml(startQuery)}" />
@@ -853,7 +902,11 @@ function togglePanel(name) {
     startQuery = "";
     renderStartMenu();
     document.querySelector("[data-start]")?.setAttribute("aria-expanded", "true");
-    window.setTimeout(() => node.querySelector("[data-start-search]")?.focus(), 40);
+    // On touch screens, focusing the search field pops the virtual keyboard and
+    // pushes the menu under it. Tap the field explicitly instead.
+    if (!isMobile()) {
+      window.setTimeout(() => node.querySelector("[data-start-search]")?.focus(), 40);
+    }
   }
   if (name === "quick") {
     renderQuickSettings();

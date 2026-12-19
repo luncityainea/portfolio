@@ -6,9 +6,9 @@
       <stop offset="1" stop-color="#e9f0ff"/>
     </linearGradient>
     <radialGradient id="blue" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#4aa8ff" stop-opacity="0.75"/>
-      <stop offset="0.55" stop-color="#8dc9ff" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#8dc9ff" stop-opacity="0"/>
+      <stop offset="0" stop-color="#d4af37" stop-opacity="0.75"/>
+      <stop offset="0.55" stop-color="#f5d76e" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#f5d76e" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="cyan" cx="50%" cy="50%" r="50%">
       <stop offset="0" stop-color="#6fe4ff" stop-opacity="0.62"/>
@@ -16,7 +16,7 @@
       <stop offset="1" stop-color="#b5f0ff" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="violet" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#b79bff" stop-opacity="0.55"/>
+      <stop offset="0" stop-color="#d4af37" stop-opacity="0.55"/>
       <stop offset="0.55" stop-color="#d8c9ff" stop-opacity="0.24"/>
       <stop offset="1" stop-color="#d8c9ff" stop-opacity="0"/>
     </radialGradient>
@@ -27,13 +27,13 @@
     </radialGradient>
     <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.08"/>
-      <stop offset="0.45" stop-color="#6bc2ff" stop-opacity="0.42"/>
-      <stop offset="0.62" stop-color="#bca7ff" stop-opacity="0.34"/>
+      <stop offset="0.45" stop-color="#e8c95c" stop-opacity="0.42"/>
+      <stop offset="0.62" stop-color="#e8c95c" stop-opacity="0.34"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
     </linearGradient>
     <radialGradient id="vignette" cx="50%" cy="46%" r="78%">
       <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#9db8d9" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#cfc6ae" stop-opacity="0.18"/>
     </radialGradient>
     <filter id="hugeBlur" x="-60%" y="-60%" width="220%" height="220%">
       <feGaussianBlur stdDeviation="120"/>
@@ -61,8 +61,8 @@
   </g>
 
   <g filter="url(#thinBlur)" opacity="0.3">
-    <path d="M260 760 C470 560 710 560 910 700 C1120 850 1370 840 1570 640" fill="none" stroke="#3d9dff" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
-    <path d="M360 820 C560 620 800 610 1010 750 C1220 890 1460 860 1650 690" fill="none" stroke="#9d7bff" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+    <path d="M260 760 C470 560 710 560 910 700 C1120 850 1370 840 1570 640" fill="none" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+    <path d="M360 820 C560 620 800 610 1010 750 C1220 890 1460 860 1650 690" fill="none" stroke="#c9a227" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
   </g>
 
   <rect width="1920" height="1080" fill="url(#vignette)"/>

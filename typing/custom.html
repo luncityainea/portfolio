@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Text — Luntyping</title>
+<meta name="description" content="Paste your own paragraph or code and type it on the LT-80 console.">
+<meta name="theme-color" content="#2e1a0e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Luntyping">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="desk">
+
+  <div class="hex-screw tl" aria-hidden="true"></div>
+  <div class="hex-screw tr" aria-hidden="true"></div>
+  <div class="hex-screw bl" aria-hidden="true"></div>
+  <div class="hex-screw br" aria-hidden="true"></div>
+
+  <nav class="topnav" aria-label="Primary">
+    <a class="brand" href="index.html">LUNTYPING</a>
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="trainer.html">Trainer</a>
+    <a class="nav-link" href="lessons.html">Lessons</a>
+    <a class="nav-link active" href="custom.html" aria-current="page">Custom Text</a>
+    <a class="nav-link" href="progress.html">Progress</a>
+  </nav>
+
+  <main class="page-wrap page-wrap-narrow">
+    <div class="nameplate">
+      <div class="nameplate-badge">CUSTOM TEXT</div>
+      <div class="nameplate-sub">FEED YOUR OWN PAPER INTO THE MACHINE</div>
+    </div>
+
+    <section class="overlay-card custom-card" aria-label="Custom text entry">
+      <h2>Custom Text</h2>
+      <textarea id="customTextArea" rows="8" placeholder="Paste your own paragraph or code..."></textarea>
+      <div id="customCount" class="custom-count">0 characters · 0 words</div>
+      <div class="overlay-actions">
+        <button id="customLoadBtn" class="big-btn">Load on Trainer</button>
+        <button id="customSampleBtn" class="big-btn">Sample Text</button>
+        <button id="customCancelBtn" class="big-btn">Cancel</button>
+      </div>
+    </section>
+  </main>
+
+<script src="shared.js"></script>
+<script src="custom.js"></script>
+</body>
+</html>

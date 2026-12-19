@@ -22,27 +22,27 @@
 
 /* 01. Desktop tokens & themes --------------------------------------------- */
 :root {
-  --desk-bg: #04060c;
-  --desk-text: #f3f6fc;
-  --desk-text-dim: rgba(233, 239, 251, 0.68);
-  --desk-text-faint: rgba(233, 239, 251, 0.46);
-  --desk-border: rgba(255, 255, 255, 0.1);
-  --desk-border-strong: rgba(255, 255, 255, 0.18);
-  --desk-window: rgba(24, 27, 35, 0.76);
-  --desk-window-solid: rgba(22, 25, 32, 0.94);
-  --desk-content: rgba(16, 18, 24, 0.9);
-  --desk-taskbar: rgba(17, 20, 27, 0.68);
-  --desk-panel: rgba(27, 30, 38, 0.84);
-  --desk-card: rgba(255, 255, 255, 0.055);
-  --desk-card-2: rgba(255, 255, 255, 0.085);
-  --desk-card-hover: rgba(255, 255, 255, 0.11);
-  --desk-accent: #4cc2ff;
-  --desk-accent-2: #9b8cff;
-  --desk-accent-soft: rgba(76, 194, 255, 0.16);
-  --desk-accent-line: rgba(76, 194, 255, 0.4);
-  --desk-good: #6ee7b7;
-  --desk-warn: #fbbf24;
-  --desk-danger: #ff7b72;
+  --desk-bg: #1a0e07;
+  --desk-text: #e9e2d3;
+  --desk-text-dim: rgba(233, 226, 211, 0.68);
+  --desk-text-faint: rgba(233, 226, 211, 0.46);
+  --desk-border: rgba(233, 226, 211, 0.1);
+  --desk-border-strong: rgba(233, 226, 211, 0.18);
+  --desk-window: rgba(46, 26, 14, 0.76);
+  --desk-window-solid: rgba(38, 22, 12, 0.94);
+  --desk-content: rgba(26, 14, 7, 0.9);
+  --desk-taskbar: rgba(36, 20, 11, 0.72);
+  --desk-panel: rgba(58, 36, 21, 0.86);
+  --desk-card: rgba(233, 226, 211, 0.055);
+  --desk-card-2: rgba(233, 226, 211, 0.085);
+  --desk-card-hover: rgba(233, 226, 211, 0.11);
+  --desk-accent: #ffb000;
+  --desk-accent-2: #e8c95c;
+  --desk-accent-soft: rgba(255, 176, 0, 0.16);
+  --desk-accent-line: rgba(255, 176, 0, 0.4);
+  --desk-good: #9ccc65;
+  --desk-warn: #f5d76e;
+  --desk-danger: #e36659;
   --desk-shadow: 0 32px 80px rgba(0, 0, 0, 0.58), 0 4px 14px rgba(0, 0, 0, 0.32),
     0 0 0 1px rgba(255, 255, 255, 0.045) inset;
   --desk-shadow-soft: 0 18px 44px rgba(0, 0, 0, 0.4);
@@ -54,9 +54,9 @@
   --desk-mono: "Cascadia Code", "Cascadia Mono", "Fira Code", "JetBrains Mono",
     ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --desk-brightness: 1;
-  --desk-icon-text: #ffffff;
-  --desk-scroll-thumb: rgba(255, 255, 255, 0.22);
-  --desk-scroll-thumb-hover: rgba(255, 255, 255, 0.36);
+  --desk-icon-text: #fffdf5;
+  --desk-scroll-thumb: rgba(233, 226, 211, 0.22);
+  --desk-scroll-thumb-hover: rgba(233, 226, 211, 0.36);
 
   /* VS Code keeps its own dark chrome in both themes. */
   --vsc-bg: #1e1e1e;
@@ -67,43 +67,43 @@
   --vsc-border: #3c3c3c;
   --vsc-text: #d4d4d4;
   --vsc-muted: #9d9d9d;
-  --vsc-blue: #569cd6;
+  --vsc-blue: #d7ba7d;
   --vsc-green: #6a9955;
   --vsc-amber: #dcdcaa;
-  --vsc-accent: #007acc;
+  --vsc-accent: #ce9178;
 
   --font-sans: var(--desk-font);
   --font-mono: var(--desk-mono);
 }
 
 [data-theme="light"] {
-  --desk-bg: #dfe7f5;
-  --desk-text: #161a22;
-  --desk-text-dim: rgba(22, 28, 40, 0.68);
-  --desk-text-faint: rgba(22, 28, 40, 0.46);
-  --desk-border: rgba(10, 20, 40, 0.1);
-  --desk-border-strong: rgba(10, 20, 40, 0.17);
-  --desk-window: rgba(250, 251, 254, 0.78);
-  --desk-window-solid: rgba(249, 250, 253, 0.95);
-  --desk-content: rgba(255, 255, 255, 0.86);
-  --desk-taskbar: rgba(248, 249, 252, 0.72);
-  --desk-panel: rgba(251, 252, 255, 0.88);
-  --desk-card: rgba(12, 24, 45, 0.038);
-  --desk-card-2: rgba(12, 24, 45, 0.064);
-  --desk-card-hover: rgba(12, 24, 45, 0.085);
-  --desk-accent: #0f6cbd;
-  --desk-accent-2: #6b4de6;
-  --desk-accent-soft: rgba(15, 108, 189, 0.12);
-  --desk-accent-line: rgba(15, 108, 189, 0.34);
-  --desk-good: #047857;
-  --desk-warn: #b45309;
-  --desk-danger: #c2410c;
-  --desk-shadow: 0 30px 70px rgba(38, 52, 82, 0.24), 0 3px 12px rgba(38, 52, 82, 0.14),
+  --desk-bg: #f6f0dd;
+  --desk-text: #241a10;
+  --desk-text-dim: rgba(36, 26, 16, 0.68);
+  --desk-text-faint: rgba(36, 26, 16, 0.46);
+  --desk-border: rgba(74, 52, 32, 0.1);
+  --desk-border-strong: rgba(74, 52, 32, 0.17);
+  --desk-window: rgba(255, 253, 245, 0.78);
+  --desk-window-solid: rgba(255, 253, 245, 0.95);
+  --desk-content: rgba(246, 240, 221, 0.86);
+  --desk-taskbar: rgba(251, 246, 231, 0.72);
+  --desk-panel: rgba(255, 253, 245, 0.88);
+  --desk-card: rgba(74, 52, 32, 0.038);
+  --desk-card-2: rgba(74, 52, 32, 0.064);
+  --desk-card-hover: rgba(74, 52, 32, 0.085);
+  --desk-accent: #9c7c1a;
+  --desk-accent-2: #c9a227;
+  --desk-accent-soft: rgba(156, 124, 26, 0.12);
+  --desk-accent-line: rgba(156, 124, 26, 0.34);
+  --desk-good: #2e7d32;
+  --desk-warn: #9c7c1a;
+  --desk-danger: #b3271e;
+  --desk-shadow: 0 30px 70px rgba(74, 52, 32, 0.24), 0 3px 12px rgba(74, 52, 32, 0.14),
     0 0 0 1px rgba(255, 255, 255, 0.6) inset;
-  --desk-shadow-soft: 0 16px 36px rgba(38, 52, 82, 0.18);
-  --desk-icon-text: #172033;
-  --desk-scroll-thumb: rgba(20, 30, 50, 0.22);
-  --desk-scroll-thumb-hover: rgba(20, 30, 50, 0.34);
+  --desk-shadow-soft: 0 16px 36px rgba(74, 52, 32, 0.18);
+  --desk-icon-text: #241a10;
+  --desk-scroll-thumb: rgba(74, 52, 32, 0.22);
+  --desk-scroll-thumb-hover: rgba(74, 52, 32, 0.34);
 }
 
 /* 02. Base, wallpaper & boot --------------------------------------------- */
@@ -169,18 +169,44 @@ body[data-page="desktop"] ::selection {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(60% 46% at 76% 18%, rgba(108, 196, 255, 0.14), transparent 70%),
-    radial-gradient(48% 40% at 18% 80%, rgba(155, 140, 255, 0.12), transparent 72%),
-    linear-gradient(180deg, rgba(2, 5, 12, 0.06), rgba(2, 5, 12, 0.24));
+    radial-gradient(60% 46% at 76% 18%, rgba(255, 176, 0, 0.14), transparent 70%),
+    radial-gradient(48% 40% at 18% 80%, rgba(201, 162, 39, 0.12), transparent 72%),
+    linear-gradient(180deg, rgba(10, 6, 2, 0.06), rgba(10, 6, 2, 0.28));
   animation: desk-bloom 30s ease-in-out infinite alternate;
   transition: background 0.4s ease;
 }
 
+.desktop__veil::before {
+  content: "";
+  position: absolute;
+  right: 8%;
+  top: 10%;
+  width: min(46vw, 680px);
+  height: min(46vw, 680px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 176, 0, 0.18) 0%, rgba(232, 201, 92, 0.07) 30%, transparent 68%);
+  filter: blur(12px);
+  animation: glow-drift 18s ease-in-out infinite;
+}
+
+.desktop__veil::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  bottom: 12%;
+  width: min(30vw, 420px);
+  height: min(30vw, 420px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 138, 24, 0.14) 0%, rgba(201, 138, 24, 0.04) 34%, transparent 70%);
+  filter: blur(10px);
+  animation: glow-drift 22s ease-in-out infinite reverse;
+}
+
 [data-theme="light"] .desktop__veil {
   background:
-    radial-gradient(60% 46% at 76% 18%, rgba(120, 190, 255, 0.22), transparent 70%),
-    radial-gradient(48% 40% at 18% 80%, rgba(170, 150, 255, 0.16), transparent 72%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(225, 235, 250, 0.18));
+    radial-gradient(60% 46% at 76% 18%, rgba(255, 176, 0, 0.18), transparent 70%),
+    radial-gradient(48% 40% at 18% 80%, rgba(201, 162, 39, 0.14), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(240, 228, 200, 0.18));
 }
 
 body.is-night-light .desktop__veil {
@@ -325,19 +351,19 @@ html.has-maximized-window .desktop-icons {
   text-shadow: 0 1px 6px rgba(255, 255, 255, 0.85);
 }
 
-.desktop-icon[data-tint="blue"] { --tile-glow: rgba(76, 194, 255, 0.4); }
+.desktop-icon[data-tint="brass"] { --tile-glow: rgba(255, 176, 0, 0.4); }
 .desktop-icon[data-tint="amber"] { --tile-glow: rgba(251, 191, 36, 0.36); }
-.desktop-icon[data-tint="sky"] { --tile-glow: rgba(64, 156, 255, 0.42); }
+.desktop-icon[data-tint="cream"] { --tile-glow: rgba(201, 162, 39, 0.42); }
 .desktop-icon[data-tint="green"] { --tile-glow: rgba(110, 231, 183, 0.36); }
-.desktop-icon[data-tint="violet"] { --tile-glow: rgba(167, 139, 250, 0.38); }
+.desktop-icon[data-tint="olive"] { --tile-glow: rgba(232, 201, 92, 0.38); }
 .desktop-icon[data-tint="slate"] { --tile-glow: rgba(180, 196, 220, 0.3); }
 .desktop-icon[data-tint="rose"] { --tile-glow: rgba(255, 123, 114, 0.34); }
 
-.desktop-icon[data-tint="blue"] .desktop-icon__tile { color: #9ddcff; background: linear-gradient(150deg, rgba(34, 128, 210, 0.55), rgba(20, 66, 140, 0.38)); }
+.desktop-icon[data-tint="brass"] .desktop-icon__tile { color: #ffe0a3; background: linear-gradient(150deg, rgba(201, 162, 39, 0.55), rgba(120, 90, 10, 0.38)); }
 .desktop-icon[data-tint="amber"] .desktop-icon__tile { color: #ffe3a3; background: linear-gradient(150deg, rgba(201, 138, 24, 0.55), rgba(120, 72, 8, 0.38)); }
-.desktop-icon[data-tint="sky"] .desktop-icon__tile { color: #b8e2ff; background: linear-gradient(150deg, rgba(20, 122, 214, 0.6), rgba(8, 62, 130, 0.42)); }
+.desktop-icon[data-tint="cream"] .desktop-icon__tile { color: #fff3d6; background: linear-gradient(150deg, rgba(180, 150, 90, 0.6), rgba(90, 60, 20, 0.42)); }
 .desktop-icon[data-tint="green"] .desktop-icon__tile { color: #bff7dd; background: linear-gradient(150deg, rgba(16, 150, 112, 0.55), rgba(6, 84, 62, 0.4)); }
-.desktop-icon[data-tint="violet"] .desktop-icon__tile { color: #ded3ff; background: linear-gradient(150deg, rgba(112, 82, 220, 0.58), rgba(60, 40, 140, 0.4)); }
+.desktop-icon[data-tint="olive"] .desktop-icon__tile { color: #e8c95c; background: linear-gradient(150deg, rgba(46, 125, 50, 0.58), rgba(20, 60, 24, 0.4)); }
 .desktop-icon[data-tint="slate"] .desktop-icon__tile { color: #e6edf8; background: linear-gradient(150deg, rgba(94, 110, 138, 0.55), rgba(42, 52, 70, 0.4)); }
 .desktop-icon[data-tint="rose"] .desktop-icon__tile { color: #ffd1ca; background: linear-gradient(150deg, rgba(206, 74, 74, 0.55), rgba(118, 36, 42, 0.4)); }
 
@@ -384,7 +410,11 @@ html.has-maximized-window .desktop-icons {
 }
 
 .desktop-window.is-active {
-  border-color: var(--desk-border-strong);
+  border-color: rgba(255, 176, 0, 0.24);
+  box-shadow:
+    0 26px 70px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 176, 0, 0.12) inset,
+    0 0 28px rgba(255, 176, 0, 0.10);
 }
 
 .desktop-window.is-maximized {
@@ -568,13 +598,19 @@ body.is-resizing {
 
 .taskbar__start-grid i {
   border-radius: 2px;
-  background: linear-gradient(145deg, #7fd6ff, #3aa8f0);
-  box-shadow: 0 0 10px rgba(76, 194, 255, 0.4);
+  background: linear-gradient(145deg, #ffe08a, #e8a928);
+  box-shadow: 0 0 10px rgba(255, 176, 0, 0.4);
 }
 
-.taskbar__start-grid i:nth-child(2) { background: linear-gradient(145deg, #b9adff, #7f6cff); }
+.taskbar__start-grid i:nth-child(2) { background: linear-gradient(145deg, #f5d76e, #b8860b); }
 .taskbar__start-grid i:nth-child(3) { background: linear-gradient(145deg, #7ff0c4, #2fc48e); }
 .taskbar__start-grid i:nth-child(4) { background: linear-gradient(145deg, #ffd18a, #f0a63a); }
+
+.taskbar__start-label,
+.taskbar__start-caret,
+.start-handle {
+  display: none;
+}
 
 .taskbar__search {
   display: flex;
@@ -593,6 +629,7 @@ body.is-resizing {
 .taskbar__search:focus-within {
   border-color: var(--desk-accent-line);
   background: var(--desk-card-2);
+  box-shadow: 0 0 0 1px rgba(255, 176, 0, 0.10), 0 0 16px rgba(255, 176, 0, 0.10);
 }
 
 .taskbar__search svg {
@@ -672,7 +709,7 @@ body.is-resizing {
   background: var(--desk-accent);
   opacity: 0;
   transform: translateX(-50%);
-  transition: opacity 0.15s ease, width 0.15s ease;
+  transition: opacity 0.15s ease, width 0.15s ease, box-shadow 0.2s ease;
 }
 
 .taskbar-app.is-open .taskbar-app__dot {
@@ -682,6 +719,12 @@ body.is-resizing {
 .taskbar-app.is-active .taskbar-app__dot {
   width: 12px;
   opacity: 1;
+  box-shadow: 0 0 10px rgba(255, 176, 0, 0.75), 0 0 20px rgba(255, 176, 0, 0.35);
+  animation: amber-pulse 2.4s ease-in-out infinite;
+}
+
+.taskbar-app:hover .taskbar-app__icon svg {
+  filter: drop-shadow(0 0 8px rgba(255, 176, 0, 0.35));
 }
 
 .taskbar-app.is-minimized .taskbar-app__dot {
@@ -784,7 +827,7 @@ body.is-resizing {
   border: 1px solid var(--desk-border);
   border-radius: var(--desk-radius-lg);
   background: var(--desk-panel);
-  box-shadow: var(--desk-shadow);
+  box-shadow: var(--desk-shadow), 0 0 0 1px rgba(255, 176, 0, 0.05), 0 0 40px rgba(255, 176, 0, 0.06);
   backdrop-filter: blur(34px) saturate(150%);
   -webkit-backdrop-filter: blur(34px) saturate(150%);
   color: var(--desk-text);
@@ -920,7 +963,7 @@ body.is-resizing {
   width: 36px;
   height: 36px;
   border-radius: 9px;
-  background: linear-gradient(150deg, rgba(76, 194, 255, 0.24), rgba(155, 140, 255, 0.16));
+  background: linear-gradient(150deg, rgba(255, 176, 0, 0.24), rgba(155, 140, 255, 0.16));
   color: var(--desk-accent);
 }
 
@@ -1219,8 +1262,8 @@ body.is-resizing {
 
 .dx-result__icon[data-tint="project"] { color: #fbbf24; }
 .dx-result__icon[data-tint="post"] { color: #6ee7b7; }
-.dx-result__icon[data-tint="book"] { color: #a78bfa; }
-.dx-result__icon[data-tint="skill"] { color: #4cc2ff; }
+.dx-result__icon[data-tint="book"] { color: #e8c95c; }
+.dx-result__icon[data-tint="skill"] { color: #ffb000; }
 .dx-result__icon[data-tint="external"] { color: #cbd5e1; }
 
 .dx-result__text {
@@ -1600,7 +1643,7 @@ body.is-resizing {
   border-radius: 50%;
   background:
     radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.28), transparent 60%),
-    linear-gradient(145deg, #1d7fd0, #6c52e0);
+    linear-gradient(145deg, #c9a227, #e8c95c);
   color: #fff;
   font-family: var(--desk-mono);
   font-size: 13px;
@@ -1697,15 +1740,17 @@ body.is-resizing {
 
 .dx-btn--primary {
   border-color: var(--desk-accent-line);
-  background: linear-gradient(135deg, var(--desk-accent), #2f8ce0);
+  background: linear-gradient(135deg, var(--desk-accent), #e8a928);
   color: #04121e;
   font-weight: 600;
-  box-shadow: 0 6px 18px rgba(44, 150, 230, 0.28);
+  box-shadow: 0 6px 18px rgba(255, 176, 0, 0.28), 0 0 0 rgba(255, 176, 0, 0);
+  transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.14s ease, border-color 0.14s ease;
 }
 
 .dx-btn--primary:hover {
-  background: linear-gradient(135deg, #6ccfff, #3d9cf0);
+  background: linear-gradient(135deg, #ffcf70, #e8a928);
   border-color: var(--desk-accent);
+  box-shadow: 0 8px 24px rgba(255, 176, 0, 0.32), 0 0 22px rgba(255, 176, 0, 0.22);
 }
 
 [data-theme="light"] .dx-btn--primary {
@@ -1830,6 +1875,7 @@ button.dx-chip.is-active {
 .dx-search:focus-within {
   border-color: var(--desk-accent-line);
   background: var(--desk-card-2);
+  box-shadow: 0 0 0 1px rgba(255, 176, 0, 0.10), 0 0 18px rgba(255, 176, 0, 0.10);
 }
 
 .dx-search svg {
@@ -2572,16 +2618,16 @@ button.dx-chip.is-active {
 .dx-file-card:focus-visible {
   border-color: var(--desk-accent-line);
   background: var(--desk-card-2);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 176, 0, 0.08), 0 0 24px rgba(255, 176, 0, 0.10);
   outline: none;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .dx-file-card__cover {
   position: relative;
   aspect-ratio: 16 / 8.8;
   overflow: hidden;
-  background: linear-gradient(140deg, rgba(76, 194, 255, 0.12), rgba(155, 140, 255, 0.1));
+  background: linear-gradient(140deg, rgba(255, 176, 0, 0.12), rgba(155, 140, 255, 0.1));
 }
 
 .dx-file-card__cover img {
@@ -2785,7 +2831,7 @@ button.dx-chip.is-active {
   overflow: hidden;
   border: 1px solid var(--desk-border);
   border-radius: 11px;
-  background: linear-gradient(140deg, rgba(76, 194, 255, 0.16), rgba(155, 140, 255, 0.12));
+  background: linear-gradient(140deg, rgba(255, 176, 0, 0.16), rgba(155, 140, 255, 0.12));
 }
 
 .dx-project-hero__image {
@@ -2859,8 +2905,8 @@ button.dx-chip.is-active {
 }
 
 .dx-project-hero__actions .dx-btn--primary {
-  border-color: rgba(140, 220, 255, 0.5);
-  background: linear-gradient(135deg, #5cc9ff, #2f95e8);
+  border-color: rgba(255, 208, 122, 0.5);
+  background: linear-gradient(135deg, #ffcf70, #e8a928);
   color: #04121e;
 }
 
@@ -2911,7 +2957,7 @@ button.dx-chip.is-active {
   align-items: center;
   gap: 5px;
   margin-right: 6px;
-  color: #75beff;
+  color: #ffb000;
   font-weight: 600;
 }
 
@@ -2971,7 +3017,7 @@ button.dx-chip.is-active {
 }
 
 .dx-vsc-activity button.is-active {
-  border-left-color: #007acc;
+  border-left-color: #ce9178;
   color: #e7e7e7;
 }
 
@@ -3045,7 +3091,7 @@ button.dx-chip.is-active {
 }
 
 .dx-vsc-filter:focus-within {
-  border-color: #007acc;
+  border-color: #ce9178;
 }
 
 .dx-vsc-filter svg {
@@ -3142,7 +3188,7 @@ button.dx-chip.is-active {
   display: grid;
   place-items: center;
   flex: none;
-  color: #519aba;
+  color: #d7ba7d;
 }
 
 .dx-vsc-tree__icon.is-rust {
@@ -3240,14 +3286,14 @@ button.dx-chip.is-active {
 .dx-vsc-tab.is-active {
   color: #ffffff;
   background: var(--vsc-tab-active);
-  box-shadow: 0 1px 0 #007acc inset;
+  box-shadow: 0 1px 0 #ce9178 inset;
 }
 
 .dx-vsc-tab__icon {
   display: grid;
   place-items: center;
   flex: none;
-  color: #519aba;
+  color: #d7ba7d;
 }
 
 .dx-vsc-tab__icon svg {
@@ -3360,7 +3406,7 @@ button.dx-chip.is-active {
   --accent-bright: #6fe0cb;
   --accent-line: rgba(78, 201, 176, 0.35);
   --accent-soft: rgba(78, 201, 176, 0.12);
-  --blue: #569cd6;
+  --blue: #d7ba7d;
   max-width: 780px;
   padding: 1.2rem clamp(1rem, 3vw, 2rem) 2rem;
   margin: 0 auto;
@@ -3392,7 +3438,7 @@ button.dx-chip.is-active {
 }
 
 .dx-vsc-doc.prose blockquote {
-  border-left-color: #007acc;
+  border-left-color: #ce9178;
   background: rgba(0, 122, 204, 0.07);
   color: #c5c5c5;
 }
@@ -3417,8 +3463,8 @@ button.dx-chip.is-active {
   margin-bottom: 0.4rem;
   border: 1px solid #3c3c3c;
   border-radius: 12px;
-  background: linear-gradient(150deg, #143a5c, #241d47);
-  color: #7cc7ff;
+  background: linear-gradient(150deg, #4a2e18, #2e1a0e);
+  color: #ffe08a;
   font-family: var(--desk-mono);
   font-size: 1.25rem;
   font-weight: 700;
@@ -3480,7 +3526,7 @@ button.dx-chip.is-active {
   flex: none;
   height: 22px;
   padding: 0 10px;
-  background: #007acc;
+  background: #ce9178;
   color: #ffffff;
   font-size: 10px;
   white-space: nowrap;
@@ -3535,7 +3581,7 @@ button.dx-chip.is-active {
   width: 320px;
   height: 320px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(76, 194, 255, 0.16), transparent 65%);
+  background: radial-gradient(circle, rgba(255, 176, 0, 0.16), transparent 65%);
   pointer-events: none;
 }
 
@@ -3625,7 +3671,7 @@ button.dx-chip.is-active {
 .dx-post-card__cover {
   aspect-ratio: 16 / 8.4;
   overflow: hidden;
-  background: linear-gradient(140deg, rgba(110, 231, 183, 0.12), rgba(76, 194, 255, 0.12));
+  background: linear-gradient(140deg, rgba(110, 231, 183, 0.12), rgba(255, 176, 0, 0.12));
 }
 
 .dx-post-card__cover img {
@@ -3935,7 +3981,7 @@ button.dx-chip.is-active {
   position: relative;
   aspect-ratio: 2 / 2.7;
   overflow: hidden;
-  background: linear-gradient(150deg, rgba(155, 140, 255, 0.16), rgba(76, 194, 255, 0.1));
+  background: linear-gradient(150deg, rgba(155, 140, 255, 0.16), rgba(255, 176, 0, 0.1));
 }
 
 .dx-book-card__cover img {
@@ -4112,7 +4158,7 @@ button.dx-chip.is-active {
 .dx-term {
   height: 100%;
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(76, 194, 255, 0.07), transparent 60%),
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 176, 0, 0.07), transparent 60%),
     linear-gradient(180deg, #0b0f16, #080b11 70%);
   color: #d6e2ee;
   font-family: var(--desk-mono);
@@ -4171,11 +4217,11 @@ button.dx-chip.is-active {
 }
 
 .dx-term__path {
-  color: #7dd3fc;
+  color: #ffcf70;
 }
 
 .dx-term__chev {
-  color: #a78bfa;
+  color: #e8c95c;
 }
 
 .dx-term__form {
@@ -4202,7 +4248,7 @@ button.dx-chip.is-active {
 }
 
 .dx-term__input::placeholder {
-  color: #55647a;
+  color: #8a6d1a;
 }
 
 .dx-term__cmd {
@@ -4218,7 +4264,7 @@ button.dx-chip.is-active {
 }
 
 .dx-term__link {
-  color: #7dd3fc;
+  color: #ffcf70;
   text-decoration: underline;
   text-decoration-color: rgba(125, 211, 252, 0.4);
   text-underline-offset: 2px;
@@ -4231,7 +4277,7 @@ button.dx-chip.is-active {
 }
 
 .t-green { color: #6ee7b7; }
-.t-blue { color: #7dd3fc; }
+.t-brass { color: #ffcf70; }
 .t-red { color: #ff8f85; }
 .t-yellow { color: #fcd34d; }
 .t-white { color: #eaf2fb; }
@@ -4453,7 +4499,7 @@ button.dx-chip.is-active {
 }
 
 .dx-contact__email a:hover {
-  background: rgba(76, 194, 255, 0.24);
+  background: rgba(255, 176, 0, 0.24);
 }
 
 .dx-contact__email a svg {
@@ -4641,6 +4687,16 @@ body[data-page="desktop"] .pwa-banner__text span {
   100% { transform: scale(1.01) translate3d(0.6%, -0.8%, 0); opacity: 0.96; }
 }
 
+@keyframes amber-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(255, 176, 0, 0), 0 0 0 rgba(255, 176, 0, 0); }
+  50% { box-shadow: 0 0 0 1px rgba(255, 176, 0, 0.18), 0 0 22px rgba(255, 176, 0, 0.20); }
+}
+
+@keyframes glow-drift {
+  0%, 100% { opacity: 0.45; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 0.85; transform: translate3d(-2%, 1.5%, 0) scale(1.06); }
+}
+
 @keyframes window-open {
   from { opacity: 0; transform: scale(0.965) translateY(8px); }
   to { opacity: 1; transform: none; }
@@ -4715,14 +4771,14 @@ html.desktop-loaded .dx-book-card:nth-child(3n) {
 
 .dx-books__hero {
   background:
-    radial-gradient(100% 140% at 100% 0%, rgba(167, 139, 250, 0.16), transparent 58%),
+    radial-gradient(100% 140% at 100% 0%, rgba(232, 201, 92, 0.16), transparent 58%),
     radial-gradient(90% 130% at 0% 10%, var(--desk-accent-soft), transparent 60%),
     var(--desk-card);
 }
 
 .dx-books__hero::after {
   inset: -55% auto auto -10%;
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.18), transparent 65%);
+  background: radial-gradient(circle, rgba(232, 201, 92, 0.18), transparent 65%);
 }
 
 .qs-tile--static {
@@ -4765,6 +4821,85 @@ html.desktop-loaded .dx-book-card:nth-child(3n) {
 .window-content > .dx-empty,
 .window-content > .app-error {
   height: 100%;
+}
+
+/* Embedded apps: Luntyping, Lunkanban, LunScan & Snake ------------------- */
+.dx-typing, .dx-kanban, .dx-scan, .dx-snake {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: #1a0f07;
+}
+
+.dx-typing__bar, .dx-kanban__bar, .dx-scan__bar, .dx-snake__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--desk-border);
+  background: var(--desk-card);
+}
+
+.dx-typing__label, .dx-kanban__label, .dx-scan__label, .dx-snake__label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.dx-typing__label > svg, .dx-kanban__label > svg, .dx-scan__label > svg, .dx-snake__label > svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: #d98b4a;
+  filter: drop-shadow(0 0 8px rgba(255, 176, 0, 0.28));
+}
+
+.dx-typing__label span, .dx-kanban__label span, .dx-scan__label span, .dx-snake__label span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.dx-typing__label strong, .dx-kanban__label strong, .dx-scan__label strong, .dx-snake__label strong {
+  font-size: 12.5px;
+}
+
+.dx-typing__label small, .dx-kanban__label small, .dx-scan__label small, .dx-snake__label small {
+  overflow: hidden;
+  color: var(--desk-text-dim);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dx-typing__actions, .dx-kanban__actions, .dx-scan__actions, .dx-snake__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.dx-typing__frame, .dx-kanban__frame, .dx-scan__frame, .dx-snake__frame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #1a0f07;
+}
+
+@media (max-width: 600px) {
+  .dx-typing__bar, .dx-kanban__bar, .dx-scan__bar, .dx-snake__bar {
+    padding: 6px 9px;
+  }
+
+  .dx-typing__label small, .dx-kanban__label small, .dx-scan__label small, .dx-snake__label small {
+    display: none;
+  }
 }
 
 /* 17. Responsive ---------------------------------------------------------- */
@@ -4970,6 +5105,49 @@ html.desktop-loaded .dx-book-card:nth-child(3n) {
     display: none;
   }
 
+  /* Touch Start: a full 44px target with a clear pressed state, not the tiny
+     desktop icon. The label appears once there is enough width for it. */
+  .taskbar__start {
+    width: auto;
+    min-width: 46px;
+    height: 44px;
+    padding: 0 10px;
+    flex: none;
+    border-radius: 12px;
+    background: var(--desk-card-2);
+    box-shadow: 0 0 0 1px var(--desk-border) inset;
+    gap: 6px;
+  }
+
+  .taskbar__start[aria-expanded="true"] {
+    background: var(--desk-card-hover);
+    box-shadow: 0 0 0 1px var(--desk-accent-line) inset;
+  }
+
+  .taskbar__start-grid {
+    grid-template-columns: repeat(2, 10px);
+    grid-template-rows: repeat(2, 10px);
+  }
+
+  .taskbar__start-label {
+    display: inline;
+    color: var(--desk-text);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .taskbar__start-caret {
+    display: block;
+    width: 0;
+    height: 0;
+    margin-top: 2px;
+    border-left: 3.5px solid transparent;
+    border-right: 3.5px solid transparent;
+    border-top: 4px solid currentColor;
+    opacity: 0.7;
+  }
+
   .start-menu,
   .dx-search-panel {
     left: 6px;
@@ -4980,9 +5158,24 @@ html.desktop-loaded .dx-book-card:nth-child(3n) {
     transform: none;
   }
 
+  /* The base #start-menu rule uses the centred panel-in animation. An ID wins
+     over a class, so override it with equal specificity or the menu stays
+     translated -50% off the left edge on phones. */
+  #start-menu.is-open,
+  #search-panel.is-open,
   .start-menu.is-open,
   .dx-search-panel.is-open {
     animation-name: quick-in;
+  }
+
+  .start-handle {
+    display: block;
+    width: 38px;
+    height: 4px;
+    margin: 8px auto 0;
+    border-radius: 999px;
+    background: var(--desk-border-strong);
+    opacity: 0.75;
   }
 
   .quick-settings {
@@ -5127,10 +5320,20 @@ html.desktop-loaded .dx-book-card:nth-child(3n) {
 }
 
 @media (max-width: 520px) {
-  .taskbar__start,
   .taskbar-app {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .taskbar__start {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .taskbar__start-label {
+    display: none;
   }
 
   .taskbar__tray-btn {
@@ -5223,8 +5426,14 @@ html.desktop-loaded .dx-book-card:nth-child(3n) {
     transition-duration: 0.001ms !important;
   }
 
-  .desktop__veil {
-    animation: none;
+  .desktop__veil,
+  .desktop__veil::before,
+  .desktop__veil::after {
+    animation: none !important;
+  }
+
+  .taskbar-app.is-active .taskbar-app__dot {
+    animation: none !important;
   }
 
   .dx-spinner {

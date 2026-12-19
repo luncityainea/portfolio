@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="LunScan cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a0e07"/>
+      <stop offset="1" stop-color="#3a2513"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.25" r="0.8">
+      <stop offset="0" stop-color="#ffb000" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffb000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer>
+    </filter>
+    <filter id="lift" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+  <rect width="1200" height="750" filter="url(#grain)" opacity="0.55"/>
+
+  <!-- device -->
+  <g transform="translate(170 150)" filter="url(#lift)" font-family="monospace">
+    <rect width="860" height="430" rx="18" fill="#d8ccb1" stroke="#8a6d1a" stroke-width="4"/>
+    <rect x="24" y="24" width="812" height="90" rx="8" fill="#2e1a0e"/>
+    <text x="52" y="64" font-size="30" font-weight="bold" letter-spacing="4" fill="#ffb000">LUNSCAN</text>
+    <text x="52" y="92" font-size="14" letter-spacing="3" fill="#e8c95c">// UNIVERSAL DESKTOP CONVERTER</text>
+    <rect x="560" y="40" width="250" height="58" rx="6" fill="#1a1208" stroke="#8a6d1a"/>
+    <text x="585" y="68" font-size="14" letter-spacing="2" fill="#9bd66b">LUNSCAN READY</text>
+    <text x="585" y="88" font-size="11" letter-spacing="2" fill="#d8cfb9">100% LOCAL · OFFLINE SAFE</text>
+
+    <!-- tray -->
+    <rect x="48" y="150" width="420" height="220" rx="10" fill="#c9b892" stroke="#8a6d1a" stroke-width="2"/>
+    <rect x="78" y="180" width="360" height="160" rx="6" fill="#ece5d3" stroke="#a9873a" stroke-dasharray="10 8"/>
+    <text x="258" y="252" font-size="18" text-anchor="middle" letter-spacing="2" fill="#6b4423">DROP PAGES HERE</text>
+    <text x="258" y="282" font-size="12" text-anchor="middle" letter-spacing="1" fill="#7a5d3a">IMAGE · PDF · DOCX · TXT · JSON</text>
+
+    <!-- controls -->
+    <g transform="translate(500 150)">
+      <rect width="312" height="220" rx="10" fill="#cfc29f" stroke="#8a6d1a" stroke-width="2"/>
+      <text x="24" y="36" font-size="13" letter-spacing="2" fill="#4a2e18">OUTPUT FORMAT</text>
+      <g fill="#f5ecd5" stroke="#8a6d1a">
+        <rect x="24" y="52" width="76" height="38" rx="6"/><rect x="112" y="52" width="76" height="38" rx="6"/>
+        <rect x="200" y="52" width="76" height="38" rx="6"/><rect x="24" y="100" width="76" height="38" rx="6"/>
+        <rect x="112" y="100" width="76" height="38" rx="6"/><rect x="200" y="100" width="76" height="38" rx="6"/>
+      </g>
+      <g font-size="13" fill="#4a2e18" text-anchor="middle">
+        <text x="62" y="77">PDF</text><text x="150" y="77">PNG</text><text x="238" y="77">JPG</text>
+        <text x="62" y="125">DOCX</text><text x="150" y="125">TXT</text><text x="238" y="125">JSON</text>
+      </g>
+      <rect x="24" y="160" width="170" height="42" rx="8" fill="#2e7d32"/>
+      <text x="109" y="187" font-size="16" font-weight="bold" text-anchor="middle" fill="#f6f0dd">SCAN</text>
+      <circle cx="250" cy="181" r="20" fill="#b3271e" stroke="#7a1a14" stroke-width="3"/>
+    </g>
+  </g>
+
+  <text x="170" y="110" font-family="monospace" font-size="42" font-weight="bold" letter-spacing="9" fill="#ffb000">LUNSCAN</text>
+  <text x="173" y="140" font-family="monospace" font-size="16" letter-spacing="3" fill="#d8cfb9">100% LOCAL · NO CLOUD · NO UPLOADS</text>
+</svg>

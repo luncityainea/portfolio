@@ -202,6 +202,10 @@ export function buildSearchIndex(data) {
     ["terminal", "Terminal", "Interactive command line", "terminal"],
     ["resume", "Résumé", "CV and PDF download", "resume"],
     ["contact", "Contact", "Email and social links", "contact"],
+    ["typing", "Luntyping", "Precision typing trainer and lessons", "typing"],
+    ["kanban", "Lunkanban", "Corkboard Kanban with swimlanes and flow analytics", "kanban"],
+    ["scan", "LunScan", "Privacy-first local file converter", "scan"],
+    ["snake", "Snake", "Nokia 3310 snake game", "snake"],
   ];
 
   apps.forEach(([id, title, subtitle, iconName]) => {

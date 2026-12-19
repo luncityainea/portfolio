@@ -6,9 +6,9 @@
       <stop offset="1" stop-color="#02040a"/>
     </linearGradient>
     <radialGradient id="blue" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#2f8bff" stop-opacity="0.95"/>
-      <stop offset="0.55" stop-color="#1558e8" stop-opacity="0.5"/>
-      <stop offset="1" stop-color="#1558e8" stop-opacity="0"/>
+      <stop offset="0" stop-color="#6b4a2f" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#4a2e18" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#4a2e18" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="cyan" cx="50%" cy="50%" r="50%">
       <stop offset="0" stop-color="#6fe7ff" stop-opacity="0.9"/>
@@ -16,9 +16,9 @@
       <stop offset="1" stop-color="#20b7e8" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="violet" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#a97bff" stop-opacity="0.8"/>
-      <stop offset="0.55" stop-color="#6b3df0" stop-opacity="0.36"/>
-      <stop offset="1" stop-color="#6b3df0" stop-opacity="0"/>
+      <stop offset="0" stop-color="#c9a227" stop-opacity="0.8"/>
+      <stop offset="0.55" stop-color="#6b4a2f" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#6b4a2f" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="pink" cx="50%" cy="50%" r="50%">
       <stop offset="0" stop-color="#ff6ec7" stop-opacity="0.55"/>
@@ -26,10 +26,10 @@
       <stop offset="1" stop-color="#d4379b" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9fd8ff" stop-opacity="0.06"/>
-      <stop offset="0.45" stop-color="#5cb8ff" stop-opacity="0.6"/>
-      <stop offset="0.62" stop-color="#c7a6ff" stop-opacity="0.42"/>
-      <stop offset="1" stop-color="#5d35d8" stop-opacity="0.05"/>
+      <stop offset="0" stop-color="#f5d76e" stop-opacity="0.06"/>
+      <stop offset="0.45" stop-color="#c9a227" stop-opacity="0.6"/>
+      <stop offset="0.62" stop-color="#e8c95c" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#4a2e18" stop-opacity="0.05"/>
     </linearGradient>
     <radialGradient id="vignette" cx="50%" cy="46%" r="76%">
       <stop offset="0.45" stop-color="#000" stop-opacity="0"/>
@@ -61,8 +61,8 @@
   </g>
 
   <g filter="url(#thinBlur)" opacity="0.5">
-    <path d="M260 760 C470 560 710 560 910 700 C1120 850 1370 840 1570 640" fill="none" stroke="#7fd4ff" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
-    <path d="M360 820 C560 620 800 610 1010 750 C1220 890 1460 860 1650 690" fill="none" stroke="#c3a6ff" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
+    <path d="M260 760 C470 560 710 560 910 700 C1120 850 1370 840 1570 640" fill="none" stroke="#e8c95c" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+    <path d="M360 820 C560 620 800 610 1010 750 C1220 890 1460 860 1650 690" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
   </g>
 
   <rect width="1920" height="1080" fill="url(#vignette)"/>

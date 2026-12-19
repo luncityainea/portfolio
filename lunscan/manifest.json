@@ -1,0 +1,15 @@
+{
+  "name": "LunScan // Universal Desktop Converter",
+  "short_name": "LunScan",
+  "description": "Privacy-first, offline-capable file converter that runs 100% in your browser.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ece5d3",
+  "theme_color": "#ece5d3",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

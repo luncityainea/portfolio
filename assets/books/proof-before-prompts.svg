@@ -12,13 +12,13 @@
   </defs>
   <rect width="800" height="1200" fill="#191126"/>
   
-  <g fill="none" stroke="#c297ff" stroke-width="2" stroke-opacity="0.55">
+  <g fill="none" stroke="#e8c95c" stroke-width="2" stroke-opacity="0.55">
     <path d="M120 220 h-44 v150 h44"/>
     <path d="M680 220 h44 v150 h-44"/>
     <path d="M122 650 h-46 v150 h46"/>
     <path d="M678 650 h46 v150 h-46"/>
   </g>
-  <g font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif" fill="#c297ff">
+  <g font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif" fill="#e8c95c">
     <text x="400" y="360" font-size="210" text-anchor="middle" opacity="0.16">⊢</text>
   </g>
   <g fill="#f2ecfa" fill-opacity="0.4">
@@ -40,7 +40,7 @@
   <rect x="34" y="0" width="1" height="1200" fill="#f2ecfa" opacity="0.18"/>
 
   <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
-    <text x="88" y="112" fill="#c297ff" font-size="15" letter-spacing="5">REASONING UNDER CHECK</text>
+    <text x="88" y="112" fill="#e8c95c" font-size="15" letter-spacing="5">REASONING UNDER CHECK</text>
     <text x="88" y="146" fill="#f2ecfa" fill-opacity="0.55" font-size="13" letter-spacing="2">AI / FORMAL METHODS</text>
     <g font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif" font-weight="700">
       <text x="86" y="470" fill="#f2ecfa" font-size="104" letter-spacing="-3">Proof</text>
@@ -48,7 +48,7 @@
       <text x="86" y="690" fill="#f2ecfa" font-size="104" letter-spacing="-3">Prompts</text>
     </g>
     <text x="88" y="1010" fill="#f2ecfa" font-size="18" letter-spacing="1">Checking machine reasoning instead of being persuaded.</text>
-    <line x1="88" y1="1052" x2="300" y2="1052" stroke="#c297ff" stroke-width="2"/>
+    <line x1="88" y1="1052" x2="300" y2="1052" stroke="#e8c95c" stroke-width="2"/>
     <text x="88" y="1092" fill="#f2ecfa" font-size="20" letter-spacing="2">LUNCITY AINEA</text>
     <text x="712" y="1092" fill="#f2ecfa" fill-opacity="0.55" font-size="12" letter-spacing="3" text-anchor="end">LUNCITY / PRESS</text>
     <text x="712" y="112" fill="#f2ecfa" fill-opacity="0.6" font-size="12" letter-spacing="3" text-anchor="end">FIRST EDITION</text>

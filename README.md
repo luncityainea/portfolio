@@ -6,7 +6,8 @@ ES modules, hosted on Firebase.
 
 - **Public site** — a Windows 11 inspired desktop shell with draggable app
   windows, a centred taskbar, Start menu and search. About, projects, essays,
-  books, résumé, contact and an interactive terminal all open as apps.
+  books, résumé, contact, terminal and installable web apps (Luntyping,
+  Lunkanban, LunScan, Snake) all open as windows.
 - **Classic pages** — `blog.html`, `blog-post.html` and `books.html` remain as
   direct, shareable and no-JavaScript fallbacks for the same content.
 - **Studio (`/admin/`)** — Firebase Auth protected dashboard, project CRUD with
@@ -87,6 +88,10 @@ No framework, bundler or package manager is required to run the site.
 │   │       ├── terminal.js Interactive shell
 │   │       ├── resume.js   Résumé viewer
 │   │       ├── contact.js  Contact card
+│   │       ├── typing.js   Luntyping trainer (embeds /typing/)
+│   │       ├── kanban.js   Lunkanban board (embeds /kanban/)
+│   │       ├── scan.js     LunScan file converter (embeds /lunscan/)
+│   │       ├── snake.js    Nokia 3310 Snake (embeds /snake/)
 │   │       └── shared.js   Toasts, tags, URLs, empty states
 │   └── admin/
 │       ├── auth.js         requireAdmin, sign-in, password reset
@@ -100,6 +105,31 @@ No framework, bundler or package manager is required to run the site.
 │       ├── books.js        Books page controller
 │       └── timeline.js     Timeline page controller
 ├── assets/                 SVG covers, app icons, PWA screenshots, iOS splashes
+├── typing/                 Luntyping PWA served at /typing/ (own JS, CSS and SW)
+│   ├── index.html          Home / summary
+│   ├── trainer.html        LT-80 timed, word-count and lesson drills
+│   ├── lessons.html        23 punch-card lessons across five stages
+│   ├── custom.html         Custom text practice
+│   ├── progress.html       Test history and certificate
+│   ├── shared.js           Curriculum, local store, sound engine, SW setup
+│   └── icons/              PWA icons for the trainer
+├── kanban/                 Lunkanban PWA served at /kanban/ (own JS, CSS and SW)
+│   ├── index.html          Board, toolbar, dialogs and install prompt
+│   ├── app.js              Cards, swimlanes, filters, analytics and storage
+│   ├── styles.css          Corkboard / sticky-note theme
+│   ├── manifest.json       Installable PWA manifest
+│   ├── sw.js               Offline app shell (scoped to /kanban/)
+│   └── icons/              PWA icons for the board
+├── lunscan/                LunScan PWA served at /lunscan/
+│   ├── index.html          Scanner-printer converter UI
+│   ├── js/                 App + file converters + sound engine
+│   ├── style.css           Hardware-style UI
+│   ├── manifest.json       Installable PWA manifest
+│   └── sw.js               Offline app shell (scoped to /lunscan/)
+├── snake/                  Nokia 3310 Snake served at /snake/
+│   ├── index.html          Phone/game shell
+│   ├── script.js           Game logic
+│   └── style.css           Nokia 3310 styling
 ├── firestore.rules         Firestore security rules
 ├── storage.rules           Storage security rules
 ├── firestore.indexes.json  Composite index for posts
@@ -140,8 +170,9 @@ The wallpaper, glass surfaces, window chrome, taskbar and app views all live in
 `css/desktop.css`; behaviour is split into small ES modules under
 `js/desktop/`.
 
-- **Desktop icons** — About Me, Projects, VS Code, Writing, Books, Terminal,
-  Resume.pdf, GitHub and LinkedIn. Click an icon (or tap it on touch) to open.
+- **Desktop icons** — About Me, Projects, VS Code, Writing, Books, Luntyping,
+  Lunkanban, LunScan, Snake, Terminal, Resume.pdf, GitHub and LinkedIn. Click an
+  icon (or tap it on touch) to open.
 - **Windows** — Projects and VS Code open on first load. Every app opens in a
   draggable, resizable window with working Minimize, Maximize/Restore, Close and
   focus ordering. Windows are remembered only for the current session.
@@ -154,9 +185,12 @@ The wallpaper, glass surfaces, window chrome, taskbar and app views all live in
   essays and books. `Ctrl/Cmd + K` focuses search; `Esc` closes panels.
 - **Apps** — File Explorer groups projects (All, Web, Systems/AI, Open Source)
   with cards and detail views; VS Code shows the selected project as editable
-  files; Writing has a reader with reading time and article navigation; the
-  Terminal accepts `help`, `about`, `projects`, `blog`, `skills`, `contact`,
-  `clear`, plus `open <project-name>`.
+  files; Writing has a reader with reading time and article navigation;
+  **Luntyping** (`/typing/`), **Lunkanban** (`/kanban/`), **LunScan**
+  (`/lunscan/`) and **Snake** (`/snake/`) each open in a window with Reload and
+  Full screen actions; the Terminal accepts `help`, `about`, `projects`, `blog`,
+  `skills`, `contact`, `typing`, `kanban`, `scan`, `snake`, `clear`, plus
+  `open <project-name>`.
 - **Theme** — the tray button and Quick Settings switch dark/light and persist
   under `localStorage["portfolio-theme"]`. Quick Settings persist separately
   under `portfolio-quick-settings`.
@@ -172,10 +206,15 @@ app:
 | `/?app=code&project=helios` | VS Code on Helios |
 | `/?app=blog&post=<slug>` | The essay reader |
 | `/?app=books&book=<slug>` | Book detail |
+| `/?app=typing` | Luntyping home |
+| `/?app=typing&page=trainer.html` | The typing trainer console |
+| `/?app=kanban` | Lunkanban board |
+| `/?app=scan` | LunScan file converter |
+| `/?app=snake` | Nokia 3310 Snake |
 | `/?app=about`, `/?app=contact`, `/?app=terminal`, `/?app=resume` | The other apps |
 
 Hash aliases are also accepted: `#work`, `#projects`, `#about`, `#contact`,
-`#writing`, `#blog`, `#books`, `#terminal`. The shell uses `history.pushState`,
+`#writing`, `#blog`, `#books`, `#terminal`, `#typing`, `#kanban`, `#scan`, `#snake`. The shell uses `history.pushState`,
 so Back/Forward move between open apps, and a reload restores the same window.
 
 ### Mobile
@@ -193,6 +232,48 @@ and `getTimeline` calls used by the classic pages. Firebase, Markdown parsing
 and the PWA are unchanged. If a collection is empty, the bundled portfolio
 content fills the app and is labelled **demo data** where the UI supports it,
 so a fresh deployment never looks broken.
+
+### Luntyping
+
+The precision typing trainer lives in `typing/` and is deployed by this site's
+Firebase Hosting config at `https://luncity.web.app/typing/`. It is a
+self-contained multipage PWA — its own `manifest.webmanifest` and service worker
+are scoped to `/typing/`, and lesson/test progress stays in the browser under
+`localStorage["luntyping_"]`. No Firebase credentials are needed to use it.
+
+It is wired into the portfolio in two places:
+
+- **As an app** — `js/desktop/apps/typing.js` embeds `/typing/` in a desktop
+  window; it is pinned to the taskbar, on the desktop, in Start, in search and
+  in the terminal (`typing`).
+- **As a project** — the `luntyping` entry in `sampleProjects` gives it a card in
+  the Projects grid, a detail view in Explorer/VS Code and a cover in
+  `assets/projects/luntyping.svg`. `seedSampleContent()` also imports it into an
+  empty Firestore database. If your Firestore `projects` collection already has
+  documents, add the entry once from `/admin/projects.html` (or re-import the
+  sample content) so it appears for signed-in visitors too.
+
+### Lunkanban
+
+The corkboard Kanban board lives in `kanban/` and is served at `/kanban/` (also
+deployed as its own Firebase site at `https://lunkanban.web.app`). It is a
+self-contained PWA with local `lunkanban_*` storage, swimlanes, filters, flow
+analytics and JSON import/export. In the portfolio it opens as the `Lunkanban`
+desktop app and is listed as a project with live URL `https://lunkanban.web.app`.
+
+### LunScan
+
+LunScan lives in `lunscan/` and is served at `/lunscan/` (also deployed as its
+own Firebase site at `https://lunscan-app.web.app`). It converts files locally
+in the browser (no uploads) with a skeuomorphic scanner/printer UI. In the
+portfolio it opens as the `LunScan` desktop app and is listed as a project with
+live URL `https://lunscan-app.web.app`.
+
+### Nokia 3310 Snake
+
+The Snake game lives in `snake/` and is served at `/snake/` (also deployed as
+`https://nokia3310-snake.web.app`). In the portfolio it opens as the `Snake`
+desktop app and is listed as a project.
 
 ### Customising the desktop
 

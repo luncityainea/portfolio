@@ -23,45 +23,45 @@
 :root {
   color-scheme: dark;
 
-  --bg: #0a0a0b;
-  --bg-soft: #0d0d0f;
-  --surface: #131316;
-  --surface-2: #1c1c21;
-  --surface-3: #26262c;
-  --border: #26262c;
-  --border-strong: #35353d;
-  --text: #e8e8ea;
-  --text-dim: #c3c3ca;
-  --muted: #9a9aa3;
-  --muted-strong: #b3b3bc;
+  --bg: #1a0e07;
+  --bg-soft: #241408;
+  --surface: #2e1a0e;
+  --surface-2: #3a2415;
+  --surface-3: #4a2e18;
+  --border: #4a3420;
+  --border-strong: #6b4a2f;
+  --text: #e9e2d3;
+  --text-dim: #d8cfb9;
+  --muted: #b9ae92;
+  --muted-strong: #cfc6ae;
 
-  --accent: #6ee7b7;
-  --accent-bright: #34d399;
-  --accent-dark: #059669;
-  --accent-soft: rgba(110, 231, 183, 0.12);
-  --accent-faint: rgba(110, 231, 183, 0.06);
-  --accent-line: rgba(110, 231, 183, 0.3);
-  --on-accent: #06130a;
-  --accent-gradient: linear-gradient(135deg, #34d399 0%, #6ee7b7 55%, #a7f3d0 100%);
+  --accent: #ffb000;
+  --accent-bright: #e8c95c;
+  --accent-dark: #c9a227;
+  --accent-soft: rgba(255, 176, 0, 0.12);
+  --accent-faint: rgba(255, 176, 0, 0.06);
+  --accent-line: rgba(255, 176, 0, 0.3);
+  --on-accent: #241408;
+  --accent-gradient: linear-gradient(135deg, #c9a227 0%, #ffb000 55%, #e8c95c 100%);
 
-  --blue: #82aaff;
-  --violet: #a78bfa;
-  --amber: #fbbf24;
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.12);
+  --brass: #c9a227;
+  --support: #2e7d32;
+  --amber: #ffb000;
+  --danger: #e36659;
+  --danger-soft: rgba(227, 102, 89, 0.12);
 
-  --code-bg: #131316;
-  --code-border: #26262c;
-  --code-text: #e8e8ea;
-  --code-keyword: #c792ea;
-  --code-string: #c3e88d;
-  --code-comment: #5c5c66;
-  --code-func: #82aaff;
+  --code-bg: #2e1a0e;
+  --code-border: #4a3420;
+  --code-text: #e9e2d3;
+  --code-keyword: #e8c95c;
+  --code-string: #d7ba7d;
+  --code-comment: #8a6d1a;
+  --code-func: #ffcf70;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
-  --shadow-accent: 0 18px 50px -20px rgba(110, 231, 183, 0.18);
+  --shadow-accent: 0 18px 50px -20px rgba(255, 176, 0, 0.18);
 
   --radius-sm: 6px;
   --radius: 10px;
@@ -80,59 +80,59 @@
   --gutter: clamp(1.15rem, 4vw, 2rem);
 
   /* Ambient background glows */
-  --bg-glow-a: rgba(110, 231, 183, 0.07);
-  --bg-glow-b: rgba(167, 139, 250, 0.04);
-  --hero-glow-a: rgba(110, 231, 183, 0.10);
-  --hero-glow-b: rgba(52, 211, 153, 0.06);
+  --bg-glow-a: rgba(255, 176, 0, 0.07);
+  --bg-glow-b: rgba(201, 162, 39, 0.04);
+  --hero-glow-a: rgba(255, 176, 0, 0.10);
+  --hero-glow-b: rgba(201, 162, 39, 0.06);
   --surface-gradient-top: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
-  --section-glow: rgba(110, 231, 183, 0.06);
+  --section-glow: rgba(255, 176, 0, 0.06);
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg: #fafafa;
-  --bg-soft: #f4f4f5;
-  --surface: #ffffff;
-  --surface-2: #f4f4f5;
-  --surface-3: #e4e4e7;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --text: #18181b;
-  --text-dim: #3f3f46;
-  --muted: #52525b;
-  --muted-strong: #71717a;
+  --bg: #f6f0dd;
+  --bg-soft: #fbf6e7;
+  --surface: #fffdf5;
+  --surface-2: #f6f0dd;
+  --surface-3: #e6dcc2;
+  --border: #cfc6ae;
+  --border-strong: #b9ae92;
+  --text: #241a10;
+  --text-dim: #4a3b22;
+  --muted: #6b5c3a;
+  --muted-strong: #6b5c3a;
 
-  --accent: #059669;
-  --accent-bright: #047857;
-  --accent-dark: #065f46;
-  --accent-soft: rgba(5, 150, 105, 0.10);
-  --accent-faint: rgba(5, 150, 105, 0.05);
-  --accent-line: rgba(5, 150, 105, 0.3);
-  --on-accent: #ffffff;
-  --accent-gradient: linear-gradient(135deg, #065f46 0%, #059669 55%, #10b981 100%);
+  --accent: #9c7c1a;
+  --accent-bright: #c9a227;
+  --accent-dark: #8a6d1a;
+  --accent-soft: rgba(156, 124, 26, 0.10);
+  --accent-faint: rgba(156, 124, 26, 0.05);
+  --accent-line: rgba(156, 124, 26, 0.3);
+  --on-accent: #fffdf5;
+  --accent-gradient: linear-gradient(135deg, #8a6d1a 0%, #c9a227 55%, #e8c95c 100%);
 
-  --blue: #2563eb;
-  --violet: #7c3aed;
-  --amber: #b45309;
-  --danger: #dc2626;
-  --danger-soft: rgba(220, 38, 38, 0.08);
+  --brass: #9c7c1a;
+  --support: #2e7d32;
+  --amber: #b8860b;
+  --danger: #b3271e;
+  --danger-soft: rgba(179, 39, 30, 0.08);
 
-  --code-bg: #f4f4f5;
-  --code-border: #e4e4e7;
-  --code-text: #18181b;
+  --code-bg: #fbf6e7;
+  --code-border: #cfc6ae;
+  --code-text: #241a10;
 
   --shadow-sm: 0 1px 2px rgba(20, 22, 26, 0.06);
   --shadow: 0 8px 24px rgba(20, 22, 26, 0.12);
   --shadow-lg: 0 20px 50px rgba(20, 22, 26, 0.18);
-  --shadow-accent: 0 18px 40px -24px rgba(5, 150, 105, 0.25);
+  --shadow-accent: 0 18px 40px -24px rgba(156, 124, 26, 0.25);
 
-  --bg-glow-a: rgba(5, 150, 105, 0.06);
-  --bg-glow-b: rgba(124, 58, 237, 0.03);
-  --hero-glow-a: rgba(5, 150, 105, 0.09);
-  --hero-glow-b: rgba(16, 185, 129, 0.05);
-  --surface-gradient-top: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, transparent 100%);
-  --section-glow: rgba(5, 150, 105, 0.07);
+  --bg-glow-a: rgba(156, 124, 26, 0.06);
+  --bg-glow-b: rgba(46, 125, 50, 0.04);
+  --hero-glow-a: rgba(156, 124, 26, 0.09);
+  --hero-glow-b: rgba(201, 162, 39, 0.06);
+  --surface-gradient-top: linear-gradient(180deg, rgba(255, 253, 245, 0.9) 0%, transparent 100%);
+  --section-glow: rgba(156, 124, 26, 0.07);
 }
 
 /* 02. Reset & base --------------------------------------------------------- */
@@ -2303,9 +2303,9 @@ pre::-webkit-scrollbar-thumb,
   align-items: center;
   gap: 5px;
   padding: 3px 7px;
-  border: 1px solid #263140;
+  border: 1px solid #4a3420;
   border-radius: 5px;
-  color: #8b95a5;
+  color: #b9ae92;
   font-family: var(--font-mono);
   font-size: 10px;
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
@@ -2397,20 +2397,20 @@ pre::-webkit-scrollbar-thumb,
 .hljs-string,
 .hljs-doctag,
 .hljs-regexp {
-  color: #a5d6ff;
+  color: #d7ba7d;
 }
 
 .hljs-title,
 .hljs-section,
 .hljs-title.function_ {
-  color: #d2a8ff;
+  color: #e8c95c;
 }
 
 .hljs-attr,
 .hljs-attribute,
 .hljs-variable,
 .hljs-template-variable {
-  color: #79c0ff;
+  color: #ffcf70;
 }
 
 .hljs-number,

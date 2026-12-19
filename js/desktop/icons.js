@@ -37,6 +37,18 @@ export const icons = {
   contact: svg(
     '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
   ),
+  typing: svg(
+    '<rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M6 9h.01M9.5 9h.01M13 9h.01M16.5 9h.01M6 12h.01M9.5 12h.01M13 12h.01M16.5 12h.01M8 15.2h8"/>',
+  ),
+  kanban: svg(
+    '<rect x="3" y="4" width="5.5" height="16" rx="1.2"/><rect x="9.25" y="4" width="5.5" height="11" rx="1.2"/><rect x="15.5" y="4" width="5.5" height="14" rx="1.2"/><path d="M4.5 7.5h2.5M10.75 7.5h2.5M17 7.5h2.5" stroke-width="1.4"/>',
+  ),
+  scan: svg(
+    '<path d="M7 3h7l3 3v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v3h3"/><path d="M8 12h8M8 15.5h5" stroke-linecap="round"/>',
+  ),
+  snake: svg(
+    '<path d="M7 7h7a3 3 0 1 1 0 6H9a2 2 0 1 0 0 4h7"/><path d="M6 7h2M15 17h2" stroke-linecap="round"/><circle cx="16.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>',
+  ),
 
   /* System -------------------------------------------------------------- */
   start: svg(

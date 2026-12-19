@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress &amp; Certificate — Luntyping</title>
+<meta name="description" content="Your test history, lesson progress, and certificate of touch-typing mastery.">
+<meta name="theme-color" content="#2e1a0e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Luntyping">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="desk">
+
+  <div class="hex-screw tl" aria-hidden="true"></div>
+  <div class="hex-screw tr" aria-hidden="true"></div>
+  <div class="hex-screw bl" aria-hidden="true"></div>
+  <div class="hex-screw br" aria-hidden="true"></div>
+
+  <nav class="topnav" aria-label="Primary">
+    <a class="brand" href="index.html">LUNTYPING</a>
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="trainer.html">Trainer</a>
+    <a class="nav-link" href="lessons.html">Lessons</a>
+    <a class="nav-link" href="custom.html">Custom Text</a>
+    <a class="nav-link active" href="progress.html" aria-current="page">Progress</a>
+  </nav>
+
+  <main class="page-wrap">
+    <div class="nameplate">
+      <div class="nameplate-badge">OFFICIAL RECORD</div>
+      <div class="nameplate-sub">PROGRESS LEDGER · LUNTYPING INSTITUTE</div>
+    </div>
+
+    <section class="stat-grid" aria-label="Statistics">
+      <div class="stat-card"><span>Lessons Passed</span><b id="statPassed">--</b></div>
+      <div class="stat-card"><span>Tests Taken</span><b id="statTests">--</b></div>
+      <div class="stat-card"><span>Average WPM</span><b id="statAvgWpm">--</b></div>
+      <div class="stat-card"><span>Peak WPM</span><b id="statPeakWpm">--</b></div>
+      <div class="stat-card"><span>Overall Accuracy</span><b id="statAcc">--</b></div>
+    </section>
+
+    <div class="progress-track" aria-hidden="true"><div id="progressBarFill" class="progress-fill"></div></div>
+
+    <section class="history-card" aria-label="Test history">
+      <h2>Test History</h2>
+      <table class="history-table">
+        <thead><tr><th>Date</th><th>Net WPM</th><th>Raw WPM</th><th>Accuracy</th></tr></thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </section>
+
+    <div class="demo-row">
+      <button id="demoUnlockBtn" class="debug-btn-inline">Demo Unlock All Lessons</button>
+    </div>
+
+    <div id="certLocked" class="cert-locked">
+      <h2>Certificate Locked</h2>
+      <p>Pass all lessons in the <a href="lessons.html">Lesson Binder</a> at 92% accuracy to unlock your certificate of touch-typing mastery.</p>
+    </div>
+
+    <!-- ===== Certificate ===== -->
+    <div id="certificateWrap" class="certificate-wrap hidden">
+      <div class="certificate-paper">
+        <h1>Luntyping Certificate of Touch-Typing Mastery</h1>
+        <div class="cert-name-row">
+          <span>This certifies that</span>
+          <input type="text" id="certName" class="cert-name-input" placeholder="Type your full name">
+          <span>has successfully completed the Luntyping Precision Typing curriculum.</span>
+        </div>
+        <div class="cert-stats">
+          <div class="cert-stat"><span>Average WPM</span><b id="certAvgWpm">--</b></div>
+          <div class="cert-stat"><span>Peak WPM</span><b id="certPeakWpm">--</b></div>
+          <div class="cert-stat"><span>Overall Accuracy</span><b id="certAcc">--</b></div>
+          <div class="cert-stat"><span>Completion Date</span><b id="certDate">--</b></div>
+        </div>
+        <div class="cert-seal" aria-hidden="true"></div>
+        <div class="cert-signature">Chief Examiner — Luntyping Institute</div>
+        <div class="cert-actions">
+          <button id="printCertBtn" class="big-btn gold print-hide">PRINT CERTIFICATE</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<script src="shared.js"></script>
+<script src="progress.js"></script>
+</body>
+</html>
